@@ -5,6 +5,38 @@ export const styleguide = {
   intro:
     'Every token, primitive and animation used to build the site. Toggle reduced motion in the corner to preview the static fallbacks.',
 
+  // The transparent logo on every background it may meet. Footer: 'chip' ships by default;
+  // 'plain' is shown for review (see brand.footerLogo).
+  logoDemos: [
+    {
+      id: 'white',
+      title: 'On white',
+      note: 'Navbar and mobile menu. Transparent WebP, 1x 182×48 / 2x 364×96.',
+      body: 'bg-white',
+    },
+    { id: 'surface', title: 'On surface', note: 'Cards and light bands.', body: 'bg-surface' },
+    {
+      id: 'slate-plain',
+      title: 'Footer option (a): on slate, no chip',
+      note: 'Blue outline and the black GR extrusion lose contrast on slate.',
+      body: 'bg-slate',
+      footer: 'plain',
+    },
+    {
+      id: 'slate-chip',
+      title: 'Footer option (b): on slate, white chip (shipped)',
+      note: 'Default until a reversed logo exists.',
+      body: 'bg-slate',
+      footer: 'chip',
+    },
+    {
+      id: 'monitor',
+      title: 'On monitor',
+      note: 'Not used on the site today; shown for completeness.',
+      body: 'bg-monitor',
+    },
+  ],
+
   sample: {
     // Motto candidates from the implementation plan (home.js will own the final choice).
     displayLead: 'Ready when',

@@ -2,7 +2,7 @@ import { useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { m } from 'motion/react'
 import { ArrowUp, ChevronDown, FileText, Mail, MapPin, Phone } from 'lucide-react'
-import Logo from '@/components/brand/Logo'
+import { FooterLogo } from '@/components/brand/Logo'
 import PulseLine from '@/components/brand/PulseLine'
 import WhatsAppIcon from '@/components/brand/WhatsAppIcon'
 import { FINAL_CTA_OVERLAP } from '@/components/layout/FinalCta'
@@ -61,12 +61,8 @@ export default function Footer({ overlap = false }) {
 
         <div className="mt-10 grid lg:grid-cols-4 lg:divide-x lg:divide-grey-600">
           <div className="pb-8 lg:pr-8 lg:pb-0">
-            <Link
-              to="/"
-              aria-label={copy.logoLabel}
-              className="inline-flex rounded-2xl bg-white px-4 py-3 shadow-card"
-            >
-              <Logo alt="" className="h-9 w-auto" />
+            <Link to="/" aria-label={copy.logoLabel} className="inline-flex rounded-2xl">
+              <FooterLogo />
             </Link>
             <p className="mt-5 max-w-xs text-[0.9375rem]">{copy.about}</p>
             {site.accreditations.length > 0 && (

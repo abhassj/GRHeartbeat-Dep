@@ -85,7 +85,7 @@ export default function Navbar() {
             transition={transition.base}
           >
             <Link to="/" className="flex rounded-lg" aria-label={navLabels.homeLink}>
-              <Logo alt="" className="h-9 w-auto max-w-none sm:h-10" />
+              <Logo alt="" className="h-[42px] w-auto max-w-none sm:h-[48px]" />
             </Link>
           </m.div>
 

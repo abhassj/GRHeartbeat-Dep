@@ -26,3 +26,11 @@ dist-ssr
 # Raw media sources and local review screenshots (never committed or shipped)
 docs/media-src/
 docs/screenshots/
+
+# Client brand-kit drops and scratch outputs (older designs; never committed)
+GR-Heartbeat_Brand-Kit/
+GR-Heartbeat_Brand-Kit.zip
+Claude outputs/
+
+# Brand sources over 1 MB stay local (docs/brand/logo-master.png is the export master)
+docs/brand/GR_heartbeat_favicon.png

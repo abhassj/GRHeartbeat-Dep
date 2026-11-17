@@ -17,7 +17,7 @@ import portrait from '@/assets/placeholders/photo-portrait.svg'
 import EcgDivider from '@/components/brand/EcgDivider'
 import EcgEdge from '@/components/brand/EcgEdge'
 import HeartbeatButton from '@/components/brand/HeartbeatButton'
-import Logo from '@/components/brand/Logo'
+import Logo, { FooterLogo } from '@/components/brand/Logo'
 import PulseLine from '@/components/brand/PulseLine'
 import ChromeText from '@/components/motion/ChromeText'
 import CountUp from '@/components/motion/CountUp'
@@ -99,18 +99,17 @@ export default function Styleguide() {
 
       <SgSection id="brand" index={1} title="Brand">
         <div className="grid gap-6 lg:grid-cols-2">
-          <Demo title="Logo on white" note="Cropped and resized from the master; WebP, 34 KB.">
-            <Logo className="w-full max-w-md" />
-          </Demo>
-          <Demo
-            title="Logo chip on slate"
-            note="Footer treatment until a reversed SVG exists."
-            bodyClassName="bg-slate"
-          >
-            <span className="inline-flex rounded-2xl bg-white px-5 py-3 shadow-card">
-              <Logo className="h-12 w-auto" />
-            </span>
-          </Demo>
+          {styleguide.logoDemos.map((demo) => (
+            <Demo key={demo.id} title={demo.title} note={demo.note} bodyClassName={demo.body}>
+              <div data-logo-demo={demo.id}>
+                {demo.footer ? (
+                  <FooterLogo variant={demo.footer} />
+                ) : (
+                  <Logo className="h-[48px] w-auto" />
+                )}
+              </div>
+            </Demo>
+          ))}
         </div>
       </SgSection>
 
