@@ -5,12 +5,12 @@ import { site, yearsOfHistory } from '@/data/site'
 /*
  * Home page copy, sections 4.1–4.8 of the plan. Built in Phase 4.
  * All wording here is DRAFTED and deliberately generic. TODO(client): review this file.
- * Facts used: Durban, 12+ years, 20+ courses (unconfirmed). Courses, pillars and chips come
+ * Facts used: Durban, 12+ years, the accredited programme count (from courses.sa.js). Courses, pillars and chips come
  * from lib/courses.js; photos are ids from data/photos.js.
  */
 
-const stat = (key, value, label, icon) =>
-  value == null ? null : { key, value, suffix: '+', label, icon }
+const stat = (key, value, label, icon, suffix = '+') =>
+  value == null || value === 0 ? null : { key, value, suffix, label, icon }
 
 export const home = {
   meta: {
@@ -72,7 +72,7 @@ export const home = {
     photos: { tall: 'cprClass', wide: null, square: 'cprCompressions' },
     // Only figures the client has given. peopleTrained appears once supplied in site.js.
     stats: [
-      stat('courses', site.stats.courses, 'Courses', 'BookOpen'),
+      stat('courses', site.stats.courses, 'Accredited programmes', 'BookOpen', ''),
       stat('years', yearsOfHistory(), 'Years of experience', 'CalendarCheck'),
       stat('people', site.stats.peopleTrained, 'People trained', 'Users'),
     ].filter(Boolean),

@@ -66,10 +66,49 @@ export const getCoursesByCategory = (region, categoryId, limit = Infinity) =>
     .filter((course) => course.category === categoryId)
     .slice(0, limit)
 
+/** Order by NQF level (accelerators, with no level, last), keeping data order within a level. */
+export const byLevel = (a, b) => (a.nqfLevel ?? 99) - (b.nqfLevel ?? 99)
+
+/** Same category, ordered by NQF level, excluding the course itself. */
 export const getRelatedCourses = (course, limit = 3) =>
   source(course.region)
     .filter((other) => other.category === course.category && other.slug !== course.slug)
+    .sort(byLevel)
     .slice(0, limit)
+
+export const isProgramme = (course) => course.type === 'skills-programme'
+export const isAccelerator = (course) => course.type === 'accelerator'
+
+/**
+ * A required value the client has not supplied yet is a string starting with "TODO(client)".
+ * Pages hide pending values in production and flag them in development.
+ */
+export const isPending = (value) => typeof value === 'string' && value.startsWith('TODO(client)')
+
+/** Headline facts for a region's course list, computed from the data. */
+export function getRegionFacts(region) {
+  const programmes = source(region).filter(isProgramme)
+  const levels = programmes.map((course) => course.nqfLevel)
+  const delivery = new Set(
+    programmes.flatMap((course) => course.deliveryOptions.map((option) => option.type)),
+  )
+  return {
+    programmes: programmes.length,
+    accelerators: source(region).filter(isAccelerator).length,
+    levels: levels.length ? [Math.min(...levels), Math.max(...levels)] : null,
+    delivery: [...delivery],
+  }
+}
+
+/** The NQF levels that occur in a region, ascending. */
+export const getLevels = (region) =>
+  [
+    ...new Set(
+      source(region)
+        .filter(isProgramme)
+        .map((course) => course.nqfLevel),
+    ),
+  ].sort((a, b) => a - b)
 
 export const getCategories = () => categories
 

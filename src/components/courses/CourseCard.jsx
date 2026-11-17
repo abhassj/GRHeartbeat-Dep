@@ -13,7 +13,7 @@ import { courseUrl, getCategory } from '@/lib/courses'
  */
 export default function CourseCard({ course, headingLevel = 3 }) {
   const category = getCategory(course.category)
-  const meta = [course.duration, course.nqfLevel ? courseLabels.nqf(course.nqfLevel) : null]
+  const meta = [course.durationRange, course.nqfLevel ? courseLabels.nqf(course.nqfLevel) : null]
     .filter(Boolean)
     .join(' · ')
 

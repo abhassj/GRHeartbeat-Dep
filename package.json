@@ -12,6 +12,7 @@
     "format:check": "prettier --check .",
     "check:content": "node scripts/check-content.mjs",
     "check:dist": "node scripts/check-dist.mjs",
+    "test:courses": "node scripts/test-courses.mjs",
     "postbuild": "node scripts/check-dist.mjs"
   },
   "dependencies": {

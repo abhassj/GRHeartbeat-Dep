@@ -33,7 +33,8 @@ npm run dev                  # http://localhost:5173
 | `npm run lint`         | Lint with oxlint                       |
 | `npm run format`       | Format everything with Prettier        |
 | `npm run format:check` | Check formatting (for CI)              |
-| `npm run check:content` | Validate course/video/client data and count TODO(client) markers (`-- --strict` for the launch gate) |
+| `npm run check:content` | Validate course/video/client data, block other providers' names in `src/`, and count TODO(client) markers (`-- --strict` for the launch gate) |
+| `npm run test:courses` | Course data-source rules: real data wins, samples never mix in, empty and production states |
 
 ## Project structure
 
@@ -96,7 +97,7 @@ All copy and course data lives in `src/data`; components never hard-code content
 
 ### Courses
 
-Course data is **not** taken from the old website. The client's new list is imported in the Course import step (see the v2.1 plan). Until then `courses.sa.js` and `courses.uk.js` are empty.
+Course data is **not** taken from the old website. `courses.sa.js` holds the client's list (`docs/client/qcto_course_overview.md`): 11 QCTO skills programmes (`type: 'skills-programme'`) and 3 Workplace Accelerator tracks (`type: 'accelerator'`). Every edit to the client's wording is logged in `docs/content/course-import-notes.md`. `courses.uk.js` is empty.
 
 - Components read courses only through `src/lib/courses.js` (`getCoursesByRegion`, `getFeaturedCourses`, `hasCourses`, ...), never by slug.
 - When a region's real list is empty, development uses the sample fixtures in `src/data/fixtures/courses.sample.js` and shows an amber "Showing sample courses" banner. Production builds never include them (check with `grep -r "Sample course" dist/`). Set `VITE_SAMPLE_CONTENT=true` to preview samples in a production build.
@@ -104,7 +105,7 @@ Course data is **not** taken from the old website. The client's new list is impo
 
 ### Adding a course
 
-Add one object to `src/data/courses.sa.js`. The fields follow the Course import intake table and are documented in `src/data/courses.schema.js`; the `slug` becomes the URL (`/courses/sa/<slug>`). Run `npm run check:content`: it validates every course (`validateCourse()`) and exits non-zero on errors. The dev server also warns in the console, with the slug and field.
+Add one object to `src/data/courses.sa.js`. The fields are documented in `src/data/courses.schema.js` (skills programmes need a programme code, NQF level, credits, duration range, delivery options and assessment; accelerators need `bestFor` and `modules`); the `slug` becomes the URL (`/courses/sa/<slug>`). Run `npm run check:content`: it validates every course (`validateCourse()`) and exits non-zero on errors. The dev server also warns in the console, with the slug and field.
 
 ### Other content
 
@@ -128,6 +129,6 @@ In `src/data/regions.js`, change `uk.status` from `'coming-soon'` to `'live'`, t
 
 Not deployed until Phase 8; verify locally with `npm run build && npm run preview`.
 
-Vercel builds from `main` (production) and creates a preview URL for every branch / PR. `vercel.json` rewrites every path to `index.html`, so refreshing a deep link like `/courses/sa/first-aid-level-1` works.
+Vercel builds from `main` (production) and creates a preview URL for every branch / PR. `vercel.json` rewrites every path to `index.html`, so refreshing a deep link like `/courses/sa/evacuation-marshal` works.
 
 Environment variables (e.g. `VITE_WEB3FORMS_KEY`) are set in the Vercel project settings.

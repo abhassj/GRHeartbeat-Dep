@@ -1,8 +1,9 @@
 import { brand } from '@/data/brand'
+import saCourses from '@/data/courses.sa'
 
 /*
  * Business facts used across the site. Content rule: only facts the client has confirmed
- * (12+ years, 20+ courses (unconfirmed), Durban, SA live / UK coming soon, the email) or
+ * (12+ years, Durban, SA live / UK coming soon, the email) or
  * that come from the plan's contact details. Everything else is null / [] with
  * TODO(client) and is simply not rendered until supplied.
  */
@@ -38,10 +39,14 @@ export const site = {
   // Nothing is shown until confirmed.
   accreditations: [],
 
+  // Course pages show "QCTO accredited skills programme" with each programme code.
+  // TODO(client): the provider's QCTO accreditation number (shown once supplied).
+  qctoProviderNumber: null,
+
   stats: {
-    // Client-supplied figures, shown with a "+". Not the length of the course list.
-    // TODO(client): confirm the course count against the new course list (given as 20+).
-    courses: 20,
+    // Computed from the course data: the number of accredited skills programmes (no "+").
+    courses: saCourses.filter((course) => course.type === 'skills-programme').length,
+    // Client-supplied figure, shown with a "+".
     years: 12,
     // TODO(client): number of people trained, if they want it shown (left out until given).
     peopleTrained: null,

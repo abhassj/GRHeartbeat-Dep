@@ -3,6 +3,8 @@
 //
 // - Validates src/data/courses.sa.js and courses.uk.js with validateCourse() (exits 1 on any
 //   invalid entry), plus the sample fixtures, videos.js and clients.js.
+// - Fails if another training provider's name or domain appears anywhere under src/
+//   (scripts/forbidden.mjs; the client's source document links to several).
 // - Prints how many TODO(client) markers remain in each file under src/.
 // - --strict (launch gate): also fails while TODO(client) markers remain or the South
 //   African course list is empty.
@@ -11,6 +13,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { FORBIDDEN_PROVIDERS } from './forbidden.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const data = (file) => import(pathToFileURL(join(root, 'src/data', file)).href)
@@ -95,19 +98,31 @@ else {
   ok(`clients.js: ${clients.length} clients checked`)
 }
 
-// ── TODO(client) markers ───────────────────────────────────
-console.log('\nTODO(client) markers')
+// ── Source text: other providers, TODO(client) markers ─────
 const walk = (dir) =>
   readdirSync(dir).flatMap((name) => {
     const path = join(dir, name)
     return statSync(path).isDirectory() ? walk(path) : [path]
   })
-const counts = walk(join(root, 'src'))
-  .filter((path) => /\.(jsx?|md|svg|css|html)$/.test(path))
-  .map((path) => [
-    relative(root, path).replaceAll('\\', '/'),
-    (readFileSync(path, 'utf8').match(/TODO\(client\)/g) ?? []).length,
-  ])
+const sources = walk(join(root, 'src'))
+  .filter((path) => /\.(jsx?|md|svg|css|html|json)$/.test(path))
+  .map((path) => [relative(root, path).replaceAll('\\', '/'), readFileSync(path, 'utf8')])
+
+console.log('\nOther providers')
+let providerHits = 0
+for (const [file, text] of sources) {
+  for (const { label, pattern } of FORBIDDEN_PROVIDERS) {
+    if (pattern.test(text)) {
+      providerHits += 1
+      bad(`${file}: contains ${label}`)
+    }
+  }
+}
+if (!providerHits) ok('no other provider names or domains under src/')
+
+console.log('\nTODO(client) markers')
+const counts = sources
+  .map(([file, text]) => [file, (text.match(/TODO\(client\)/g) ?? []).length])
   .filter(([, n]) => n > 0)
   .sort(([a], [b]) => a.localeCompare(b))
 const total = counts.reduce((sum, [, n]) => sum + n, 0)

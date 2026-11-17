@@ -31,7 +31,7 @@ export const videos = [
     id: 'ohs',
     title: 'Why workplace health and safety matters',
     description: 'How everyday safety habits protect people at work.',
-    relatedCategory: 'compliance',
+    relatedCategory: 'ohs',
     poster: 'firstAidKit',
     captions: null, // TODO(client): captions (.vtt) or transcript
     youtubeId: null, // TODO(client): YouTube video ID (AI-generated video, client-reviewed)

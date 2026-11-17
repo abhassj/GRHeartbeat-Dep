@@ -1,5 +1,6 @@
 import { getClients, isUsingSampleClients } from '@/lib/clients'
 import {
+  getCategories,
   getCourseSelectOptions,
   getCoursesByRegion,
   getFeaturedCourses,
@@ -28,14 +29,14 @@ export default function ContentAudit() {
       'Navbar menu, SA card',
       live
         ? `count + ${getFeaturedCourses('sa', 3).length} featured links`
-        : '3 category links, no count',
+        : `${getCategories().length} category links, no count`,
     ],
     ['Footer', 'SA, UK and category links (no course data needed)'],
     [
       'Find your course',
       find.mode === 'courses'
         ? `${find.courses.length} featured cards, "view all ${find.total}"`
-        : '3 category cards + call/WhatsApp line',
+        : `${getCategories().length} category cards + call/WhatsApp line`,
     ],
     [
       'What we do chips',
