@@ -2,8 +2,7 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { AnimatePresence, m, useMotionValueEvent, useScroll, useTransform } from 'motion/react'
 import { ArrowRight } from 'lucide-react'
-import landscapePlaceholder from '@/assets/placeholders/photo-landscape.svg'
-import portraitPlaceholder from '@/assets/placeholders/photo-portrait.svg'
+import PhotoFallback from '@/components/media/PhotoFallback'
 import ImageReveal from '@/components/motion/ImageReveal'
 import Reveal from '@/components/motion/Reveal'
 import Accent from '@/components/ui/Accent'
@@ -18,25 +17,16 @@ import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useReducedMotionSafe } from '@/hooks/useReducedMotionSafe'
 import { courseUrl, getPillars } from '@/lib/courses'
 import { getIcon } from '@/lib/icons'
+import { getHomePhotoPlan } from '@/lib/photo-plan'
 import { ease } from '@/lib/motion'
 
 const number = (index) => String(index + 1).padStart(2, '0')
 
-/** A pillar's photo, or the neutral placeholder SVG when the category has none yet. */
-const pillarImage = (pillar, shape) => {
-  const photo = getPhoto(pillar.image)
-  if (photo)
-    return {
-      src: photo.src,
-      srcSet: photo.srcSet,
-      alt: photo.alt,
-      width: photo.width,
-      height: photo.height,
-    }
-  return shape === 'portrait'
-    ? { src: portraitPlaceholder, alt: '', width: 800, height: 1000 }
-    : { src: landscapePlaceholder, alt: '', width: 1600, height: 1000 }
-}
+/**
+ * A pillar's photo as allocated for the page (lib/photo-plan.js: each photo once per page
+ * in production), or null: the pillar then shows its designed fallback tile.
+ */
+const pillarImage = (pillar) => getPhoto(getHomePhotoPlan()[`whatWeDo.${pillar.id}`])
 
 function PillarText({ pillar, index }) {
   const Icon = getIcon(pillar.icon)
@@ -98,28 +88,41 @@ function StickyPillars({ pillars }) {
   })
 
   const current = pillars[active]
-  const image = pillarImage(current, 'portrait')
+  const image = pillarImage(current)
 
   return (
     <div ref={track} className="relative mt-16 grid grid-cols-2 gap-16">
       <div className="sticky top-[calc(var(--nav-offset)+1rem)] h-[70vh] self-start">
         <div className="relative size-full overflow-hidden rounded-panel bg-grey-100 shadow-card">
           <AnimatePresence initial={false}>
-            <m.img
-              key={current.id}
-              src={image.src}
-              srcSet={image.srcSet}
-              sizes="50vw"
-              alt={image.alt}
-              width={image.width}
-              height={image.height}
-              loading="lazy"
-              className="absolute inset-0 size-full object-cover"
-              initial={{ opacity: 0, scale: 1.06 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6, ease: ease.out }}
-            />
+            {image ? (
+              <m.img
+                key={current.id}
+                src={image.src}
+                srcSet={image.srcSet}
+                sizes="50vw"
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                loading="lazy"
+                className="absolute inset-0 size-full object-cover"
+                initial={{ opacity: 0, scale: 1.06 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6, ease: ease.out }}
+              />
+            ) : (
+              <m.div
+                key={current.id}
+                className="absolute inset-0"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6, ease: ease.out }}
+              >
+                <PhotoFallback icon={current.icon} accent={current.accent} className="size-full" />
+              </m.div>
+            )}
           </AnimatePresence>
 
           {/* Progress rail with an ECG blip that travels down to the active pillar */}
@@ -187,7 +190,7 @@ function StackedPillars({ pillars }) {
   return (
     <ol className="mt-12 grid grid-cols-1 gap-6">
       {pillars.map((pillar, index) => {
-        const image = pillarImage(pillar, 'landscape')
+        const image = pillarImage(pillar)
         return (
           <li key={pillar.id} className="min-w-0">
             <Card
@@ -195,16 +198,24 @@ function StackedPillars({ pillars }) {
               padding="none"
               className="overflow-hidden shadow-card md:grid md:grid-cols-2"
             >
-              <ImageReveal
-                src={image.src}
-                srcSet={image.srcSet}
-                sizes="(min-width: 768px) 50vw, 100vw"
-                alt={image.alt}
-                width={image.width}
-                height={image.height}
-                rounded=""
-                className="aspect-4/3 md:aspect-auto md:h-full"
-              />
+              {image ? (
+                <ImageReveal
+                  src={image.src}
+                  srcSet={image.srcSet}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  rounded=""
+                  className="aspect-4/3 md:aspect-auto md:h-full"
+                />
+              ) : (
+                <PhotoFallback
+                  icon={pillar.icon}
+                  accent={pillar.accent}
+                  className="aspect-4/3 md:aspect-auto md:h-full md:min-h-72"
+                />
+              )}
               <Reveal className="min-w-0 p-6 sm:p-8">
                 <PillarText pillar={pillar} index={index} />
               </Reveal>

@@ -9,6 +9,7 @@ import WhyItMatters from '@/components/home/why/WhyItMatters'
 import LazySection from '@/components/layout/LazySection'
 import { home } from '@/data/home'
 import { hasClients } from '@/lib/clients'
+import { getHomePhotoPlan } from '@/lib/photo-plan'
 
 /*
  * Home page. Order and background rhythm (never two dark blocks touching; at most three
@@ -38,6 +39,8 @@ const SKELETON = {
 
 export default function Home() {
   const clients = hasClients()
+  // The gallery shows only when the photo plan gives it photos (4+ real ones in production).
+  const gallery = getHomePhotoPlan().gallery.length > 0
   return (
     <>
       <title>{home.meta.title}</title>
@@ -62,12 +65,14 @@ export default function Home() {
       <EcgDivider className="bg-white pb-6" />
       <WhyItMatters />
       <LazySection component={HowItWorks} id="how-it-works" skeleton={SKELETON.howItWorks} />
-      <LazySection
-        component={TrainingInAction}
-        id="training-in-action"
-        skeleton={SKELETON.trainingInAction}
-        tone="bg-surface"
-      />
+      {gallery && (
+        <LazySection
+          component={TrainingInAction}
+          id="training-in-action"
+          skeleton={SKELETON.trainingInAction}
+          tone="bg-surface"
+        />
+      )}
       {clients && <EcgDivider className="bg-surface pb-6" />}
       {clients && (
         <LazySection

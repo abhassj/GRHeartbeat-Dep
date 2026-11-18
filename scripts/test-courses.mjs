@@ -41,8 +41,10 @@ async function load({ empty = false, production = false } = {}) {
   try {
     const courses = await server.ssrLoadModule('/src/lib/courses.js')
     const details = await server.ssrLoadModule('/src/lib/course-details.js')
+    const photoPlan = await server.ssrLoadModule('/src/lib/photo-plan.js')
+    const { categories } = await server.ssrLoadModule('/src/data/categories.js')
     const { site } = await server.ssrLoadModule('/src/data/site.js')
-    return { courses, details, site }
+    return { courses, details, site, photoPlan, categories }
   } finally {
     await server.close()
   }
@@ -111,6 +113,33 @@ console.log('\n3. SA data emptied (production: samples compiled out)')
   )
   check('region facts are empty', courses.getRegionFacts('sa').programmes === 0)
   check('home stat hidden (0)', site.stats.courses === 0)
+}
+
+console.log('\n4. Photo reuse (production: each photo at most once per page)')
+{
+  const { photoPlan, categories } = await load({ production: true })
+  const plan = photoPlan.getHomePhotoPlan()
+  const ids = Object.entries(plan)
+    .filter(([slot, id]) => slot !== 'gallery' && id)
+    .map(([, id]) => id)
+  const dupes = ids.filter((id, i) => ids.indexOf(id) !== i)
+  check(
+    'home: no photo shown twice',
+    dupes.length === 0,
+    dupes.length ? `repeated: ${dupes}` : ids.join(', '),
+  )
+  const categoryPhotos = categories.map((c) => c.image).filter(Boolean)
+  const videoPosters = Object.entries(plan).filter(([slot, id]) => slot.startsWith('video.') && id)
+  check(
+    'video cards never use a category photo',
+    videoPosters.every(([, id]) => !categoryPhotos.includes(id)),
+  )
+  check('gallery hidden until 4+ real photos', plan.gallery.length === 0)
+  check('/courses/sa uses no photos', Object.keys(photoPlan.getCoursesPhotoPlan()).length === 0)
+}
+{
+  const { photoPlan } = await load()
+  check('development still shows the gallery', photoPlan.getHomePhotoPlan().gallery.length > 0)
 }
 
 console.log(failures ? `\n✗ ${failures} check(s) failed.` : '\n✓ Course data tests passed.')

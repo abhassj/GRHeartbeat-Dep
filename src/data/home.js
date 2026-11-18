@@ -22,6 +22,8 @@ export const home = {
   // 4.1 Hero
   hero: {
     eyebrow: `Corporate & private training · ${yearsOfHistory()}+ years`,
+    // Phones: one line (the years are in the trust strip right below).
+    eyebrowShort: 'Corporate & private training',
     // TODO(client): choose the final motto. This is a draft placeholder (plan option 1).
     motto: { lead: 'Ready when', accent: 'it matters.' },
     mottoAlternates: ['Train today. Save a life tomorrow.', 'Skills that keep hearts beating.'],
@@ -32,11 +34,6 @@ export const home = {
       label: 'WhatsApp us',
       whatsappMessage: `Hi ${site.name}, I'd like to enquire about your training.`,
     },
-    trustItems: [
-      'Practical, hands-on sessions',
-      'For teams and individuals',
-      'Blended or distance learning',
-    ],
     // One control pauses the video and every decorative loop (WCAG 2.2.2).
     motionLabels: motionControl,
     scrollCue: 'Scroll to explore',
@@ -104,7 +101,8 @@ export const home = {
       points: [
         () => 'Book a single place on a programme',
         (n, levels) => (levels ? `NQF Levels ${levels[0]}–${levels[1]}` : null),
-        () => 'Distance learning is 100% remote and self-paced',
+        // Never "fully remote": first aid programmes need a practical assessment (open question).
+        () => 'Blended or distance learning options',
       ],
       primary: { label: 'Find a course', to: '/courses/sa' },
       secondary: {
@@ -117,14 +115,17 @@ export const home = {
   // Accreditations (after Who we are). Confirmed items only in production (lib/accreditations).
   accreditations: {
     eyebrow: 'Accreditations',
-    heading: { lead: 'Accredited,', accent: 'and on record' },
+    // TODO(client): review the heading.
+    heading: { lead: 'Nationally', accent: 'accredited training' },
+    byCategoryLabel: 'Accredited programmes by area',
+    categoryCount: (n) => `${n} ${n === 1 ? 'programme' : 'programmes'}`,
+    levelsLabel: (levels) => `NQF Levels ${levels[0]}–${levels[1]}`,
     lead: 'Our skills programmes are accredited by the Quality Council for Trades and Occupations.',
     featuredCta: 'Browse accredited programmes',
     featuredTo: '/courses/sa',
     programmes: (n, levels) =>
       `${n} accredited skills programmes${levels ? ` at NQF Levels ${levels[0]}–${levels[1]}` : ''}`,
     providerNumber: (n) => `Provider accreditation no. ${n}`,
-    unconfirmed: 'Unconfirmed (dev only)',
   },
 
   // Training in action: photo gallery from photos.js (gallery ids in data/gallery.js).

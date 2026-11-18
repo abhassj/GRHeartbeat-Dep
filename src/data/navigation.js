@@ -51,10 +51,10 @@ export const mobileMenu = {
   contactLink: { label: 'Contact', to: '/contact' },
 }
 
-// Drafted copy. TODO(client): review the heading and text.
+// Drafted copy for both sectors (companies and individuals). TODO(client): review the wording.
 export const finalCta = {
-  heading: 'Training for your team?',
-  text: `Call, WhatsApp or email us and we'll plan training around your people and your site.`,
+  heading: 'Training for your team, or for yourself?',
+  text: `Call, WhatsApp or email us and we'll help you find the right programme.`,
   callLabel: 'Call us',
   whatsappLabel: 'WhatsApp',
   emailLabel: 'Email us',

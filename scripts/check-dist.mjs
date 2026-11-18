@@ -2,6 +2,7 @@
 // Build output check: npm run check:dist (runs automatically after `npm run build`).
 // Fails if dist/ contains development-only content or any file over 3 MB:
 // - "Sample course" (case-insensitive), "lorem ipsum": sample course fixtures
+// - "Photo placeholder", "(dev only)", "Dev preview:": development-only labels
 // - "Client logo": client-logo placeholders
 // - "Accreditation placeholder": trust-strip placeholders
 // - "__router", "__scrollPositions": development test hooks
@@ -21,6 +22,10 @@ const TEXT = /\.(html|js|mjs|css|json|svg|txt|xml|webmanifest|map)$/
 const FORBIDDEN = [
   { label: 'Sample course', pattern: /sample course/i },
   { label: 'Lorem ipsum (sample text)', pattern: /lorem ipsum/i },
+  // Development-only labels: a missing photo must render the designed tile in production.
+  { label: 'Photo placeholder', pattern: /photo placeholder/i },
+  { label: '(dev only) label', pattern: /\(dev only\)/i },
+  { label: 'Dev preview banner', pattern: /Dev preview:/ },
   { label: 'Client logo', pattern: /Client logo/ },
   { label: 'Accreditation placeholder', pattern: /Accreditation placeholder/ },
   { label: '__router', pattern: /__router/ },

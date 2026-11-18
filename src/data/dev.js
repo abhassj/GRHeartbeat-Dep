@@ -6,6 +6,9 @@ export const sampleBannerText = ({ courses, clients }) => {
   return `Dev preview: sample ${list}${note}. Real content pending.`
 }
 
+// Accreditation chip for bodies not yet confirmed (development builds only).
+export const accreditationDevLabels = { unconfirmed: 'Unconfirmed (dev only)' }
+
 // Course page markers for content that still needs the client (development builds only).
 export const courseDevLabels = {
   needsReview: 'Needs client review (dev only)',

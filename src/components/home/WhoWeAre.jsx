@@ -15,6 +15,7 @@ import { home } from '@/data/home'
 import { getPhoto } from '@/data/photos'
 import { cx } from '@/lib/cx'
 import { getIcon } from '@/lib/icons'
+import { getHomePhotoPlan } from '@/lib/photo-plan'
 
 /*
  * Desktop bento (4 columns × 2 rows). Each slot only renders when its data exists; a missing
@@ -67,10 +68,12 @@ function BentoPhoto({ photo, className, parallax = false }) {
 /** 4.3 Who we are: bento of photos + mission/vision cards, then the stats row. */
 export default function WhoWeAre() {
   const content = home.whoWeAre
+  // Photos as allocated for the page (each photo once per page in production).
+  const plan = getHomePhotoPlan()
   const photos = {
-    tall: getPhoto(content.photos.tall),
-    wide: getPhoto(content.photos.wide),
-    square: getPhoto(content.photos.square),
+    tall: getPhoto(plan['whoWeAre.tall']),
+    wide: getPhoto(plan['whoWeAre.wide']),
+    square: getPhoto(plan['whoWeAre.square']),
   }
   const mission = content.mission?.text ? content.mission : null
   const vision = content.vision?.text ? content.vision : null

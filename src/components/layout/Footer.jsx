@@ -128,7 +128,8 @@ export default function Footer({ overlap = false }) {
             )}
           </FooterColumn>
 
-          <FooterColumn title={copy.columns.contact}>
+          {/* Always open on phones, so a WhatsApp option is visible at the bottom of every page. */}
+          <FooterColumn title={copy.columns.contact} alwaysOpen>
             {site.phones.map((phone) => (
               <li key={phone.tel}>
                 <a href={telHref(phone)} className={linkClass}>
@@ -179,19 +180,19 @@ export default function Footer({ overlap = false }) {
   )
 }
 
-/** A footer column: always open on desktop, an accordion below 1024px. */
-function FooterColumn({ title, children }) {
+/** A footer column: always open on desktop, an accordion below 1024px (unless `alwaysOpen`). */
+function FooterColumn({ title, alwaysOpen = false, children }) {
   const desktop = useMediaQuery('(min-width: 1024px)')
   const reduced = useReducedMotionSafe()
   const [open, setOpen] = useState(false)
   const listId = useId()
-  const expanded = desktop || open
+  const expanded = desktop || alwaysOpen || open
 
   return (
     <div className="border-t border-grey-600 lg:border-t-0 lg:px-8 lg:last:pr-0">
       <h2 className="font-display text-sm font-bold tracking-[0.12em] text-white uppercase">
-        {desktop ? (
-          <span className="block pb-4">{title}</span>
+        {desktop || alwaysOpen ? (
+          <span className="block pt-4 pb-4 lg:pt-0">{title}</span>
         ) : (
           <button
             type="button"

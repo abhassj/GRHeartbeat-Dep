@@ -3,26 +3,31 @@ import { ArrowRight, Clapperboard } from 'lucide-react'
 import { getPhoto } from '@/data/photos'
 import { home } from '@/data/home'
 import { videoLabels } from '@/data/videos'
-import { categoryUrl } from '@/lib/courses'
+import PhotoFallback from '@/components/media/PhotoFallback'
+import { categoryUrl, getCategory } from '@/lib/courses'
+import { getHomePhotoPlan } from '@/lib/photo-plan'
 
 /**
- * Compact cards shown while no learning video has a YouTube ID yet: a small poster, the
+ * Compact cards shown while no learning video has a YouTube ID yet: the video's own poster
+ * (or a designed topic tile: the category icon on the dark panel, never a category photo), the
  * title and description, a "Video coming soon" chip and the related-courses link. No large
  * empty player box; the monitor and game carry the section.
  */
 export default function VideoComingSoonCards({ videos }) {
   const copy = home.whyItMatters.videos
+  const plan = getHomePhotoPlan()
   return (
     <ul className="grid gap-4 md:grid-cols-3">
       {videos.map((video) => {
-        const poster = getPhoto(video.poster)
+        const poster = getPhoto(plan[`video.${video.id}`])
+        const topic = getCategory(video.relatedCategory)
         return (
           <li
             key={video.id}
             className="flex min-w-0 gap-4 rounded-card border border-white/10 bg-grey-900/60 p-4"
           >
             <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-monitor-grid">
-              {poster && (
+              {poster ? (
                 <img
                   src={poster.src}
                   srcSet={poster.srcSet}
@@ -33,6 +38,14 @@ export default function VideoComingSoonCards({ videos }) {
                   loading="lazy"
                   decoding="async"
                   className="size-full object-cover opacity-70"
+                />
+              ) : (
+                <PhotoFallback
+                  icon={topic?.icon}
+                  accent={topic?.accent}
+                  tone="dark"
+                  size="sm"
+                  className="size-full"
                 />
               )}
               <Clapperboard

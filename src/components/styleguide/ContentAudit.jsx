@@ -61,7 +61,7 @@ export default function ContentAudit() {
     [
       'Clients',
       clients.length
-        ? `${clients.length}${isUsingSampleClients() ? ' placeholders (dev only)' : ''}`
+        ? `${clients.length}${isUsingSampleClients() ? ' development placeholders' : ''}`
         : 'none: section not rendered',
     ],
   ]

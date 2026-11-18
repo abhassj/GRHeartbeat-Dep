@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { m, useScroll, useTransform } from 'motion/react'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import EcgEdge from '@/components/brand/EcgEdge'
 import HeartbeatButton from '@/components/brand/HeartbeatButton'
 import WhatsAppIcon from '@/components/brand/WhatsAppIcon'
@@ -42,7 +42,10 @@ export default function Hero() {
     <section ref={section} aria-labelledby="hero-heading" className="relative">
       <Container className="grid min-h-[calc(100svh-var(--nav-offset))] items-center gap-10 pt-6 pb-12 lg:grid-cols-2 lg:gap-14 lg:pb-20">
         <m.div style={reduced ? undefined : { y: textY, opacity: textOpacity }}>
-          <Eyebrow marker>{hero.eyebrow}</Eyebrow>
+          <Eyebrow marker>
+            <span className="sm:hidden">{hero.eyebrowShort}</span>
+            <span className="hidden sm:inline">{hero.eyebrow}</span>
+          </Eyebrow>
           <HeroHeadline id="hero-heading" motto={hero.motto} />
           <m.div
             initial={reduced ? false : { opacity: 0, y: 16 }}
@@ -63,16 +66,6 @@ export default function Hero() {
                 {hero.secondaryCta.label}
               </Button>
             </div>
-            {hero.trustItems.length > 0 && (
-              <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-ink">
-                {hero.trustItems.map((item) => (
-                  <li key={item} className="inline-flex items-center gap-2">
-                    <Check aria-hidden size={16} className="text-success" strokeWidth={2.5} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            )}
           </m.div>
         </m.div>
 

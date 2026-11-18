@@ -5,7 +5,8 @@
 // null the player shows the poster with a "Video coming soon" chip — no iframe, no play
 // button, nothing clickable. Never invent an ID.
 //
-// - poster: a photo id from src/data/photos.js, or null (neutral placeholder)
+// - poster: the video's OWN poster photo id from src/data/photos.js, never a category photo
+//   (lib/photo-plan.js and test:courses enforce it). null shows a designed topic tile.
 // - relatedCategory: a category id from categories.js (links to that course list)
 // - captions: TODO(client) — a .vtt captions file or a transcript, required before a video
 //   is published (accessibility)
@@ -23,7 +24,7 @@ export const videos = [
     title: 'Why first aid matters',
     description: 'What first aid is, and why knowing the basics helps at work and at home.',
     relatedCategory: 'first-aid',
-    poster: 'cprClass',
+    poster: null, // TODO(client): a poster frame from this video
     captions: null, // TODO(client): captions (.vtt) or transcript
     youtubeId: null, // TODO(client): YouTube video ID (AI-generated video, client-reviewed)
   },
@@ -32,7 +33,7 @@ export const videos = [
     title: 'Why workplace health and safety matters',
     description: 'How everyday safety habits protect people at work.',
     relatedCategory: 'ohs',
-    poster: 'firstAidKit',
+    poster: null, // TODO(client): a poster frame from this video
     captions: null, // TODO(client): captions (.vtt) or transcript
     youtubeId: null, // TODO(client): YouTube video ID (AI-generated video, client-reviewed)
   },
@@ -41,7 +42,7 @@ export const videos = [
     title: 'Why fire safety matters',
     description: 'Why preparing for a fire before it happens makes a difference.',
     relatedCategory: 'emergency-response',
-    poster: null, // TODO(client): a poster photo for this video
+    poster: null, // TODO(client): a poster frame from this video
     captions: null, // TODO(client): captions (.vtt) or transcript
     youtubeId: null, // TODO(client): YouTube video ID (AI-generated video, client-reviewed)
   },

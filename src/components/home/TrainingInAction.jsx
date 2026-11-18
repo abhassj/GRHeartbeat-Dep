@@ -4,10 +4,10 @@ import Accent from '@/components/ui/Accent'
 import Eyebrow from '@/components/ui/Eyebrow'
 import Heading from '@/components/ui/Heading'
 import Section from '@/components/ui/Section'
-import { galleryPhotoIds } from '@/data/gallery'
 import { home } from '@/data/home'
 import { getPhoto } from '@/data/photos'
 import { cx } from '@/lib/cx'
+import { getHomePhotoPlan } from '@/lib/photo-plan'
 
 const copy = home.gallery
 
@@ -51,7 +51,8 @@ function Tile({ photo, className, sizes }) {
  * layout, and images load lazily.
  */
 export default function TrainingInAction() {
-  const photos = galleryPhotoIds.map(getPhoto).filter(Boolean)
+  // Allocated for the page: empty in production until 4+ real photos exist (lib/photo-plan).
+  const photos = getHomePhotoPlan().gallery.map(getPhoto).filter(Boolean)
   if (!photos.length) return null
   const groups = groupsOf3(photos)
 
