@@ -1,39 +1,40 @@
 import { categories } from '@/data/categories'
-import saCourses from '@/data/courses.sa'
-import ukCourses from '@/data/courses.uk'
+import saCourses from '@/data/courses.sa?course-index'
+import ukCourses from '@/data/courses.uk?course-index'
 import { courseSelect } from '@/data/forms'
-import { sampleCourses } from '@/data/fixtures/courses.sample'
+import { sampleCourses } from '@/data/fixtures/courses.sample?course-index'
+import { courseSource } from '@/lib/course-source'
 import { SAMPLES_ENABLED } from '@/lib/samples'
 
 /*
  * The only way components reach course data (plan rule 8: never reference a slug directly).
  *
- * Data source rule, per region:
- * 1. If the region's real data file is non-empty, use only real data.
- * 2. Otherwise use the sample fixtures, but only in development or with VITE_SAMPLE_CONTENT=true.
- * 3. Otherwise there are no courses ([]), and every consumer shows its empty state.
+ * These are the slim list entries (courses.schema.js › LIST_FIELDS, plus deliveryTypes):
+ * enough for menus, cards, filters and counts. The course detail page reads full records
+ * through lib/course-details.js, which loads with its own route chunk.
  *
- * SAMPLES_ENABLED is a build-time constant, so production builds drop the fixtures entirely.
+ * Data source rule per region: real data if the file is non-empty, else the sample fixtures
+ * in development only, else [] (lib/course-source.js).
  */
 export { SAMPLES_ENABLED }
 
 const realCourses = { sa: saCourses, uk: ukCourses }
+// The ternary folds at build time, so production bundles never reference the fixtures.
+const source = courseSource(realCourses, SAMPLES_ENABLED ? sampleCourses : [])
 
-function source(region) {
-  const real = realCourses[region] ?? []
-  if (real.length) return real
-  if (SAMPLES_ENABLED) return sampleCourses.filter((course) => course.region === region)
-  return []
-}
-
-// Development only: validate every course file on load and warn (never throw). The dynamic
-// import sits inside a build-time-false branch, so the validator is absent from production.
+// Development only: validate every full course file on load and warn (never throw). The
+// dynamic imports sit inside a build-time-false branch, so production never includes them.
 if (import.meta.env.DEV) {
-  import('@/data/courses.schema').then(({ validateCourseList }) => {
+  Promise.all([
+    import('@/data/courses.schema'),
+    import('@/data/courses.sa'),
+    import('@/data/courses.uk'),
+    import('@/data/fixtures/courses.sample'),
+  ]).then(([{ validateCourseList }, sa, uk, fixtures]) => {
     const files = {
-      'courses.sa.js': saCourses,
-      'courses.uk.js': ukCourses,
-      'fixtures/courses.sample.js': sampleCourses,
+      'courses.sa.js': sa.default,
+      'courses.uk.js': uk.default,
+      'fixtures/courses.sample.js': fixtures.sampleCourses,
     }
     for (const [file, list] of Object.entries(files)) {
       for (const { slug, errors } of validateCourseList(list).invalid) {
@@ -80,18 +81,19 @@ export const isProgramme = (course) => course.type === 'skills-programme'
 export const isAccelerator = (course) => course.type === 'accelerator'
 
 /**
- * A required value the client has not supplied yet is a string starting with "TODO(client)".
+ * A required value the client has not supplied yet is a placeholder string starting with the
+ * client TODO marker (built in two parts below, so this code is not counted as an open TODO by
+ * check:content and never blocks the --strict launch gate).
  * Pages hide pending values in production and flag them in development.
  */
-export const isPending = (value) => typeof value === 'string' && value.startsWith('TODO(client)')
+const PENDING = 'TODO' + '(client)'
+export const isPending = (value) => typeof value === 'string' && value.startsWith(PENDING)
 
 /** Headline facts for a region's course list, computed from the data. */
 export function getRegionFacts(region) {
   const programmes = source(region).filter(isProgramme)
   const levels = programmes.map((course) => course.nqfLevel)
-  const delivery = new Set(
-    programmes.flatMap((course) => course.deliveryOptions.map((option) => option.type)),
-  )
+  const delivery = new Set(programmes.flatMap((course) => course.deliveryTypes))
   return {
     programmes: programmes.length,
     accelerators: source(region).filter(isAccelerator).length,

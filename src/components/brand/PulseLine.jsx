@@ -8,6 +8,10 @@ import { beatPositions, buildTrace } from '@/lib/ecg'
 import { HEARTBEAT_S, sweepStartDelay } from '@/lib/heartbeat'
 import { beatSeconds, ease, revealMargin } from '@/lib/motion'
 
+// A caller that positions the line itself (absolute / fixed / sticky) keeps that position;
+// otherwise the line is `relative` so its SVG can fill it.
+const POSITIONED = /(^|\s)(absolute|fixed|sticky)(\s|$)/
+
 const BLIP_CORE_PX = 22
 const BLIP_GLOW_PX = 72
 
@@ -121,7 +125,11 @@ export default function PulseLine({
       data-loop={looping ? (loopGroup ?? 'pulse') : undefined}
       data-running={looping ? String(Boolean(showBlip)) : undefined}
       aria-hidden
-      className={cx('pointer-events-none relative', className)}
+      className={cx(
+        'pointer-events-none',
+        !POSITIONED.test(className ?? '') && 'relative',
+        className,
+      )}
       style={style}
     >
       {trace && (

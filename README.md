@@ -53,7 +53,8 @@ src/
                   FinalCta, Footer, WhatsAppFab, SkipLink, PageTransition (scroll + focus)
     dev/          SampleContentBanner (development only)
     styleguide/   helpers for the /styleguide page
-    courses/      CourseCard, CourseFilters, CourseFacts (Phase 5)
+    courses/      CourseCard (home), ProgrammeCard, AcceleratorCard, CourseFilters, LevelsAtAGlance,
+                  AcceleratorsBand, NqfMarker; detail/ (FactsPanel, BookingBar, SectionNav…)
   data/           all copy and content: site, navigation, categories, courses.sa/uk,
                   fixtures/ (sample courses, dev only), privacy, brand, regions, styleguide
   hooks/          useReducedMotionSafe, useSmoothScroll, useFocusTrap, useFabVisibility,

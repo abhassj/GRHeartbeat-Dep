@@ -9,6 +9,7 @@ import MobileMenu from '@/components/layout/MobileMenu'
 import NavBlip from '@/components/layout/NavBlip'
 import Button from '@/components/ui/Button'
 import { mainNav, navCta, navLabels, whatsappMessage } from '@/data/navigation'
+import { useNavPinned } from '@/hooks/useNavPin'
 import { useReducedMotionSafe } from '@/hooks/useReducedMotionSafe'
 import { whatsappHref } from '@/lib/contact'
 import { cx } from '@/lib/cx'
@@ -46,7 +47,8 @@ export default function Navbar() {
   const toggleRef = useRef(null)
   const drawerId = useId()
 
-  const pinned = reduced || coursesOpen || drawerOpen || focusWithin
+  const pagePinned = useNavPinned()
+  const pinned = reduced || coursesOpen || drawerOpen || focusWithin || pagePinned
 
   useMotionValueEvent(scrollY, 'change', (y) => {
     setScrolled(y > SCROLLED_AT)

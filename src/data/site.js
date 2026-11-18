@@ -1,5 +1,5 @@
 import { brand } from '@/data/brand'
-import saCourses from '@/data/courses.sa'
+import saCourses from '@/data/courses.sa?course-index'
 
 /*
  * Business facts used across the site. Content rule: only facts the client has confirmed

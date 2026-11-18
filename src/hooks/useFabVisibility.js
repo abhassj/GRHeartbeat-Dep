@@ -13,4 +13,25 @@ export function useHidesFab(ref) {
 }
 
 export const useFabBlocked = () =>
-  useSyncExternalStore(subscribeFabBlockers, isFabBlocked, () => false)
+  useSyncExternalStore(
+    subscribeFabBlockers,
+    () => isFabBlocked(),
+    () => false,
+  )
+
+/**
+ * For an element that shows in place of the WhatsApp button (the mobile booking bar):
+ * `visible` registers it as a blocker; returns true while any *other* blocker is on screen.
+ */
+export function useFabSlot(visible) {
+  const id = useId()
+  useEffect(() => {
+    setFabBlocker(id, visible)
+    return () => setFabBlocker(id, false)
+  }, [id, visible])
+  return useSyncExternalStore(
+    subscribeFabBlockers,
+    () => isFabBlocked(id),
+    () => false,
+  )
+}

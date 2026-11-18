@@ -1,5 +1,7 @@
-// Tiny store: sections that already offer WhatsApp (final CTA band, footer) report when they
-// are on screen, and the floating WhatsApp button hides while any of them is.
+// Tiny store: sections that already offer WhatsApp (final CTA band, footer, the course page's
+// mobile booking bar) report when they are on screen, and the floating WhatsApp button hides
+// while any of them is. `except` lets a blocker ask about the others (the booking bar hides
+// itself while the CTA band or footer is on screen).
 
 const blockers = new Set()
 const listeners = new Set()
@@ -16,4 +18,5 @@ export const subscribeFabBlockers = (listener) => {
   return () => listeners.delete(listener)
 }
 
-export const isFabBlocked = () => blockers.size > 0
+export const isFabBlocked = (except) =>
+  blockers.size > (except !== undefined && blockers.has(except) ? 1 : 0)

@@ -18,12 +18,13 @@ const check = (label, condition, detail = '') => {
   if (!condition) failures += 1
 }
 
-/** A Vite plugin that replaces src/data/courses.sa.js with an empty list. */
+/** A Vite plugin that replaces src/data/courses.sa.js (full and list index) with []. */
+const SA_FILE = /\/src\/data\/courses\.sa\.js(\?course-index)?$/
 const emptySa = {
   name: 'test-empty-sa',
   enforce: 'pre',
   load(id) {
-    if (id.replaceAll('\\', '/').endsWith('/src/data/courses.sa.js')) return 'export default []'
+    if (SA_FILE.test(id.replaceAll('\\', '/'))) return 'export default []'
   },
 }
 
@@ -39,8 +40,9 @@ async function load({ empty = false, production = false } = {}) {
   })
   try {
     const courses = await server.ssrLoadModule('/src/lib/courses.js')
+    const details = await server.ssrLoadModule('/src/lib/course-details.js')
     const { site } = await server.ssrLoadModule('/src/data/site.js')
-    return { courses, site }
+    return { courses, details, site }
   } finally {
     await server.close()
   }
@@ -48,8 +50,19 @@ async function load({ empty = false, production = false } = {}) {
 
 console.log('\n1. Real SA data (development)')
 {
-  const { courses, site } = await load()
+  const { courses, details, site } = await load()
   const sa = courses.getCoursesByRegion('sa')
+  check(
+    'list entries are slim (no detail text)',
+    sa.every(
+      (c) => !('deliveryOptions' in c) && !('assessment' in c) && Array.isArray(c.deliveryTypes),
+    ),
+  )
+  const full = details.getCourseDetail('sa', 'evacuation-marshal')
+  check(
+    'detail records are complete',
+    full?.addOn?.title && full.deliveryOptions.length === 2 && full.systemRequirements?.hardware,
+  )
   check('SA list is the real data', sa.length === 14, `${sa.length} courses`)
   check(
     'no sample fixture mixed in',
@@ -89,8 +102,9 @@ console.log('\n2. SA data emptied (development)')
 
 console.log('\n3. SA data emptied (production: samples compiled out)')
 {
-  const { courses, site } = await load({ empty: true, production: true })
+  const { courses, details, site } = await load({ empty: true, production: true })
   check('no courses', courses.getCoursesByRegion('sa').length === 0)
+  check('no detail record', details.getCourseDetail('sa', 'evacuation-marshal') === null)
   check(
     'Find your course falls back to categories',
     courses.getFindYourCourse('sa').mode === 'categories',

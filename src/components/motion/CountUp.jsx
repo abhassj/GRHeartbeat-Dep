@@ -4,11 +4,12 @@ import { useReducedMotionSafe } from '@/hooks/useReducedMotionSafe'
 import { ease, revealMargin } from '@/lib/motion'
 
 /**
- * Counts from 0 to `value` over 1.6s when 40% in view. Screen readers always get the
+ * Counts from `from` (default 0) to `value` over 1.6s when 40% in view. Screen readers always get the
  * final value; the animated digits are hidden from them. Reduced motion shows the final value.
  */
 export default function CountUp({
   value,
+  from = 0,
   prefix = '',
   suffix = '',
   duration = 1.6,
@@ -19,7 +20,7 @@ export default function CountUp({
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, amount: 0.4, margin: revealMargin })
   const format = useMemo(() => new Intl.NumberFormat(locale), [locale])
-  const count = useMotionValue(0)
+  const count = useMotionValue(from)
   const display = useTransform(count, (v) => `${prefix}${format.format(Math.round(v))}${suffix}`)
   const finalText = `${prefix}${format.format(value)}${suffix}`
 

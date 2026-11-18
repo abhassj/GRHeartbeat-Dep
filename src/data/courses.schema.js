@@ -72,6 +72,39 @@ export const DELIVERY_MODES = {
 
 export const PROGRAMME_CODE = /^SP-\d{6}$/
 
+/*
+ * The fields every list view needs (navbar menu, footer, home, course list). The course-index
+ * Vite plugin (vite.config.js) serves `courses.*.js?course-index` with only these fields, so
+ * the long detail text (delivery descriptions, requirements, assessment…) stays out of the
+ * shared bundle and loads with the course detail page (lib/course-details.js).
+ */
+export const LIST_FIELDS = [
+  'slug',
+  'region',
+  'type',
+  'title',
+  'category',
+  'summary',
+  'programmeCode',
+  'accreditation',
+  'nqfLevel',
+  'credits',
+  'durationRange',
+  'bestFor',
+  'modules',
+  'featured',
+  'needsReview',
+  'sample',
+]
+
+/** A course's list entry: LIST_FIELDS plus the delivery option types (no descriptions). */
+export const toListEntry = (course) => {
+  const entry = {}
+  for (const field of LIST_FIELDS) if (course[field] !== undefined) entry[field] = course[field]
+  entry.deliveryTypes = (course.deliveryOptions ?? []).map((option) => option.type)
+  return entry
+}
+
 export const LIMITS = {
   audience: [0, 6],
   outcomes: [0, 6],

@@ -1,6 +1,6 @@
 import { createBrowserRouter } from 'react-router'
 import RootLayout from '@/components/layout/RootLayout'
-import NotFound from '@/pages/NotFound'
+import RouteError from '@/pages/RouteError'
 
 // Pages are code-split: each route's module loads only when it is first visited.
 const page = (load) => async () => ({ Component: (await load()).default })
@@ -9,7 +9,7 @@ export const router = createBrowserRouter([
   {
     path: '/',
     Component: RootLayout,
-    ErrorBoundary: NotFound,
+    ErrorBoundary: RouteError,
     children: [
       { index: true, lazy: page(() => import('@/pages/Home')) },
       { path: 'courses/:region', lazy: page(() => import('@/pages/CoursesRegion')) },
@@ -24,7 +24,7 @@ export const router = createBrowserRouter([
       { path: 'privacy', lazy: page(() => import('@/pages/Privacy')) },
       // Internal component catalogue: unlinked and noindex. Remove before launch (Phase 8).
       { path: 'styleguide', lazy: page(() => import('@/pages/Styleguide')) },
-      { path: '*', Component: NotFound },
+      { path: '*', lazy: page(() => import('@/pages/NotFound')) },
     ],
   },
 ])
