@@ -36,6 +36,9 @@ export const coursesPage = {
     searchPlaceholder: 'Title or code',
     clear: 'Clear filters',
     clearSearch: 'Clear search',
+    viewLabel: 'View',
+    views: { cards: 'Cards', level: 'By NQF level' },
+    levelCount: (n) => `Showing ${n} ${n === 1 ? 'programme' : 'programmes'} by NQF level`,
     count: (shown, total) =>
       shown === total
         ? `Showing all ${total} courses`
@@ -51,11 +54,11 @@ export const coursesPage = {
     },
   },
 
+  // The "By NQF level" view. Must not suggest prerequisites or a set path.
   levels: {
-    eyebrow: 'Levels at a glance',
-    heading: 'Every programme by NQF level',
-    // Must not suggest prerequisites or a set path.
-    lead: 'An overview of where each programme sits on the National Qualifications Framework. The level reflects a programme’s complexity; each programme is booked on its own.',
+    lead: 'Where each programme sits on the National Qualifications Framework. The level reflects a programme’s complexity; each programme is booked on its own, with no prerequisites implied.',
+    acceleratorsNote:
+      'Workplace Accelerators are not NQF-rated, so they are not shown in this view.',
     axisLabel: 'NQF level',
   },
 

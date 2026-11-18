@@ -6,7 +6,7 @@ import WhatsAppIcon from '@/components/brand/WhatsAppIcon'
 import AcceleratorCard from '@/components/courses/AcceleratorCard'
 import AcceleratorsBand from '@/components/courses/AcceleratorsBand'
 import CourseFilters from '@/components/courses/CourseFilters'
-import LevelsAtAGlance from '@/components/courses/LevelsAtAGlance'
+import LevelView from '@/components/courses/LevelView'
 import ProgrammeCard from '@/components/courses/ProgrammeCard'
 import CountUp from '@/components/motion/CountUp'
 import Reveal from '@/components/motion/Reveal'
@@ -19,7 +19,7 @@ import Eyebrow from '@/components/ui/Eyebrow'
 import Heading from '@/components/ui/Heading'
 import IconRing from '@/components/ui/IconRing'
 import Section from '@/components/ui/Section'
-import { coursesPage as copy, enquiry } from '@/data/course-pages'
+import { coursesPage as copy } from '@/data/course-pages'
 import { regions } from '@/data/regions'
 import { telHref, whatsappHref } from '@/lib/contact'
 import {
@@ -147,6 +147,16 @@ function CourseBrowser({ region, courses }) {
       preventScrollReset: true,
     })
   const clear = () => onChange({ category: null, level: null, q: null })
+  const levelView = filters.view === 'level'
+  // Level view: the filtered programmes only (accelerators have no NQF level).
+  const levelGroups = categories
+    .map((category) => ({
+      category,
+      courses: results.filter((c) => c.category === category.id && isProgramme(c)).sort(byLevel),
+    }))
+    .filter((group) => group.courses.length)
+  const shownLevels = levels.filter((level) => results.some((c) => c.nqfLevel === level))
+  const levelCount = levelGroups.reduce((n, group) => n + group.courses.length, 0)
 
   const programmeGroups = categories
     .map((category) => ({
@@ -170,7 +180,9 @@ function CourseBrowser({ region, courses }) {
           />
           <div className="mt-4 flex min-h-10 flex-wrap items-center justify-between gap-3 px-1">
             <output aria-live="polite" className="block text-sm font-medium text-grey-600">
-              {copy.filters.count(results.length, courses.length)}
+              {levelView
+                ? copy.filters.levelCount(levelCount)
+                : copy.filters.count(results.length, courses.length)}
             </output>
             {active && (
               <Button variant="ghost" size="sm" onClick={clear}>
@@ -179,7 +191,19 @@ function CourseBrowser({ region, courses }) {
             )}
           </div>
 
-          {!active ? (
+          {levelView ? (
+            levelCount ? (
+              <div className="mt-6">
+                <LevelView
+                  groups={levelGroups}
+                  levels={shownLevels}
+                  showAcceleratorsNote={results.some(isAccelerator) || !filters.category}
+                />
+              </div>
+            ) : (
+              <NoResults onClear={clear} />
+            )
+          ) : !active ? (
             <div className="mt-6 space-y-16">
               {programmeGroups.map((group) => (
                 <CategoryGroup key={group.category.id} {...group} />
@@ -208,14 +232,11 @@ function CourseBrowser({ region, courses }) {
           )}
         </Container>
       </div>
-      {!active && tracks.length > 0 && (
+      {!active && !levelView && tracks.length > 0 && (
         <div className="bg-white pt-10 sm:pt-14">
           <AcceleratorsBand tracks={tracks} />
         </div>
       )}
-
-      <LevelsAtAGlance groups={programmeGroups} levels={levels} />
-      <GroupBooking />
     </>
   )
 }
@@ -262,37 +283,6 @@ function NoResults({ onClear }) {
         {copy.filters.clear}
       </Button>
     </div>
-  )
-}
-
-/** Group / corporate booking line before the final CTA band. */
-function GroupBooking() {
-  const group = copy.group
-  return (
-    <Section tone="white" spacing="compact" className="pt-0 sm:pt-0 lg:pt-0">
-      <Reveal className="flex flex-col gap-6 rounded-panel border border-line bg-surface p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
-        <div className="max-w-xl">
-          <Heading level={2} className="text-h3">
-            {group.heading}
-          </Heading>
-          <p className="mt-2">{group.text}</p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <Button
-            href={whatsappHref(enquiry.group)}
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="secondary"
-            iconStart={WhatsAppIcon}
-          >
-            {group.whatsappLabel}
-          </Button>
-          <Button href={telHref()} variant="secondary" iconStart={Phone}>
-            {group.callLabel}
-          </Button>
-        </div>
-      </Reveal>
-    </Section>
   )
 }
 

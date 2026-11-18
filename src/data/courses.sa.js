@@ -65,6 +65,8 @@ export default [
   },
   {
     slug: 'intermediate-first-responder',
+    cardSummary:
+      'Stabilise severe medical emergencies, manage multiple casualties and coordinate with incoming EMS.',
     region: 'sa',
     type: 'skills-programme',
     category: 'first-aid',
@@ -109,6 +111,8 @@ export default [
   },
   {
     slug: 'advanced-first-aid-responder',
+    cardSummary:
+      'Manage major multi-casualty incidents, apply advanced life-support protocols and lead site triage teams.',
     region: 'sa',
     type: 'skills-programme',
     category: 'first-aid',
@@ -157,6 +161,8 @@ export default [
   // ── Occupational Health & Safety ─────────────────────────────────────────
   {
     slug: 'operational-ohs-risk-assessor',
+    cardSummary:
+      'Identify workplace hazards, reduce legal liability and manage day-to-day safety risks.',
     region: 'sa',
     type: 'skills-programme',
     category: 'ohs',
@@ -191,6 +197,8 @@ export default [
   },
   {
     slug: 'workplace-ohs-risk-assessment-specialist',
+    shortTitle: 'OHS Risk Assessment Specialist',
+    cardSummary: 'Lead professional hazard identification and build comprehensive risk profiles.',
     region: 'sa',
     type: 'skills-programme',
     category: 'ohs',
@@ -226,6 +234,9 @@ export default [
   },
   {
     slug: 'advanced-ohs-compliance-ensurer',
+    shortTitle: 'Advanced OHS Compliance Ensurer',
+    cardSummary:
+      'Design advanced hazard mitigation strategies, audit corporate frameworks and ensure legal alignment.',
     region: 'sa',
     type: 'skills-programme',
     category: 'ohs',
@@ -271,6 +282,8 @@ export default [
   },
   {
     slug: 'incident-investigation-team-leader',
+    cardSummary:
+      'Leadership, legal frameworks and root-cause analysis to direct workplace incident investigations.',
     region: 'sa',
     type: 'skills-programme',
     category: 'ohs',
@@ -314,6 +327,8 @@ export default [
   },
   {
     slug: 'incident-investigation-team-member',
+    cardSummary:
+      'Secure accident scenes, preserve physical evidence and conduct uncontaminated witness interviews.',
     region: 'sa',
     type: 'skills-programme',
     category: 'ohs',
@@ -358,6 +373,7 @@ export default [
   },
   {
     slug: 'ohs-representative-high-risk-work-area',
+    shortTitle: 'OHS Rep: High Risk Work Area',
     region: 'sa',
     type: 'skills-programme',
     category: 'ohs',
@@ -397,6 +413,8 @@ export default [
   // ── Emergency Response & Fire ────────────────────────────────────────────
   {
     slug: 'evacuation-marshal',
+    cardSummary:
+      'Manage panic, guide people along designated escape routes and clear areas during structural emergencies.',
     region: 'sa',
     type: 'skills-programme',
     category: 'emergency-response',
@@ -445,6 +463,9 @@ export default [
   },
   {
     slug: 'emergency-response-and-evacuation-co-ordinator',
+    shortTitle: 'Emergency & Evacuation Co-ordinator',
+    cardSummary:
+      'Oversee, implement and test emergency readiness plans before, during and after a workplace emergency.',
     region: 'sa',
     type: 'skills-programme',
     category: 'emergency-response',
@@ -491,6 +512,7 @@ export default [
   // Module names follow the client's "book now" list of 12, grouped as the tracks group them.
   {
     slug: 'professional-communicator-accelerator',
+    icon: 'MessagesSquare',
     region: 'sa',
     type: 'accelerator',
     category: 'workplace-accelerators',
@@ -513,6 +535,7 @@ export default [
   },
   {
     slug: 'administrative-coordinator-accelerator',
+    icon: 'CalendarClock',
     region: 'sa',
     type: 'accelerator',
     category: 'workplace-accelerators',
@@ -535,6 +558,7 @@ export default [
   },
   {
     slug: 'financial-and-hr-foundations-accelerator',
+    icon: 'Calculator',
     region: 'sa',
     type: 'accelerator',
     category: 'workplace-accelerators',

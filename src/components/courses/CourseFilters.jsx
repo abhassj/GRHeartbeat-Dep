@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { LayoutGroup, m } from 'motion/react'
-import { ChevronDown, Search, X } from 'lucide-react'
+import { ChartNoAxesColumnIncreasing, ChevronDown, LayoutGrid, Search, X } from 'lucide-react'
 import { coursesPage } from '@/data/course-pages'
 import { courseLabels } from '@/data/course-labels'
 import { usePinsNav } from '@/hooks/useNavPin'
@@ -99,7 +99,28 @@ export default function CourseFilters({ filters, categories, counts, total, leve
             </ul>
           </LayoutGroup>
 
-          <div className="flex min-w-0 gap-2">
+          <div className="flex min-w-0 flex-wrap gap-2 sm:flex-nowrap">
+            <fieldset className="inline-flex h-10 shrink-0 rounded-full border border-line bg-white p-0.5">
+              <legend className="sr-only">{copy.viewLabel}</legend>
+              {[
+                ['cards', LayoutGrid],
+                ['level', ChartNoAxesColumnIncreasing],
+              ].map(([view, Icon]) => (
+                <button
+                  key={view}
+                  type="button"
+                  aria-pressed={filters.view === view}
+                  onClick={() => onChange({ view: view === 'cards' ? null : view })}
+                  className={cx(
+                    'inline-flex items-center gap-1.5 rounded-full px-3 text-sm font-semibold whitespace-nowrap transition-colors duration-200',
+                    filters.view === view ? 'bg-navy text-white' : 'text-ink hover:text-pulse-red',
+                  )}
+                >
+                  <Icon aria-hidden size={16} />
+                  {copy.views[view]}
+                </button>
+              ))}
+            </fieldset>
             <label htmlFor={ids.level} className="sr-only">
               {copy.levelLabel}
             </label>
@@ -126,7 +147,7 @@ export default function CourseFilters({ filters, categories, counts, total, leve
               />
             </span>
 
-            <span className="relative min-w-0 flex-1 lg:w-64 lg:flex-none">
+            <span className="relative min-w-0 flex-1 basis-full sm:basis-auto lg:w-56 lg:flex-none">
               <label htmlFor={ids.search} className="sr-only">
                 {copy.searchLabel}
               </label>

@@ -34,14 +34,16 @@ export default function FinalCta() {
           data-tone="dark"
           className="rounded-t-panel bg-pulse-red px-6 pt-14 pb-24 text-white [--heading-color:var(--color-white)] sm:px-12 sm:pt-16 lg:px-16"
         >
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <Reveal className="max-w-xl">
+          {/* Heading, then the actions: one row from 640px (never wrapping from 1024px), and
+              full-width stacked buttons on phones. */}
+          <div className="flex flex-col gap-8">
+            <Reveal className="max-w-2xl">
               <Heading id="final-cta-heading" level={2}>
                 {copy.heading}
               </Heading>
               <p className="mt-3 text-lead text-white/95">{copy.text}</p>
             </Reveal>
-            <div className="flex flex-wrap gap-3">
+            <div className="grid gap-3 sm:flex sm:flex-wrap lg:flex-nowrap [&_a]:w-full sm:[&_a]:w-auto [&>*]:w-full sm:[&>*]:w-auto">
               <HeartbeatButton variant="white" href={telHref()} iconStart={Phone}>
                 {copy.callLabel}
               </HeartbeatButton>

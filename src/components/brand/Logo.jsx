@@ -3,7 +3,7 @@ import { cx } from '@/lib/cx'
 
 /**
  * The brand lockup (transparent WebP, 1x/2x). Size it by height in px (e.g. h-[42px] w-auto):
- * the exports are made for heights up to 48 px. Pass alt="" when a link labels it.
+ * the exports are made for heights up to 64 px. Pass alt="" when a link labels it.
  */
 export default function Logo({ alt = brand.logo.alt, className, ...props }) {
   return (
@@ -29,11 +29,11 @@ export function FooterLogo({ variant = brand.footerLogo, className }) {
     <span
       className={cx(
         'inline-flex',
-        variant === 'chip' && 'rounded-2xl bg-white px-4 py-3 shadow-card',
+        variant === 'chip' && 'rounded-2xl bg-white px-5 py-4 shadow-card',
         className,
       )}
     >
-      <Logo alt="" className="h-[44px] w-auto" />
+      <Logo alt="" className="h-[64px] w-auto" />
     </span>
   )
 }

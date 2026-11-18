@@ -9,12 +9,13 @@ export const brand = {
   logo: {
     // Trimmed (alpha < 8 zeroed, 2% transparent padding, light edge fringe removed) from
     // docs/brand/logo-master.png, which is the master for any later export. Transparent
-    // background. Rendered at most 48 CSS px tall, so 1x = 48 px and 2x = 96 px tall.
+    // background. Rendered at most 64 CSS px tall (footer), so 1x = 64 px and 2x = 128 px tall
+    // (2x is WebP q95: lossless would be over 60 KB).
     // TODO(client): SVG and a reversed (light-on-dark) version of the approved logo.
     src: logo1x,
     srcSet: `${logo1x} 1x, ${logo2x} 2x`,
-    width: 182,
-    height: 48,
+    width: 243,
+    height: 64,
     alt: 'GR Heartbeat Training Academy & Consulting',
   },
   // How the footer shows the logo on slate: 'chip' (on a white chip, the default) or

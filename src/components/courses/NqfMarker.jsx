@@ -8,8 +8,8 @@ const MAX = 10
  * never depends on colour or shape alone. Without the label it carries an accessible name.
  */
 export default function NqfMarker({ level, label = true, size = 'sm', className }) {
-  const height = size === 'lg' ? 'h-7' : 'h-4'
-  const bar = size === 'lg' ? 'w-1.5' : 'w-1'
+  const height = size === 'lg' ? 'h-8' : 'h-5'
+  const bar = size === 'lg' ? 'w-2' : 'w-1.5'
   return (
     <span className={cx('inline-flex items-center gap-2.5', className)}>
       <span
@@ -24,9 +24,10 @@ export default function NqfMarker({ level, label = true, size = 'sm', className 
             className={cx(
               'rounded-full',
               bar,
-              index + 1 === level ? 'bg-navy' : index < level ? 'bg-navy/25' : 'bg-grey-200',
+              // Filled (navy) vs empty (grey-400): well over 3:1 non-text contrast.
+              index < level ? 'bg-navy' : 'bg-grey-400',
             )}
-            style={{ height: `${28 + index * 8}%` }}
+            style={{ height: `${30 + index * 7.5}%` }}
           />
         ))}
       </span>

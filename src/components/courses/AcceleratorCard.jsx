@@ -17,7 +17,7 @@ import { getIcon } from '@/lib/icons'
  * (WhatsApp). Navy only: accelerators carry no red, accreditation or NQF level.
  */
 export default function AcceleratorCard({ course, headingLevel = 3 }) {
-  const Icon = getIcon(getCategory(course.category)?.icon)
+  const Icon = getIcon(course.icon ?? getCategory(course.category)?.icon)
   return (
     <Card tone="white" padding="none" className="flex h-full flex-col shadow-card">
       <div className="flex flex-1 flex-col p-6 sm:p-7">

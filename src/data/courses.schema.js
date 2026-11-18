@@ -29,6 +29,8 @@ import { categories } from './categories.js'
  * @property {string} title
  * @property {string} category             An id from categories.js
  * @property {string} summary              1–2 sentences
+ * @property {string} [cardSummary]        Optional ≤ 110-char shortening of the summary for cards
+ * @property {string} [shortTitle]         Optional ≤ 40-char title for tight spaces (level view)
  * @property {string[]} [audience]         Who it's for, 0–6 chips (empty hides the section)
  * @property {string[]} [outcomes]         What you'll learn, 0–6 points (empty hides the section).
  *                                         Accelerators: outcomes[i] describes modules[i].
@@ -52,6 +54,7 @@ import { categories } from './categories.js'
  * Accelerators:
  * @property {string} [bestFor]            (required)
  * @property {string[]} [modules]          (required, ≥ 1)
+ * @property {string} [icon]               A lucide icon name (src/lib/icons.js) for the track card
  *
  * Optional for every course (section hidden when absent/empty):
  * @property {string[]} [unitStandards]   @property {string[]} [requirements]
@@ -85,6 +88,9 @@ export const LIST_FIELDS = [
   'title',
   'category',
   'summary',
+  'cardSummary',
+  'shortTitle',
+  'icon',
   'programmeCode',
   'accreditation',
   'nqfLevel',
@@ -106,6 +112,8 @@ export const toListEntry = (course) => {
 }
 
 export const LIMITS = {
+  cardSummary: 110,
+  shortTitle: 40,
   audience: [0, 6],
   outcomes: [0, 6],
   featuredPerRegion: 6,
@@ -121,6 +129,8 @@ const COMMON_FIELDS = [
   'title',
   'category',
   'summary',
+  'cardSummary',
+  'shortTitle',
   'audience',
   'outcomes',
   'featured',
@@ -146,7 +156,7 @@ const PROGRAMME_FIELDS = [
   'portfolioOfEvidence',
   'assessment',
 ]
-const ACCELERATOR_FIELDS = ['bestFor', 'modules', 'accreditation']
+const ACCELERATOR_FIELDS = ['bestFor', 'modules', 'accreditation', 'icon']
 const FIELDS = {
   'skills-programme': [...COMMON_FIELDS, ...PROGRAMME_FIELDS],
   accelerator: [...COMMON_FIELDS, ...ACCELERATOR_FIELDS],
@@ -186,6 +196,14 @@ export function validateCourse(course, { categoryIds = categories.map((c) => c.i
   if (!categoryIds.includes(course.category)) {
     fail('category', `must be one of the categories in categories.js: ${categoryIds.join(', ')}`)
   }
+  for (const field of ['cardSummary', 'shortTitle']) {
+    if (course[field] === undefined) continue
+    if (!isText(course[field])) fail(field, 'must be text (or left out)')
+    else if (course[field].length > LIMITS[field]) {
+      fail(field, `must be at most ${LIMITS[field]} characters (has ${course[field].length})`)
+    }
+  }
+  if (course.icon !== undefined && !isText(course.icon)) fail('icon', 'must be a lucide icon name')
   for (const field of ['audience', 'outcomes']) {
     const [min, max] = LIMITS[field]
     const list = course[field]

@@ -16,8 +16,8 @@ import { cx } from '@/lib/cx'
 import { ease, transition } from '@/lib/motion'
 
 const SCROLLED_AT = 24
-// Layout height is 72px; once scrolled, the pill background scales to 64px (transform only).
-const SHRUNK = 64 / 72
+// Once scrolled, the pill background scales down 7% (transform only; --nav-h is 76/84px).
+const SHRUNK = 0.93
 
 const activeIdFor = (pathname) =>
   mainNav.find((item) =>
@@ -83,11 +83,11 @@ export default function Navbar() {
 
           <m.div
             className="origin-left justify-self-start"
-            animate={{ scale: scrolled ? 0.92 : 1 }}
+            animate={{ scale: scrolled ? SHRUNK : 1 }}
             transition={transition.base}
           >
             <Link to="/" className="flex rounded-lg" aria-label={navLabels.homeLink}>
-              <Logo alt="" className="h-[42px] w-auto max-w-none sm:h-[48px]" />
+              <Logo alt="" className="h-[46px] w-auto max-w-none sm:h-[54px]" />
             </Link>
           </m.div>
 

@@ -257,8 +257,14 @@
   :root {
     --banner-h: 0px;
     --nav-inset: 16px;
-    --nav-h: 72px;
+    --nav-h: 76px;
     --nav-offset: calc(var(--banner-h) + var(--nav-inset) + var(--nav-h) + 16px);
+  }
+
+  @media (min-width: 640px) {
+    :root {
+      --nav-h: 84px;
+    }
   }
 
   [id] {

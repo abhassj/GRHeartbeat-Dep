@@ -1,5 +1,5 @@
 /*
- * Course list filters. The URL is the only state (?category=&level=&q=), so filtered views
+ * Course list filters. The URL is the only state (?category=&level=&q=&view=), so filtered views
  * are shareable and survive refresh. Unknown values are ignored rather than erroring.
  */
 
@@ -13,6 +13,8 @@ export function readFilters(params, { categoryIds, levels }) {
     category: categoryIds.includes(category) ? category : null,
     level: levels.includes(level) ? level : null,
     q: (params.get('q') ?? '').slice(0, 80),
+    // 'cards' (default) or 'level' (programmes laid out by NQF level).
+    view: params.get('view') === 'level' ? 'level' : 'cards',
   }
 }
 

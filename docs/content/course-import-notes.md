@@ -142,3 +142,30 @@ Please answer these. Items 1 to 4 are marked "needs review" on the site until th
 - Each track has a one-line summary made from its own module names (e.g. "Targeted upskilling in business email, business writing and customer inquiry handling."). No new claims.
 - The emoji (📈 🗂️ 💼) were removed. The site uses its own icons.
 - No accreditation, NQF level or credits are shown for the accelerators.
+
+## Short versions for course cards and the level view
+
+Course cards show a shortened summary (110 characters at most), cut down from the summary above. No new claims were added. The full summary appears on each programme's page.
+
+| Programme | Card summary |
+| --- | --- |
+| SP-230802 Intermediate First Responder | Stabilise severe medical emergencies, manage multiple casualties and coordinate with incoming EMS. |
+| SP-230803 Advanced First Aid Responder | Manage major multi-casualty incidents, apply advanced life-support protocols and lead site triage teams. ("administer emergency oxygen" left out for length) |
+| SP-250603 Operational OHS Risk Assessor | Identify workplace hazards, reduce legal liability and manage day-to-day safety risks. |
+| SP-250602 Workplace OHS Risk Assessment Specialist | Lead professional hazard identification and build comprehensive risk profiles. |
+| SP-250601 Advanced OHS Compliance Ensurer | Design advanced hazard mitigation strategies, audit corporate frameworks and ensure legal alignment. |
+| SP-250818 Incident Investigation Team Leader | Leadership, legal frameworks and root-cause analysis to direct workplace incident investigations. |
+| SP-250906 Incident Investigation Team Member | Secure accident scenes, preserve physical evidence and conduct uncontaminated witness interviews. ("to find the true root causes" left out for length) |
+| SP-250817 Evacuation Marshal | Manage panic, guide people along designated escape routes and clear areas during structural emergencies. |
+| SP-250707 Emergency Response and Evacuation Co-ordinator | Oversee, implement and test emergency readiness plans before, during and after a workplace emergency. |
+
+Short titles, used only in the compact "By NQF level" view:
+
+| Programme | Short title |
+| --- | --- |
+| SP-250602 Workplace Occupational Health and Safety Risk Assessment Specialist | OHS Risk Assessment Specialist |
+| SP-250601 Advanced Occupational Health and Safety (OHS) Compliance Ensurer | Advanced OHS Compliance Ensurer |
+| SP-230816 OHS Representative High Risk Work Area | OHS Rep: High Risk Work Area |
+| SP-250707 Emergency Response and Evacuation Co-ordinator | Emergency & Evacuation Co-ordinator |
+
+Please tell us if you would like different wording for any of these.

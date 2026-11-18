@@ -49,7 +49,9 @@ export default function ProgrammeCard({ course, headingLevel = 3 }) {
             {course.title}
           </Link>
         </Heading>
-        <p className="mt-2 line-clamp-2 text-[0.9375rem] leading-relaxed">{course.summary}</p>
+        <p className="mt-2 line-clamp-3 text-[0.9375rem] leading-relaxed">
+          {course.cardSummary ?? course.summary}
+        </p>
 
         <dl className="mt-auto grid grid-cols-3 gap-2 pt-5 text-sm">
           {facts.map(([value, label]) => (

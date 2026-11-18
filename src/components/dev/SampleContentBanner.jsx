@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { FlaskConical } from 'lucide-react'
 import { sampleBannerText } from '@/data/dev'
 import { isUsingSampleClients } from '@/lib/clients'
@@ -6,13 +6,13 @@ import { isUsingSampleCourses } from '@/lib/courses'
 import { SAMPLES_ENABLED } from '@/lib/samples'
 import { isUsingSampleTrust } from '@/lib/trust'
 
-const HEIGHT = '28px'
-
 /**
- * Thin amber bar shown whenever sample fixtures (courses, client logos) stand in for real content.
- * Never renders in production builds (samples are compiled out there).
+ * Thin amber bar shown whenever sample fixtures stand in for real content. It names only
+ * what is actually sampled, wraps on narrow screens, and publishes its real height as
+ * --banner-h so the navbar sits below it. Never renders in production builds.
  */
 export default function SampleContentBanner() {
+  const ref = useRef(null)
   const using = SAMPLES_ENABLED && {
     courses: isUsingSampleCourses(),
     clients: isUsingSampleClients(),
@@ -21,20 +21,28 @@ export default function SampleContentBanner() {
   const show = Boolean(using && (using.courses || using.clients || using.trust))
 
   useLayoutEffect(() => {
-    if (!show) return
-    document.documentElement.style.setProperty('--banner-h', HEIGHT)
-    return () => document.documentElement.style.removeProperty('--banner-h')
+    const node = ref.current
+    if (!show || !node) return
+    const root = document.documentElement
+    const update = () => root.style.setProperty('--banner-h', `${node.offsetHeight}px`)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(node)
+    return () => {
+      observer.disconnect()
+      root.style.removeProperty('--banner-h')
+    }
   }, [show])
 
   if (!show) return null
   return (
     <div
+      ref={ref}
       role="note"
-      className="fixed inset-x-0 top-0 z-[60] flex items-center justify-center gap-2 overflow-hidden border-b border-amber/20 bg-amber-50 px-4 text-xs font-semibold text-amber"
-      style={{ height: HEIGHT }}
+      className="fixed inset-x-0 top-0 z-[60] flex items-center justify-center gap-2 border-b border-amber/20 bg-amber-50 px-4 py-1.5 text-center text-xs leading-snug font-semibold text-amber"
     >
       <FlaskConical aria-hidden size={14} className="shrink-0" />
-      <span className="min-w-0 truncate">{sampleBannerText(using)}</span>
+      <span className="min-w-0">{sampleBannerText(using)}</span>
     </div>
   )
 }
