@@ -311,6 +311,7 @@ Dark `bg-monitor-grid` section, with a 24 px radius panel inset from the page ed
   - The **story as a vertical timeline** (2013 founding → today). The line draws with scroll, and milestones pop in. Milestone content is `TODO(client)`.
   - Founders' background: emergency care practitioners with 25+ years at the KZN Department of Health; qualified assessors, facilitators and moderators.
   - Mission / Vision / Values cards; team grid (`TODO(client)` photos, hover reveals role); accreditations in full with numbers + the company profile PDF download; clients marquee; final CTA.
+- [ ] **Enquiry form fields** (client brief, Nov 2026), Web3Forms: Full name, Company name, Course or training required (pre-filled from `/contact?course=<slug>`, which the course pages already link to), Number of participants, Location, Email, Phone.
 - [ ] `/contact`:
   - Two columns. Left: contact cards (Call, WhatsApp, Email, Location), each with an icon in an `IconRing` and a hover lift.
   - Right: the Web3Forms form (name, phone, email, region select, course select populated from data with a "Not sure yet" option, pre-filled from `?course=`, and message). When there are no courses, the course select becomes a category select. It has inline validation, a honeypot, a loading state, and success/error states. On success, the button morphs into a check with a single heartbeat pulse.

@@ -28,8 +28,8 @@ export const categories = [
     description:
       'Accredited programmes in workplace risk assessment, OHS compliance and incident investigation.',
     icon: 'ShieldCheck',
-    // TODO(client): a photo for this category (none suitable on the old site).
-    image: null,
+    // A workplace first aid kit (placeholder). TODO(client): a real OHS training photo.
+    image: 'firstAidKit',
     accent: 'navy',
   },
   {

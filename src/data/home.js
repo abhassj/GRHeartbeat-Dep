@@ -5,7 +5,8 @@ import { site, yearsOfHistory } from '@/data/site'
 /*
  * Home page copy, sections 4.1–4.8 of the plan. Built in Phase 4.
  * All wording here is DRAFTED and deliberately generic. TODO(client): review this file.
- * Facts used: Durban, 12+ years, the accredited programme count (from courses.sa.js). Courses, pillars and chips come
+ * Facts used: 13+ years, South Africa, the corporate and private sectors, the accredited
+ * programme count and delivery options (from courses.sa.js). Courses, pillars and chips come
  * from lib/courses.js; photos are ids from data/photos.js.
  */
 
@@ -14,24 +15,27 @@ const stat = (key, value, label, icon, suffix = '+') =>
 
 export const home = {
   meta: {
-    title: `${site.name} | First aid, health and safety training in ${site.location.city}`,
-    description: `First aid, health and safety, and emergency response training in ${site.location.city}, ${site.location.country}.`,
+    title: `${site.name} | Accredited first aid, health and safety training in ${site.location.country}`,
+    description: `QCTO-accredited first aid, health and safety and emergency response training for the corporate and private sectors in ${site.location.country}. Blended or distance learning.`,
   },
 
   // 4.1 Hero
   hero: {
-    eyebrow: `${site.location.city} · ${yearsOfHistory()}+ years of training`,
+    eyebrow: `Corporate & private training · ${yearsOfHistory()}+ years`,
     // TODO(client): choose the final motto. This is a draft placeholder (plan option 1).
     motto: { lead: 'Ready when', accent: 'it matters.' },
     mottoAlternates: ['Train today. Save a life tomorrow.', 'Skills that keep hearts beating.'],
-    subline:
-      'Practical first aid, health and safety, and emergency response training for people and teams.',
+    subline: `QCTO-accredited first aid, health and safety and emergency response training for the corporate and private sectors in ${site.location.country}.`,
     primaryCta: { label: 'Explore courses', to: '/courses/sa' },
-    secondaryCta: { label: 'Book group training', to: '/contact' },
+    // WhatsApp until the contact form exists (Phase 6). TODO(client): review the message.
+    secondaryCta: {
+      label: 'WhatsApp us',
+      whatsappMessage: `Hi ${site.name}, I'd like to enquire about your training.`,
+    },
     trustItems: [
       'Practical, hands-on sessions',
       'For teams and individuals',
-      `Based in ${site.location.city}`,
+      'Blended or distance learning',
     ],
     // One control pauses the video and every decorative loop (WCAG 2.2.2).
     motionLabels: motionControl,
@@ -56,10 +60,79 @@ export const home = {
     loopCrossfadeMs: 300,
   },
 
-  // 4.2 Trust strip — the accreditation badges render only once site.accreditations is confirmed.
+  // 4.2 Trust strip: data-backed facts only (lib/trust.js computes the counts).
   trustStrip: {
+    label: 'At a glance',
     accreditedBy: 'Accredited by',
-    line: `${yearsOfHistory()}+ years of health and safety training in ${site.location.city}`,
+    years: (n) => `${n}+ years in business`,
+    programmes: (n) => `${n} QCTO-accredited programmes`,
+    sectors: 'Corporate & private sectors',
+    delivery: 'Blended or distance learning',
+  },
+
+  // Who we train (directly under the trust strip). Drafted from facts we have (course list,
+  // delivery options). "Private sector" is read as private individuals, pending the client's
+  // confirmation. TODO(client): review this copy and confirm the reading of "private sector".
+  whoWeTrain: {
+    eyebrow: 'Who we train',
+    heading: { lead: 'Training for companies', accent: 'and individuals' },
+    lead: 'Book training for a whole team, or a place for yourself.',
+    corporate: {
+      id: 'corporate',
+      icon: 'Building2',
+      eyebrow: 'Corporate sector',
+      title: 'Train your team',
+      text: 'Accredited workplace training for companies and teams, booked as a group for your staff.',
+      points: [
+        (n) => `${n} QCTO-accredited programmes in first aid, OHS and emergency response`,
+        () => 'Group bookings for your staff',
+        () => 'Blended or distance learning',
+        () => 'Workplace Accelerator tracks for office skills',
+      ],
+      primary: {
+        label: 'Book for your team',
+        whatsappMessage: `Hi ${site.name}, I'd like to arrange training for our company, around [number] staff.`,
+      },
+      secondary: { label: 'See programmes', to: '/courses/sa' },
+    },
+    private: {
+      id: 'private',
+      icon: 'UserRound',
+      eyebrow: 'Private sector',
+      title: 'Book your own place',
+      text: 'For individuals booking their own place, to upskill or to meet a job requirement.',
+      points: [
+        () => 'Book a single place on a programme',
+        (n, levels) => (levels ? `NQF Levels ${levels[0]}–${levels[1]}` : null),
+        () => 'Distance learning is 100% remote and self-paced',
+      ],
+      primary: { label: 'Find a course', to: '/courses/sa' },
+      secondary: {
+        label: 'WhatsApp us',
+        whatsappMessage: `Hi ${site.name}, I'd like to book a place on a course for myself.`,
+      },
+    },
+  },
+
+  // Accreditations (after Who we are). Confirmed items only in production (lib/accreditations).
+  accreditations: {
+    eyebrow: 'Accreditations',
+    heading: { lead: 'Accredited,', accent: 'and on record' },
+    lead: 'Our skills programmes are accredited by the Quality Council for Trades and Occupations.',
+    featuredCta: 'Browse accredited programmes',
+    featuredTo: '/courses/sa',
+    programmes: (n, levels) =>
+      `${n} accredited skills programmes${levels ? ` at NQF Levels ${levels[0]}–${levels[1]}` : ''}`,
+    providerNumber: (n) => `Provider accreditation no. ${n}`,
+    unconfirmed: 'Unconfirmed (dev only)',
+  },
+
+  // Training in action: photo gallery from photos.js (gallery ids in data/gallery.js).
+  gallery: {
+    eyebrow: 'Training in action',
+    heading: { lead: 'Training', accent: 'in action' },
+    // TODO(client): real training photos (see docs/content/photo-request.md).
+    lead: 'A look at practical first aid and CPR training.',
   },
 
   // 4.3 Who we are

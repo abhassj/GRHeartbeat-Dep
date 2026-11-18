@@ -7,6 +7,7 @@ import Container from '@/components/ui/Container'
 import Eyebrow from '@/components/ui/Eyebrow'
 import Heading from '@/components/ui/Heading'
 import { accelerators as copy } from '@/data/accelerators'
+import { PROBLEM_ICONS } from '@/components/courses/problem-icons'
 import { getIcon } from '@/lib/icons'
 
 /**
@@ -33,7 +34,7 @@ export default function AcceleratorsBand({ tracks, headingId = 'accelerators-hea
             </Reveal>
             <RevealStagger as="ul" className="grid gap-3 self-center">
               {copy.problems.map((problem) => {
-                const Icon = getIcon(problem.icon)
+                const Icon = getIcon(problem.icon, PROBLEM_ICONS)
                 return (
                   <RevealItem
                     as="li"

@@ -10,7 +10,7 @@ export const about = {
   hero: {
     eyebrow: 'About us',
     title: 'Who we are',
-    intro: `${site.name} is a health and safety training academy based in ${site.location.city}, with ${yearsOfHistory()}+ years of experience.`,
+    intro: `${site.name} is a South African health and safety training academy with ${yearsOfHistory()}+ years of experience, training the corporate and private sectors.`,
     photo: 'cprClass',
   },
 
@@ -28,7 +28,7 @@ export const about = {
 
   story: {
     heading: 'Our story',
-    intro: `For more than ${yearsOfHistory()} years we have been training people in ${site.location.city}.`,
+    intro: `For more than ${yearsOfHistory()} years we have been training people across ${site.location.country}.`,
     // TODO(client): milestones for the timeline: { year, title, text }. Hidden while empty.
     milestones: [],
   },

@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { Check } from 'lucide-react'
+import { Calculator, CalendarClock, Check, MessagesSquare } from 'lucide-react'
 import WhatsAppIcon from '@/components/brand/WhatsAppIcon'
 import Button from '@/components/ui/Button'
 import Card from '@/components/ui/Card'
@@ -8,16 +8,19 @@ import IconRing from '@/components/ui/IconRing'
 import { accelerators as copy } from '@/data/accelerators'
 import { courseLabels } from '@/data/course-labels'
 import { enquiry } from '@/data/course-pages'
-import { whatsappHref } from '@/lib/contact'
+import { whatsappLink } from '@/lib/contact'
 import { courseUrl, getCategory } from '@/lib/courses'
 import { getIcon } from '@/lib/icons'
+
+// Track icons (named in courses.sa.js); local so they load with the course pages only.
+const TRACK_ICONS = { Calculator, CalendarClock, MessagesSquare }
 
 /**
  * Workplace Accelerator track: title, "Best for", its modules and an Enquire button
  * (WhatsApp). Navy only: accelerators carry no red, accreditation or NQF level.
  */
 export default function AcceleratorCard({ course, headingLevel = 3 }) {
-  const Icon = getIcon(course.icon ?? getCategory(course.category)?.icon)
+  const Icon = getIcon(course.icon ?? getCategory(course.category)?.icon, TRACK_ICONS)
   return (
     <Card tone="white" padding="none" className="flex h-full flex-col shadow-card">
       <div className="flex flex-1 flex-col p-6 sm:p-7">
@@ -48,9 +51,7 @@ export default function AcceleratorCard({ course, headingLevel = 3 }) {
         <Button
           variant="secondary"
           size="sm"
-          href={whatsappHref(enquiry.accelerator(course))}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...whatsappLink(enquiry.accelerator(course))}
           iconStart={WhatsAppIcon}
           aria-label={copy.enquireAbout(course.title)}
         >

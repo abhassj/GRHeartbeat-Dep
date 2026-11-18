@@ -10,7 +10,7 @@ import Container from '@/components/ui/Container'
 import Eyebrow from '@/components/ui/Eyebrow'
 import Heading from '@/components/ui/Heading'
 import { ukPage as copy } from '@/data/course-pages'
-import { whatsappHref } from '@/lib/contact'
+import { whatsappLink } from '@/lib/contact'
 
 /**
  * A region that is not live yet (the UK): status, contact actions and a link to the South
@@ -37,13 +37,7 @@ export default function CoursesComingSoon() {
             </Heading>
             <p className="mt-5 max-w-xl text-lead">{copy.lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button
-                size="lg"
-                href={whatsappHref(copy.whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                iconStart={WhatsAppIcon}
-              >
+              <Button size="lg" {...whatsappLink(copy.whatsappMessage)} iconStart={WhatsAppIcon}>
                 {copy.whatsappLabel}
               </Button>
               <Button size="lg" to={copy.contactTo} variant="secondary" iconStart={Mail}>

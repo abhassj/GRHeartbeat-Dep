@@ -17,7 +17,7 @@ import IconRing from '@/components/ui/IconRing'
 import Section from '@/components/ui/Section'
 import { home } from '@/data/home'
 import { useLayoutReady, useReducedMotionSafe } from '@/hooks/useReducedMotionSafe'
-import { telHref, whatsappHref } from '@/lib/contact'
+import { telHref, whatsappLink } from '@/lib/contact'
 import { getFindYourCourse } from '@/lib/courses'
 import { cx } from '@/lib/cx'
 import { getIcon } from '@/lib/icons'
@@ -104,13 +104,7 @@ function ContactButtons({ message }) {
       <Button href={telHref()} iconStart={Phone}>
         {copy.callLabel}
       </Button>
-      <Button
-        href={whatsappHref(message)}
-        target="_blank"
-        rel="noopener noreferrer"
-        variant="secondary"
-        iconStart={WhatsAppIcon}
-      >
+      <Button {...whatsappLink(message)} variant="secondary" iconStart={WhatsAppIcon}>
         {copy.whatsappLabel}
       </Button>
     </div>
@@ -218,12 +212,7 @@ function UnitedKingdomPanel() {
         </Heading>
         <p className="mt-3 max-w-lg">{uk.text}</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Button
-            href={whatsappHref(uk.whatsappMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            iconStart={WhatsAppIcon}
-          >
+          <Button {...whatsappLink(uk.whatsappMessage)} iconStart={WhatsAppIcon}>
             {uk.whatsappLabel}
           </Button>
           <Button to={uk.contactTo} variant="secondary">

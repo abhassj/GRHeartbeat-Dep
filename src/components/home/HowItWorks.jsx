@@ -14,7 +14,7 @@ import Section from '@/components/ui/Section'
 import { home } from '@/data/home'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useReducedMotionSafe } from '@/hooks/useReducedMotionSafe'
-import { whatsappHref } from '@/lib/contact'
+import { whatsappLink } from '@/lib/contact'
 
 const number = (index) => String(index + 1).padStart(2, '0')
 
@@ -116,9 +116,7 @@ export default function HowItWorks() {
                   <p className="mt-2 text-[0.9375rem]">{item.detail}</p>
                   {item.validity && <p className="mt-2 text-sm text-navy">{item.validity}</p>}
                   <Button
-                    href={whatsappHref(specials.whatsappMessage(item.offer))}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...whatsappLink(specials.whatsappMessage(item.offer))}
                     variant="secondary"
                     size="sm"
                     iconStart={WhatsAppIcon}

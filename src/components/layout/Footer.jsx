@@ -14,12 +14,14 @@ import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useReducedMotionSafe } from '@/hooks/useReducedMotionSafe'
 import { useSmoothScroll } from '@/hooks/useSmoothScroll'
 import { categoryUrl, getCategories } from '@/lib/courses'
-import { mailtoHref, telHref, whatsappHref } from '@/lib/contact'
+import { mailtoHref, telHref, whatsappLink } from '@/lib/contact'
 import { cx } from '@/lib/cx'
 import { focusPageStart } from '@/lib/focus'
 import { transition } from '@/lib/motion'
 
 const year = new Date().getFullYear()
+// Confirmed accreditations only (unconfirmed ones never appear outside development).
+const confirmedAccreditations = site.accreditations.filter((item) => item.confirmed)
 
 const linkClass =
   'inline-flex items-center gap-2 text-white transition-[color,translate] duration-200 hover:translate-x-0.5 hover:text-red-100'
@@ -65,16 +67,19 @@ export default function Footer({ overlap = false }) {
               <FooterLogo />
             </Link>
             <p className="mt-5 max-w-xs text-[0.9375rem]">{copy.about}</p>
-            {site.accreditations.length > 0 && (
+            {confirmedAccreditations.length > 0 && (
               <>
                 <p className="mt-6 text-xs font-bold tracking-[0.12em] text-white uppercase">
                   {copy.accreditationsHeading}
                 </p>
                 <ul className="mt-3 space-y-2 text-sm">
-                  {site.accreditations.map((item) => (
+                  {confirmedAccreditations.map((item) => (
                     <li key={item.id}>
                       <span className="font-semibold text-white">{item.name}</span>
-                      <span className="block text-grey-200">{item.reference}</span>
+                      <span className="block text-grey-200">{item.body}</span>
+                      {item.reference && (
+                        <span className="block text-grey-200">{item.reference}</span>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -133,12 +138,7 @@ export default function Footer({ overlap = false }) {
               </li>
             ))}
             <li>
-              <a
-                href={whatsappHref(whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={linkClass}
-              >
+              <a {...whatsappLink(whatsappMessage)} className={linkClass}>
                 <WhatsAppIcon size={16} className="text-grey-200" />
                 {copy.whatsappLabel}
               </a>

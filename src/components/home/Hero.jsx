@@ -3,6 +3,7 @@ import { m, useScroll, useTransform } from 'motion/react'
 import { ArrowRight, Check } from 'lucide-react'
 import EcgEdge from '@/components/brand/EcgEdge'
 import HeartbeatButton from '@/components/brand/HeartbeatButton'
+import WhatsAppIcon from '@/components/brand/WhatsAppIcon'
 import HeroHeadline from '@/components/home/HeroHeadline'
 import HeroVideo from '@/components/home/HeroVideo'
 import ScrollCue from '@/components/home/ScrollCue'
@@ -12,6 +13,7 @@ import Container from '@/components/ui/Container'
 import Eyebrow from '@/components/ui/Eyebrow'
 import { home } from '@/data/home'
 import { useReducedMotionSafe } from '@/hooks/useReducedMotionSafe'
+import { whatsappLink } from '@/lib/contact'
 import { transition } from '@/lib/motion'
 
 const SEAM_DEPTH = 36
@@ -52,7 +54,12 @@ export default function Hero() {
               <HeartbeatButton to={hero.primaryCta.to} icon={ArrowRight} loopGroup="hero">
                 {hero.primaryCta.label}
               </HeartbeatButton>
-              <Button to={hero.secondaryCta.to} variant="secondary" size="lg">
+              <Button
+                {...whatsappLink(hero.secondaryCta.whatsappMessage)}
+                variant="secondary"
+                size="lg"
+                iconStart={WhatsAppIcon}
+              >
                 {hero.secondaryCta.label}
               </Button>
             </div>

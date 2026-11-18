@@ -55,7 +55,8 @@ export default function CourseFilters({ filters, categories, counts, total, leve
       className="sticky top-[calc(var(--nav-offset)-0.5rem)] z-20 block"
     >
       <div className="rounded-2xl border border-line bg-white/92 p-2 shadow-card backdrop-blur-md sm:p-2.5">
-        <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
+        {/* Two rows at every width: chips, then view toggle, level and search. */}
+        <div className="flex flex-col gap-2">
           <LayoutGroup id="course-chips">
             <ul
               aria-label={copy.categoriesLabel}
@@ -147,7 +148,7 @@ export default function CourseFilters({ filters, categories, counts, total, leve
               />
             </span>
 
-            <span className="relative min-w-0 flex-1 basis-full sm:basis-auto lg:w-56 lg:flex-none">
+            <span className="relative min-w-0 flex-1 basis-full sm:basis-auto lg:max-w-sm">
               <label htmlFor={ids.search} className="sr-only">
                 {copy.searchLabel}
               </label>

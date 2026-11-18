@@ -5,7 +5,9 @@
 //   invalid entry), plus the sample fixtures, videos.js and clients.js.
 // - Fails if another training provider's name or domain appears anywhere under src/
 //   (scripts/forbidden.mjs; the client's source document links to several).
+// - Fails if "Durban" appears anywhere under src/ (client brief: no city on the site).
 // - Prints how many TODO(client) markers remain in each file under src/.
+// - --strict also fails while any gallery or category photo is still a placeholder.
 // - --strict (launch gate): also fails while TODO(client) markers remain or the South
 //   African course list is empty.
 // Plain Node, no dependencies.
@@ -13,7 +15,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { FORBIDDEN_PROVIDERS } from './forbidden.mjs'
+import { FORBIDDEN_PLACES, FORBIDDEN_PROVIDERS } from './forbidden.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const data = (file) => import(pathToFileURL(join(root, 'src/data', file)).href)
@@ -119,6 +121,31 @@ for (const [file, text] of sources) {
   }
 }
 if (!providerHits) ok('no other provider names or domains under src/')
+
+console.log('\nPlaces')
+let placeHits = 0
+for (const [file, text] of sources) {
+  for (const { label, pattern } of FORBIDDEN_PLACES) {
+    if (pattern.test(text)) {
+      placeHits += 1
+      bad(`${file}: contains ${label}`)
+    }
+  }
+}
+if (!placeHits) ok('no city names under src/ (South Africa only)')
+
+// ── Photos (launch gate) ───────────────────────────────────
+console.log('\nPhotos')
+const { placeholderPhotos } = await data('photo-status.js')
+const { galleryPhotoIds } = await data('gallery.js')
+const shown = [...new Set([...galleryPhotoIds, ...categories.map((c) => c.image).filter(Boolean)])]
+const placeholders = shown.filter((id) => placeholderPhotos.includes(id))
+if (!placeholders.length) ok('gallery and category photos are all real')
+else if (strict) bad(`placeholder photos still in use: ${placeholders.join(', ')} (launch gate)`)
+else
+  ok(
+    `${placeholders.length} placeholder photos in use (${placeholders.join(', ')}): --strict fails until replaced`,
+  )
 
 console.log('\nTODO(client) markers')
 const counts = sources

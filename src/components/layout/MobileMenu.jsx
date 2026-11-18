@@ -10,7 +10,7 @@ import { useFocusTrap } from '@/hooks/useFocusTrap'
 import { useReducedMotionSafe } from '@/hooks/useReducedMotionSafe'
 import { useSmoothScroll } from '@/hooks/useSmoothScroll'
 import { getCoursesByRegion, hasCourses } from '@/lib/courses'
-import { telHref, whatsappHref } from '@/lib/contact'
+import { telHref, whatsappLink } from '@/lib/contact'
 import { cx } from '@/lib/cx'
 import { ease, stagger, transition } from '@/lib/motion'
 
@@ -147,9 +147,7 @@ export default function MobileMenu({ id, open, onClose, toggleRef }) {
                 {mobileMenu.callLabel}
               </Button>
               <Button
-                href={whatsappHref(whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...whatsappLink(whatsappMessage)}
                 variant="secondary"
                 iconStart={WhatsAppIcon}
                 className="w-full"

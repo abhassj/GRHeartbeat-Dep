@@ -4,24 +4,35 @@ import FindYourCourse from '@/components/home/FindYourCourse'
 import Hero from '@/components/home/Hero'
 import TrustStrip from '@/components/home/TrustStrip'
 import WhatWeDo from '@/components/home/WhatWeDo'
-import WhoWeAre from '@/components/home/WhoWeAre'
+import WhoWeTrain from '@/components/home/WhoWeTrain'
 import WhyItMatters from '@/components/home/why/WhyItMatters'
 import LazySection from '@/components/layout/LazySection'
 import { home } from '@/data/home'
 import { hasClients } from '@/lib/clients'
 
 /*
- * Home page, sections 4.1–4.8. Background rhythm: white hero → surface trust strip → white →
- * surface → white → dark monitor panel (inset) → white → surface clients → red CTA band →
- * slate footer. At most three EcgDividers (4.9), each drawing once, never looping.
+ * Home page. Order and background rhythm (never two dark blocks touching; at most three
+ * EcgDividers, each drawing once):
+ *   Hero (white) → Trust strip (surface band) → Who we train (white) → Who we are (surface)
+ *   → Accreditations (white) → divider → What we do (surface, sticky) → Find your course
+ *   (white) → divider → Why it matters (dark monitor panel, inset) → How training works
+ *   (white) → Training in action (surface) → [dev: divider → Clients] → red CTA → footer.
+ * Hero, trust strip and Who we train are in the initial bundle; every LazySection below loads
+ * ~600px before it scrolls into view (Who we are is lazy too: its count-up and chrome-text
+ * code are the largest pieces below the fold).
  */
-// Lower sections load on demand (~600px before view) to keep the home first-load small.
+const WhoWeAre = lazy(() => import('@/components/home/WhoWeAre'))
+const Accreditations = lazy(() => import('@/components/home/Accreditations'))
 const HowItWorks = lazy(() => import('@/components/home/HowItWorks'))
+const TrainingInAction = lazy(() => import('@/components/home/TrainingInAction'))
 const Clients = lazy(() => import('@/components/home/Clients'))
 
 // Placeholder heights per breakpoint, measured from the rendered sections (no layout jump).
 const SKELETON = {
-  howItWorks: 'h-[770px] md:h-[556px] lg:h-[630px]',
+  whoWeAre: 'h-[1800px] sm:h-[1690px] md:h-[1770px] lg:h-[1290px] xl:h-[1340px]',
+  accreditations: 'h-[840px] sm:h-[800px] md:h-[810px] lg:h-[780px] xl:h-[740px]',
+  howItWorks: 'h-[786px] sm:h-[775px] md:h-[556px] lg:h-[621px] xl:h-[640px]',
+  trainingInAction: 'h-[1080px] sm:h-[1660px] md:h-[900px] lg:h-[1065px] xl:h-[1120px]',
   clients: 'h-[300px]',
 }
 
@@ -33,14 +44,31 @@ export default function Home() {
       <meta name="description" content={home.meta.description} />
       <Hero />
       <TrustStrip />
-      <WhoWeAre />
-      <EcgDivider className="-mt-6 mb-0 bg-white" />
+      <WhoWeTrain />
+      <LazySection
+        component={WhoWeAre}
+        id="who-we-are"
+        skeleton={SKELETON.whoWeAre}
+        tone="bg-surface"
+      />
+      <LazySection
+        component={Accreditations}
+        id="accreditations"
+        skeleton={SKELETON.accreditations}
+      />
+      <EcgDivider className="bg-white pb-6" />
       <WhatWeDo />
       <FindYourCourse />
       <EcgDivider className="bg-white pb-6" />
       <WhyItMatters />
       <LazySection component={HowItWorks} id="how-it-works" skeleton={SKELETON.howItWorks} />
-      {clients && <EcgDivider className="bg-white pb-6" />}
+      <LazySection
+        component={TrainingInAction}
+        id="training-in-action"
+        skeleton={SKELETON.trainingInAction}
+        tone="bg-surface"
+      />
+      {clients && <EcgDivider className="bg-surface pb-6" />}
       {clients && (
         <LazySection
           component={Clients}

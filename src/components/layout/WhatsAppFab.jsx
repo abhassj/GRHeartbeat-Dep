@@ -4,7 +4,7 @@ import WhatsAppIcon from '@/components/brand/WhatsAppIcon'
 import { whatsappFab as copy } from '@/data/navigation'
 import { useFabBlocked } from '@/hooks/useFabVisibility'
 import { useReducedMotionSafe } from '@/hooks/useReducedMotionSafe'
-import { whatsappHref } from '@/lib/contact'
+import { whatsappLink } from '@/lib/contact'
 import { ease, transition } from '@/lib/motion'
 
 const SHOW_AFTER = 400
@@ -31,11 +31,9 @@ export default function WhatsAppFab() {
       {visible && (
         <m.a
           key="whatsapp-fab"
-          href={whatsappHref(copy.message)}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...whatsappLink(copy.message)}
           aria-label={copy.label}
-          className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 inline-flex size-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-card-hover sm:right-6 sm:bottom-6"
+          className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 inline-flex size-14 items-center justify-center gap-2.5 rounded-full bg-whatsapp text-white shadow-card-hover sm:right-6 sm:bottom-6 md:w-auto md:px-5"
           initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.6, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.8, y: 8 }}
@@ -51,7 +49,11 @@ export default function WhatsAppFab() {
               onAnimationComplete={() => setPulsed(true)}
             />
           )}
-          <WhatsAppIcon size={26} className="relative" />
+          <WhatsAppIcon size={26} className="relative shrink-0" />
+          {/* Static text label from 768px (no animation); icon only on phones. */}
+          <span className="relative hidden text-[0.9375rem] font-semibold md:inline">
+            {copy.label}
+          </span>
         </m.a>
       )}
     </AnimatePresence>

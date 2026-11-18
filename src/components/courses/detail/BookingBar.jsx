@@ -5,7 +5,7 @@ import { courseDetail, enquiry } from '@/data/course-pages'
 import { useFabSlot } from '@/hooks/useFabVisibility'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useReducedMotionSafe } from '@/hooks/useReducedMotionSafe'
-import { whatsappHref } from '@/lib/contact'
+import { whatsappLink } from '@/lib/contact'
 import { isAccelerator } from '@/lib/courses'
 import { transition } from '@/lib/motion'
 
@@ -44,12 +44,7 @@ export default function BookingBar({ course, active }) {
                 </p>
               )}
             </div>
-            <Button
-              href={whatsappHref(message)}
-              target="_blank"
-              rel="noopener noreferrer"
-              iconStart={WhatsAppIcon}
-            >
+            <Button {...whatsappLink(message)} iconStart={WhatsAppIcon}>
               {courseDetail.cta.primary}
             </Button>
           </div>

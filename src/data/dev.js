@@ -1,10 +1,6 @@
 // Development-only copy.
-export const sampleBannerText = ({ courses, clients, trust }) => {
-  const parts = [
-    courses && 'courses',
-    clients && 'client logos',
-    trust && 'accreditation badges',
-  ].filter(Boolean)
+export const sampleBannerText = ({ courses, clients }) => {
+  const parts = [courses && 'courses', clients && 'client logos'].filter(Boolean)
   const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0]
   const note = courses ? '' : ' (courses are real)'
   return `Dev preview: sample ${list}${note}. Real content pending.`

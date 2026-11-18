@@ -78,7 +78,7 @@ export default function WhoWeAre() {
   const tablet = tabletSpans({ ...photos, mission, vision })
 
   return (
-    <Section tone="white" aria-labelledby="who-we-are-heading">
+    <Section tone="surface" aria-labelledby="who-we-are-heading">
       <Reveal className="max-w-2xl">
         <Eyebrow marker>{content.eyebrow}</Eyebrow>
         <Heading id="who-we-are-heading" level={2} className="mt-3">

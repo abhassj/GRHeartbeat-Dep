@@ -11,7 +11,7 @@ import Button from '@/components/ui/Button'
 import { mainNav, navCta, navLabels, whatsappMessage } from '@/data/navigation'
 import { useNavPinned } from '@/hooks/useNavPin'
 import { useReducedMotionSafe } from '@/hooks/useReducedMotionSafe'
-import { whatsappHref } from '@/lib/contact'
+import { whatsappLink } from '@/lib/contact'
 import { cx } from '@/lib/cx'
 import { ease, transition } from '@/lib/motion'
 
@@ -132,10 +132,9 @@ export default function Navbar() {
 
           <div className="col-start-3 flex items-center gap-1.5 justify-self-end sm:gap-2">
             <a
-              href={whatsappHref(whatsappMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...whatsappLink(whatsappMessage)}
               aria-label={navLabels.whatsapp}
+              title={navLabels.whatsapp}
               className="inline-flex size-11 items-center justify-center rounded-full border border-line text-ink transition-colors duration-200 hover:border-whatsapp hover:bg-whatsapp hover:text-white"
             >
               <WhatsAppIcon size={20} />

@@ -63,7 +63,7 @@ export const finalCta = {
 
 export const footer = {
   // Drafted copy. TODO(client): confirm wording for the rebrand.
-  about: `A Durban-based health and safety training academy with ${yearsOfHistory()}+ years of experience.`,
+  about: `A South African health and safety training academy with ${yearsOfHistory()}+ years of experience.`,
   logoLabel: `${site.name} home`,
   accreditationsHeading: 'Accreditations',
   columns: {
@@ -88,7 +88,8 @@ export const footer = {
 }
 
 export const whatsappFab = {
-  label: 'Chat with us on WhatsApp',
+  // Also the visible label from 768px, so the accessible name matches what is shown.
+  label: 'Chat on WhatsApp',
   message: whatsappMessage,
 }
 

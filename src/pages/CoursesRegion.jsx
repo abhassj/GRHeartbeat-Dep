@@ -8,6 +8,7 @@ import AcceleratorsBand from '@/components/courses/AcceleratorsBand'
 import CourseFilters from '@/components/courses/CourseFilters'
 import LevelView from '@/components/courses/LevelView'
 import ProgrammeCard from '@/components/courses/ProgrammeCard'
+import { SectorStrip } from '@/components/home/WhoWeTrain'
 import CountUp from '@/components/motion/CountUp'
 import Reveal from '@/components/motion/Reveal'
 import RevealStagger, { RevealItem } from '@/components/motion/RevealStagger'
@@ -21,7 +22,7 @@ import IconRing from '@/components/ui/IconRing'
 import Section from '@/components/ui/Section'
 import { coursesPage as copy } from '@/data/course-pages'
 import { regions } from '@/data/regions'
-import { telHref, whatsappHref } from '@/lib/contact'
+import { telHref, whatsappLink } from '@/lib/contact'
 import {
   countByCategory,
   filterCourses,
@@ -68,6 +69,7 @@ function RegionCourses({ region }) {
       <meta name="description" content={copy.meta.description(facts.programmes)} />
       <PageHeader facts={facts} />
       {courses.length ? <CourseBrowser region={region} courses={courses} /> : <NoCourses />}
+      {courses.length > 0 && <SectorStrip />}
     </>
   )
 }
@@ -316,9 +318,7 @@ function NoCourses() {
           {empty.callLabel}
         </Button>
         <Button
-          href={whatsappHref(empty.whatsappMessage)}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...whatsappLink(empty.whatsappMessage)}
           variant="secondary"
           iconStart={WhatsAppIcon}
         >

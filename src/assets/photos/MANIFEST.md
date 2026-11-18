@@ -6,9 +6,11 @@ The originals are 1200 px wide, so each is stored at 1200 w and 800 w as WebP (n
 
 | File | Source (old site) | Used for | Client to replace |
 | --- | --- | --- | --- |
-| `cpr-compressions-manikin-1200.webp`, `-800.webp` | `wp-content/uploads/2024/08/Copy-of-8-1.jpg` | Hero poster (until the hero video exists), "Who we are" bento | Yes |
-| `cpr-class-whiteboard-1200.webp`, `-800.webp` | `wp-content/uploads/elementor/thumbs/Copy-of-9-1-….jpg` (original `2024/08/Copy-of-9-1.jpg`) | First Aid category image, "Who we are" bento, first-aid video poster | Yes |
-| `first-aid-kit-1200.webp`, `-800.webp` | `wp-content/uploads/elementor/thumbs/Copy-of-12-….jpg` (original `2024/08/Copy-of-12.jpg`) | OHS video poster, "What we do" pillar fallback | Yes |
+| `cpr-compressions-manikin-1200.webp`, `-800.webp` | `wp-content/uploads/2024/08/Copy-of-8-1.jpg` | Hero poster fallback, "Who we are" bento, "Training in action" gallery | Yes |
+| `cpr-class-whiteboard-1200.webp`, `-800.webp` | `wp-content/uploads/elementor/thumbs/Copy-of-9-1-….jpg` (original `2024/08/Copy-of-9-1.jpg`) | First Aid category image, "Who we are" bento, first-aid video poster, gallery | Yes |
+| `first-aid-kit-1200.webp`, `-800.webp` | `wp-content/uploads/elementor/thumbs/Copy-of-12-….jpg` (original `2024/08/Copy-of-12.jpg`) | OHS category image, OHS video poster, gallery | Yes |
+
+Placeholder status lives in `src/data/photo-status.js`; `npm run check:content -- --strict` fails while a gallery or category photo is still listed there. The shot list for the client is `docs/content/photo-request.md`.
 
 **Not taken from the old site, on purpose:**
 

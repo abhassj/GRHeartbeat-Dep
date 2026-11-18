@@ -18,7 +18,7 @@ export const coursesPage = {
   },
   eyebrow: 'South Africa',
   heading: { lead: 'Accredited training,', accent: 'built for the workplace' },
-  lead: 'QCTO skills programmes in first aid, occupational health and safety and emergency response, plus short Workplace Accelerator tracks.',
+  lead: 'QCTO skills programmes in first aid, occupational health and safety and emergency response, plus short Workplace Accelerator tracks, for the corporate and private sectors: book for a team or a place for yourself.',
   facts: {
     programmes: 'QCTO-accredited programmes',
     levels: 'NQF levels',

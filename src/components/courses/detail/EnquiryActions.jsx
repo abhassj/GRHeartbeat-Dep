@@ -3,7 +3,7 @@ import { Send } from 'lucide-react'
 import WhatsAppIcon from '@/components/brand/WhatsAppIcon'
 import Button from '@/components/ui/Button'
 import { courseDetail, enquiry } from '@/data/course-pages'
-import { whatsappHref } from '@/lib/contact'
+import { whatsappLink } from '@/lib/contact'
 import { useHidesFab } from '@/hooks/useFabVisibility'
 import { cx } from '@/lib/cx'
 import { isAccelerator } from '@/lib/courses'
@@ -20,9 +20,7 @@ export default function EnquiryActions({ course, stacked = false, className }) {
   return (
     <div ref={ref} className={cx('flex gap-3', stacked ? 'flex-col' : 'flex-wrap', className)}>
       <Button
-        href={whatsappHref(message)}
-        target="_blank"
-        rel="noopener noreferrer"
+        {...whatsappLink(message)}
         iconStart={WhatsAppIcon}
         title={courseDetail.cta.whatsappHint}
         className={stacked ? 'w-full' : undefined}

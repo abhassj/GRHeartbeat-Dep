@@ -1,63 +1,43 @@
-import { Award } from 'lucide-react'
-import Marquee from '@/components/motion/Marquee'
+import { BadgeCheck, Building2, CalendarCheck, MonitorSmartphone } from 'lucide-react'
 import RevealStagger, { RevealItem } from '@/components/motion/RevealStagger'
-import Badge from '@/components/ui/Badge'
 import Container from '@/components/ui/Container'
 import { home } from '@/data/home'
+import { getIcon } from '@/lib/icons'
 import { getTrustItems } from '@/lib/trust'
 
-const MIN_ITEMS = 3
+const ICONS = { BadgeCheck, Building2, CalendarCheck, MonitorSmartphone }
 
 /**
- * 4.2 Trust strip (~88px, surface tone). Renders only data-backed items and hides itself
- * entirely when fewer than three qualify — so it never shows as a thin, half-empty band.
- * Desktop: one row (badges stagger in); mobile: a marquee.
+ * 4.2 Trust strip (surface band under the hero): four facts, each computed or sourced from
+ * data (lib/trust.js). One row on desktop; a static 2 × 2 grid on phones (no marquee, so no
+ * extra loop next to the hero). Hidden if fewer than two facts qualify.
  */
 export default function TrustStrip({ items = getTrustItems() }) {
-  if (items.length < MIN_ITEMS) return null
-  const badges = items.filter((item) => item.kind === 'badge')
-  const lines = items.filter((item) => item.kind === 'line')
-
-  const renderItem = (item) =>
-    item.kind === 'badge' ? (
-      <Badge tone="chrome" icon={Award}>
-        {item.label}
-      </Badge>
-    ) : (
-      <span className="text-sm font-semibold whitespace-nowrap text-ink">{item.label}</span>
-    )
-
+  if (items.length < 2) return null
   return (
-    <section aria-label={home.trustStrip.accreditedBy} className="border-y border-line bg-surface">
-      <Container className="hidden min-h-22 items-center justify-center gap-6 py-4 md:flex">
-        {badges.length > 0 && (
-          <>
-            <p className="text-eyebrow font-bold tracking-[0.12em] text-navy uppercase">
-              {home.trustStrip.accreditedBy}
-            </p>
-            <RevealStagger as="ul" className="flex flex-wrap items-center gap-3">
-              {badges.map((item) => (
-                <RevealItem as="li" key={item.key}>
-                  {renderItem(item)}
-                </RevealItem>
-              ))}
-            </RevealStagger>
-          </>
-        )}
-        {badges.length > 0 && lines.length > 0 && (
-          <span aria-hidden className="h-6 w-px bg-chrome" />
-        )}
-        {lines.map((item) => (
-          <p key={item.key}>{renderItem(item)}</p>
-        ))}
+    <section aria-label={home.trustStrip.label} className="border-y border-line bg-surface">
+      <Container>
+        <RevealStagger
+          as="ul"
+          className="grid grid-cols-2 gap-x-4 gap-y-3 py-5 md:flex md:flex-wrap md:items-center md:justify-center md:gap-x-10 md:py-6"
+        >
+          {items.map((item) => {
+            const Icon = getIcon(item.icon, ICONS)
+            return (
+              <RevealItem
+                as="li"
+                key={item.key}
+                className="flex items-center gap-2.5 text-sm font-semibold text-ink md:text-[0.9375rem]"
+              >
+                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-navy shadow-card">
+                  <Icon aria-hidden size={16} strokeWidth={2} />
+                </span>
+                {item.label}
+              </RevealItem>
+            )
+          })}
+        </RevealStagger>
       </Container>
-      <div className="py-4 md:hidden">
-        <Marquee duration={30} gap="2rem">
-          {items.map((item) => (
-            <span key={item.key}>{renderItem(item)}</span>
-          ))}
-        </Marquee>
-      </div>
     </section>
   )
 }

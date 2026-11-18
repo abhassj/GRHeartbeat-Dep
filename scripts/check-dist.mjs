@@ -5,13 +5,14 @@
 // - "Client logo": client-logo placeholders
 // - "Accreditation placeholder": trust-strip placeholders
 // - "__router", "__scrollPositions": development test hooks
-// - another training provider's name or domain (scripts/forbidden.mjs)
+// - another training provider's name or domain, "Durban" (client brief: no city), and the
+//   unconfirmed accreditations (MerSETA, SAIOSH, 286/3/12/1) (scripts/forbidden.mjs)
 // Plain Node, no dependencies.
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { FORBIDDEN_PROVIDERS } from './forbidden.mjs'
+import { FORBIDDEN_PLACES, FORBIDDEN_PROVIDERS, UNCONFIRMED_ACCREDITATIONS } from './forbidden.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = join(root, 'dist')
@@ -25,6 +26,8 @@ const FORBIDDEN = [
   { label: '__router', pattern: /__router/ },
   { label: '__scrollPositions', pattern: /__scrollPositions/ },
   ...FORBIDDEN_PROVIDERS,
+  ...FORBIDDEN_PLACES,
+  ...UNCONFIRMED_ACCREDITATIONS,
 ]
 
 if (!existsSync(dist)) {

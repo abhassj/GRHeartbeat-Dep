@@ -31,6 +31,7 @@ import {
   isAccelerator,
   isPending,
 } from '@/lib/courses'
+import { PROBLEM_ICONS } from '@/components/courses/problem-icons'
 import { getIcon } from '@/lib/icons'
 import NotFound from '@/pages/NotFound'
 
@@ -58,7 +59,11 @@ const jsonLd = (course) =>
     name: course.title,
     description: course.summary,
     ...(course.programmeCode && { courseCode: course.programmeCode }),
-    provider: { '@type': 'Organization', name: site.fullName },
+    provider: {
+      '@type': 'Organization',
+      name: site.fullName,
+      address: { '@type': 'PostalAddress', addressCountry: site.location.countryCode },
+    },
   }).replace(/</g, '\\u003c')
 
 function CoursePage({ course }) {
@@ -363,7 +368,7 @@ function AcceleratorBody({ course, breadcrumb, intro }) {
                 <p className="mt-3 max-w-2xl">{accelerators.intro}</p>
                 <ul className="mt-6 grid gap-3 md:grid-cols-3">
                   {accelerators.problems.map((problem) => {
-                    const Icon = getIcon(problem.icon)
+                    const Icon = getIcon(problem.icon, PROBLEM_ICONS)
                     return (
                       <li
                         key={problem.id}

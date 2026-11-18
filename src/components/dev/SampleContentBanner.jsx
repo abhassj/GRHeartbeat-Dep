@@ -4,7 +4,6 @@ import { sampleBannerText } from '@/data/dev'
 import { isUsingSampleClients } from '@/lib/clients'
 import { isUsingSampleCourses } from '@/lib/courses'
 import { SAMPLES_ENABLED } from '@/lib/samples'
-import { isUsingSampleTrust } from '@/lib/trust'
 
 /**
  * Thin amber bar shown whenever sample fixtures stand in for real content. It names only
@@ -16,9 +15,8 @@ export default function SampleContentBanner() {
   const using = SAMPLES_ENABLED && {
     courses: isUsingSampleCourses(),
     clients: isUsingSampleClients(),
-    trust: isUsingSampleTrust(),
   }
-  const show = Boolean(using && (using.courses || using.clients || using.trust))
+  const show = Boolean(using && (using.courses || using.clients))
 
   useLayoutEffect(() => {
     const node = ref.current

@@ -8,7 +8,7 @@ import Button from '@/components/ui/Button'
 import Heading from '@/components/ui/Heading'
 import { finalCta as copy, whatsappMessage } from '@/data/navigation'
 import { useHidesFab } from '@/hooks/useFabVisibility'
-import { mailtoHref, telHref, whatsappHref } from '@/lib/contact'
+import { mailtoHref, telHref, whatsappLink } from '@/lib/contact'
 
 // The band's bottom `EDGE_DEPTH` px is the ECG edge; it overlaps the footer by OVERLAP.
 const EDGE_DEPTH = 44
@@ -50,9 +50,7 @@ export default function FinalCta() {
               <Button
                 variant="white"
                 size="lg"
-                href={whatsappHref(whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...whatsappLink(whatsappMessage)}
                 iconStart={WhatsAppIcon}
               >
                 {copy.whatsappLabel}
