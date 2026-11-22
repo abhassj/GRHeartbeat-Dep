@@ -41,6 +41,7 @@ import {
 } from '@/lib/courses'
 import { getIcon } from '@/lib/icons'
 import NotFound from '@/pages/NotFound'
+import { enquiryPath } from '@/data/forms'
 
 // The UK page (and any region not yet live) is its own chunk.
 const ComingSoon = lazy(() => import('@/pages/CoursesComingSoon'))
@@ -324,7 +325,7 @@ function NoCourses() {
         >
           {empty.whatsappLabel}
         </Button>
-        <Button to="/contact" variant="secondary" iconStart={Mail}>
+        <Button to={enquiryPath()} variant="secondary" iconStart={Mail}>
           {empty.contactLabel}
         </Button>
       </div>

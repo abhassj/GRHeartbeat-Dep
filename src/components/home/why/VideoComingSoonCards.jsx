@@ -56,6 +56,9 @@ export default function VideoComingSoonCards({ videos }) {
             </div>
             <div className="min-w-0">
               <h4 className="font-display text-base font-bold text-white">{video.title}</h4>
+              {video.tagline && (
+                <p className="mt-0.5 text-sm font-semibold text-red-400">{video.tagline}</p>
+              )}
               <p className="mt-1 line-clamp-2 text-sm text-grey-200">{video.description}</p>
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-white">

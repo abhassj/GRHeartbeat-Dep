@@ -1,4 +1,5 @@
 import { about } from '@/data/about'
+import { enquiryPath } from '@/data/forms'
 import { motionControl } from '@/data/navigation'
 import { site, yearsOfHistory } from '@/data/site'
 
@@ -182,7 +183,7 @@ export const home = {
       whatsappLabel: 'Ask on WhatsApp',
       whatsappMessage: `Hi ${site.name}, please let me know when UK training opens.`,
       contactLabel: 'Contact us',
-      contactTo: '/contact',
+      contactTo: enquiryPath(),
     },
   },
 

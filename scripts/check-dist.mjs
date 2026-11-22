@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Build output check: npm run check:dist (runs automatically after `npm run build`).
-// Fails if dist/ contains development-only content or any file over 3 MB:
+// Fails if dist/ contains development-only content or any file over 3 MB (8 MB for the
+// click-to-play learning videos in media/videos/: they stream from the first second and are
+// never preloaded, and re-encoding the already-compressed sources would only lose quality):
 // - "Sample course" (case-insensitive), "lorem ipsum": sample course fixtures
 // - "Photo placeholder", "(dev only)", "Dev preview:": development-only labels
 // - "Client logo": client-logo placeholders
@@ -8,6 +10,7 @@
 // - "__router", "__scrollPositions": development test hooks
 // - another training provider's name or domain, "Durban" (client brief: no city), and the
 //   unconfirmed accreditations (MerSETA, SAIOSH, 286/3/12/1) (scripts/forbidden.mjs)
+// Also fails if the build has no Web3Forms access key (the enquiry form would not send).
 // Plain Node, no dependencies.
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
@@ -17,7 +20,8 @@ import { FORBIDDEN_PLACES, FORBIDDEN_PROVIDERS, UNCONFIRMED_ACCREDITATIONS } fro
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = join(root, 'dist')
-const MAX_BYTES = 3 * 1024 * 1024
+const MB = 1024 * 1024
+const limitFor = (file) => (file.startsWith('dist/media/videos/') ? 8 * MB : 3 * MB)
 const TEXT = /\.(html|js|mjs|css|json|svg|txt|xml|webmanifest|map)$/
 const FORBIDDEN = [
   { label: 'Sample course', pattern: /sample course/i },
@@ -47,6 +51,8 @@ const walk = (dir) =>
   })
 
 const problems = []
+const UUID = /["'`][0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}["'`]/
+let formKeyFound = false
 let largest = { file: '', size: 0 }
 const files = walk(dist)
 
@@ -54,13 +60,20 @@ for (const path of files) {
   const file = relative(root, path).replaceAll('\\', '/')
   const { size } = statSync(path)
   if (size > largest.size) largest = { file, size }
-  if (size > MAX_BYTES) problems.push(`${file}: ${(size / 1024 / 1024).toFixed(2)} MB (limit 3 MB)`)
+  const limit = limitFor(file)
+  if (size > limit) problems.push(`${file}: ${(size / MB).toFixed(2)} MB (limit ${limit / MB} MB)`)
   if (!TEXT.test(path)) continue
   const text = readFileSync(path, 'utf8')
   for (const { label, pattern } of FORBIDDEN) {
     if (pattern.test(text)) problems.push(`${file}: contains "${label}"`)
   }
+  // The enquiry form's Web3Forms key is inlined into the chunk that posts to Web3Forms.
+  if (text.includes('api.web3forms.com') && UUID.test(text)) formKeyFound = true
 }
+
+// Without a key every enquiry fails (the form falls back to email / WhatsApp), so a
+// production build without one is a broken launch. Set it in .env.production or Vercel.
+if (!formKeyFound) problems.push('no Web3Forms access key in the build: set VITE_WEB3FORMS_KEY')
 
 console.log(
   `check:dist — ${files.length} files, largest ${largest.file} (${(largest.size / 1024).toFixed(0)} KB)`,

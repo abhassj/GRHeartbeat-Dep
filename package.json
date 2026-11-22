@@ -13,6 +13,8 @@
     "check:content": "node scripts/check-content.mjs",
     "check:dist": "node scripts/check-dist.mjs",
     "test:courses": "node scripts/test-courses.mjs",
+    "test:enquiry": "node scripts/test-enquiry.mjs",
+    "test": "npm run lint && npm run format:check && npm run test:courses && npm run test:enquiry && npm run check:content && npm run build",
     "postbuild": "node scripts/check-dist.mjs"
   },
   "dependencies": {

@@ -1,3 +1,4 @@
+import { enquiryPath } from '@/data/forms'
 import { site } from '@/data/site'
 
 const lowerFirst = (text) => text.charAt(0).toLowerCase() + text.slice(1)
@@ -151,7 +152,7 @@ export const ukPage = {
   whatsappLabel: 'Ask on WhatsApp',
   whatsappMessage: `Hi ${site.name}, please let me know when UK training opens.`,
   contactLabel: 'Contact us',
-  contactTo: '/contact',
+  contactTo: enquiryPath(),
   saHeading: 'Training in South Africa?',
   saText: 'Our accredited programmes are available now.',
   saLink: 'Browse South African courses',
@@ -167,5 +168,5 @@ export const enquiry = {
   accelerator: (course) =>
     `Hi ${site.name}, I'd like to enquire about the ${course.title} for my team.`,
   group: `Hi ${site.name}, I'd like to book training for a group. Can we discuss programmes and dates?`,
-  contactUrl: (course) => `/contact?course=${encodeURIComponent(course.slug)}`,
+  contactUrl: (course) => enquiryPath(course.slug),
 }

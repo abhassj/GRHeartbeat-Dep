@@ -12,7 +12,7 @@
 //   African course list is empty.
 // Plain Node, no dependencies.
 
-import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { FORBIDDEN_PLACES, FORBIDDEN_PROVIDERS } from './forbidden.mjs'
@@ -79,10 +79,31 @@ for (const video of videos) {
   if (video.youtubeId !== null && !/^[\w-]{11}$/.test(video.youtubeId ?? '')) {
     problems.push('youtubeId must be null or an 11-character YouTube ID')
   }
-  if (video.youtubeId && !video.captions)
+  // Self-hosted clip: a file in public/media/videos/ with its displayed size and length.
+  const media = video.media ?? null
+  if (media !== null) {
+    if (!/^\/media\/videos\/[\w-]+\.(mp4|webm)$/.test(media.src ?? ''))
+      problems.push('media.src must be /media/videos/<name>.mp4 (or .webm)')
+    else if (!existsSync(join(root, 'public', media.src)))
+      problems.push(`media.src: public${media.src} does not exist`)
+    for (const field of ['width', 'height', 'duration']) {
+      if (!(typeof media[field] === 'number' && media[field] > 0))
+        problems.push(`media.${field} must be a positive number`)
+    }
+  }
+  if (video.captions !== null && video.captions !== undefined) {
+    if (!/^\/media\/videos\/[\w-]+\.vtt$/.test(video.captions))
+      problems.push('captions must be null or /media/videos/<name>.vtt')
+    else if (!existsSync(join(root, 'public', video.captions)))
+      problems.push(`captions: public${video.captions} does not exist`)
+  }
+  const published = Boolean(media || video.youtubeId)
+  if (published && !video.captions && !video.transcript?.trim())
     problems.push('a published video needs captions or a transcript')
+  if (published && !video.poster) problems.push('a published video needs its own poster')
+  const how = media ? 'self-hosted' : video.youtubeId ? 'YouTube' : null
   if (problems.length) problems.forEach((p) => bad(`videos.js › ${video.id} › ${p}`))
-  else ok(`videos.js › ${video.id}: ${video.youtubeId ? 'published' : 'coming soon (no ID yet)'}`)
+  else ok(`videos.js › ${video.id}: ${how ? `published (${how})` : 'coming soon (no video yet)'}`)
 }
 
 // ── Clients ────────────────────────────────────────────────

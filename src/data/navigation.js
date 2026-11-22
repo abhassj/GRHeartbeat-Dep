@@ -1,3 +1,4 @@
+import { enquiryPath } from '@/data/forms'
 import { site, yearsOfHistory } from '@/data/site'
 
 // Copy for the layout shell: navbar, courses menu, mobile drawer, final CTA band, footer.
@@ -10,7 +11,7 @@ export const mainNav = [
   { id: 'about', label: 'About Us', to: '/about' },
 ]
 
-export const navCta = { label: 'Get in touch', to: '/contact' }
+export const navCta = { label: 'Get in touch', to: enquiryPath() }
 
 // Pre-filled WhatsApp message. TODO(client): review wording.
 export const whatsappMessage = `Hi ${site.name}, I'd like to enquire about your training.`
@@ -48,7 +49,7 @@ export const mobileMenu = {
   callLabel: 'Call',
   whatsappLabel: 'WhatsApp',
   coursesHeading: 'Courses',
-  contactLink: { label: 'Contact', to: '/contact' },
+  contactLink: { label: 'Send an enquiry', to: enquiryPath() },
 }
 
 // Drafted copy for both sectors (companies and individuals). TODO(client): review the wording.
@@ -77,7 +78,7 @@ export const footer = {
   },
   companyLinks: [
     { label: 'About us', to: '/about' },
-    { label: 'Contact', to: '/contact' },
+    { label: 'Enquire', to: enquiryPath() },
     { label: 'Privacy', to: '/privacy' },
   ],
   companyProfileLabel: 'Company profile (PDF)',

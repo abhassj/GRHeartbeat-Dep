@@ -135,7 +135,9 @@ export default function Navbar() {
               {...whatsappLink(whatsappMessage)}
               aria-label={navLabels.whatsapp}
               title={navLabels.whatsapp}
-              className="inline-flex size-11 items-center justify-center rounded-full border border-line text-ink transition-colors duration-200 hover:border-whatsapp hover:bg-whatsapp hover:text-white"
+              // Hidden under 360px: logo + this + the menu toggle overflow a 320px phone, which
+              // pushed the menu off-screen. The floating WhatsApp button covers it there.
+              className="inline-flex size-11 items-center justify-center rounded-full border border-line text-ink transition-colors duration-200 hover:border-whatsapp hover:bg-whatsapp hover:text-white max-[359px]:hidden"
             >
               <WhatsAppIcon size={20} />
             </a>

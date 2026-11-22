@@ -35,6 +35,8 @@ npm run dev                  # http://localhost:5173
 | `npm run format:check` | Check formatting (for CI)              |
 | `npm run check:content` | Validate course/video/client data, block other providers' names in `src/`, and count TODO(client) markers (`-- --strict` for the launch gate) |
 | `npm run test:courses` | Course data-source rules: real data wins, samples never mix in, empty and production states |
+| `npm run test:enquiry` | Enquiry form (links, validation, Web3Forms payload, every failure response) and learning videos. Never sends a real enquiry |
+| `npm test` | Everything: lint, format check, both test suites, content check and a production build (with `check:dist`) |
 
 ## Project structure
 
@@ -61,7 +63,9 @@ src/
                   useMediaQuery, useElementSize
   lib/            courses.js (the only way to read course data), motion.js, ecg.js,
                   smooth-scroll.js, scroll-positions.js, focus.js, contact.js, icons.js, ...
-  pages/          Home, CoursesRegion, CourseDetail, About, Contact, Privacy, NotFound, Styleguide
+    about/        AboutHero, Story, ValuesAndTeam, EnquirySection, TeamGrid
+    forms/        EnquiryForm, Field (+ Select), SuccessPulse
+  pages/          Home, CoursesRegion, CourseDetail, About, Privacy, NotFound, Styleguide
   routes.jsx      route table
   styles/         index.css (tokens + Tailwind)
   main.jsx
@@ -86,8 +90,8 @@ Open **`/styleguide`** (unlinked, `noindex`) to see every token, primitive and a
 | `/`                     | Home                                      |
 | `/courses/:region`      | Course list (`sa` live, `uk` coming soon) |
 | `/courses/:region/:slug`| Course detail                             |
-| `/about`                | About Us                                  |
-| `/contact`              | Contact (no final CTA band)               |
+| `/about`                | About Us + the enquiry form (`#enquire`, no final CTA band) |
+| `/contact`              | Redirects to `/about#enquire`, keeping `?course=<slug>` |
 | `/privacy`              | Privacy notice (placeholder until POPIA notice) |
 | `/styleguide`           | Internal design system (removed at launch) |
 | anything else           | 404                                       |
@@ -112,7 +116,7 @@ Add one object to `src/data/courses.sa.js`. The fields are documented in `src/da
 
 - **Facts:** `src/data/site.js` holds only confirmed facts. Unconfirmed items are `null` / `[]` with `TODO(client)` and are not rendered until supplied (for example accreditations and people trained).
 - **Photos:** `src/assets/photos/` (WebP, 1200 w and 800 w), with alt text in `src/data/photos.js`. All current photos are placeholders from the old site; see `MANIFEST.md` there.
-- **Videos:** `src/data/videos.js`. A `youtubeId` of `null` shows the poster with "Video coming soon": no iframe and nothing clickable. Never invent an ID.
+- **Videos:** `src/data/videos.js`. The three learning videos are self-hosted in `public/media/videos/` (from the client's Drive, remuxed without re-encoding) with a poster frame each in `src/assets/photos/` and a transcript shown under the player. They load only when the visitor presses play. A YouTube ID also works (`youtubeId`); with neither, the card shows "Video coming soon". Never invent an ID or a file. To replace a clip, keep the same file name, or update `media` (size and length) and its poster.
 - **Clients:** `src/data/clients.js` (`{ name, logo, alt, url? }`). While it is empty, production renders no clients section; development shows neutral placeholder tiles.
 - **Page copy:** `home.js`, `about.js`, `navigation.js`, `categories.js`. Drafted wording is marked `TODO(client)` for review.
 
@@ -132,4 +136,13 @@ Not deployed until Phase 8; verify locally with `npm run build && npm run previe
 
 Vercel builds from `main` (production) and creates a preview URL for every branch / PR. `vercel.json` rewrites every path to `index.html`, so refreshing a deep link like `/courses/sa/evacuation-marshal` works.
 
-Environment variables (e.g. `VITE_WEB3FORMS_KEY`) are set in the Vercel project settings.
+Environment variables are set in the Vercel project settings; a value set there overrides the committed `.env.production`.
+
+### Enquiry form (Web3Forms)
+
+The form on `/about#enquire` posts to [Web3Forms](https://web3forms.com), which emails each enquiry to the inbox its access key was created for. The key is **public by design** (it is inlined into the browser bundle) and can only send to that one inbox.
+
+- **Production key:** `VITE_WEB3FORMS_KEY` in `.env.production` (committed). It currently sends to the Astraweb inbox for testing. **Before launch** create a key for the client's inbox (`heartbeattraining@live.com`) at web3forms.com and replace the value there (or set it in Vercel), then redeploy: Vite inlines the key at build time.
+- **Local development:** put the key in `.env.local` (git-ignored). Without one, submitting shows the failure state with the email / WhatsApp fallbacks, and a dev-only note says so.
+- **Guard:** `check:dist` (runs after every build) fails if the build has no key, so a form that cannot send is never deployed.
+- **Failures:** a rejected, rate-limited or timed-out (15 s) request keeps the visitor's details and offers the same enquiry by email or WhatsApp, pre-filled.
