@@ -1,7 +1,6 @@
-import { lazy, Suspense, useMemo } from 'react'
+import { createElement, lazy, Suspense, useMemo } from 'react'
 import { useParams, useSearchParams } from 'react-router'
 import { Mail, Phone, SearchX } from 'lucide-react'
-import EcgDivider from '@/components/brand/EcgDivider'
 import WhatsAppIcon from '@/components/brand/WhatsAppIcon'
 import AcceleratorCard from '@/components/courses/AcceleratorCard'
 import AcceleratorsBand from '@/components/courses/AcceleratorsBand'
@@ -75,7 +74,11 @@ function RegionCourses({ region }) {
   )
 }
 
-/** White → surface header band: eyebrow, h1, lead and three count-up facts from the data. */
+/**
+ * Page header: eyebrow, H1, a two-line lead and an inline stats row (big number, small label,
+ * thin hairlines between; no card boxes), all counted from the data. The eyebrow's ECG tick
+ * is the header's one decorative trace.
+ */
 function PageHeader({ facts }) {
   const stats = facts.programmes
     ? [
@@ -97,27 +100,30 @@ function PageHeader({ facts }) {
     : []
 
   return (
-    <header className="bg-linear-to-b from-white to-surface pt-10 pb-6 sm:pt-14">
+    <header className="bg-white pt-8 pb-12 sm:pt-12 sm:pb-14">
       <Container>
         <Reveal className="max-w-3xl">
           <Eyebrow marker>{copy.eyebrow}</Eyebrow>
           <Heading level={1} className="mt-3">
             {copy.heading.lead} <Accent>{copy.heading.accent}</Accent>
           </Heading>
-          <p className="mt-5 max-w-2xl text-lead">{copy.lead}</p>
+          <p className="mt-4 max-w-2xl text-lead">{copy.lead}</p>
         </Reveal>
         {stats.length > 0 && (
-          <RevealStagger as="dl" className="mt-10 grid gap-3 sm:grid-cols-3">
+          <RevealStagger
+            as="dl"
+            className="mt-9 grid max-w-3xl grid-cols-3 divide-x divide-line sm:mt-10"
+          >
             {stats.map((stat) => (
               <RevealItem
                 key={stat.key}
-                className="flex flex-col-reverse justify-end rounded-card border border-line bg-white px-5 py-4 shadow-card"
+                className="flex min-w-0 flex-col-reverse justify-end px-4 first:pl-0 last:pr-0 sm:px-8"
               >
-                <dt className="mt-1 text-sm font-semibold text-navy">
+                <dt className="mt-1.5 text-xs leading-snug text-grey-600 sm:text-sm">
                   {stat.label}
-                  {stat.note && <span className="block font-normal text-body">{stat.note}</span>}
+                  {stat.note && <span className="hidden sm:block">{stat.note}</span>}
                 </dt>
-                <dd className="font-display text-h2 font-extrabold text-ink">
+                <dd className="font-display text-[1.75rem] leading-none font-extrabold text-ink sm:text-[2.25rem]">
                   <CountUp value={stat.value} from={stat.from} prefix={stat.prefix} />
                 </dd>
               </RevealItem>
@@ -125,7 +131,6 @@ function PageHeader({ facts }) {
           </RevealStagger>
         )}
       </Container>
-      <EcgDivider className="mt-8" />
     </header>
   )
 }
@@ -171,8 +176,8 @@ function CourseBrowser({ region, courses }) {
 
   return (
     <>
-      <div className="bg-surface pb-16 sm:pb-20">
-        <Container className="pt-6">
+      <div className="bg-surface pb-20 sm:pb-24 lg:pb-28">
+        <Container className="pt-8 sm:pt-10">
           <CourseFilters
             filters={filters}
             categories={categories}
@@ -181,8 +186,8 @@ function CourseBrowser({ region, courses }) {
             levels={levels}
             onChange={onChange}
           />
-          <div className="mt-4 flex min-h-10 flex-wrap items-center justify-between gap-3 px-1">
-            <output aria-live="polite" className="block text-sm font-medium text-grey-600">
+          <div className="mt-6 flex min-h-9 flex-wrap items-center justify-between gap-3 px-1">
+            <output aria-live="polite" className="block text-[0.8125rem] text-grey-600">
               {levelView
                 ? copy.filters.levelCount(levelCount)
                 : copy.filters.count(results.length, courses.length)}
@@ -196,7 +201,7 @@ function CourseBrowser({ region, courses }) {
 
           {levelView ? (
             levelCount ? (
-              <div className="mt-6">
+              <div className="mt-8">
                 <LevelView
                   groups={levelGroups}
                   levels={shownLevels}
@@ -207,17 +212,17 @@ function CourseBrowser({ region, courses }) {
               <NoResults onClear={clear} />
             )
           ) : !active ? (
-            <div className="mt-6 space-y-16">
+            <div className="mt-10 space-y-20 lg:space-y-24">
               {programmeGroups.map((group) => (
                 <CategoryGroup key={group.category.id} {...group} />
               ))}
             </div>
           ) : results.length ? (
-            <section aria-label={copy.results.heading} className="mt-6">
+            <section aria-label={copy.results.heading} className="mt-8">
               <RevealStagger
                 as="ul"
                 key={params.toString()}
-                className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+                className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"
               >
                 {results.map((course) => (
                   <RevealItem as="li" key={course.slug} className="min-w-0">
@@ -236,7 +241,7 @@ function CourseBrowser({ region, courses }) {
         </Container>
       </div>
       {!active && !levelView && tracks.length > 0 && (
-        <div className="bg-white pt-10 sm:pt-14">
+        <div className="bg-white pt-12 sm:pt-16">
           <AcceleratorsBand tracks={tracks} />
         </div>
       )}
@@ -244,26 +249,31 @@ function CourseBrowser({ region, courses }) {
   )
 }
 
-/** One category in the unfiltered view: heading + one-liner, then its programmes by level. */
+/**
+ * One category in the unfiltered view: the H2 (with a small inline icon) and a one-line
+ * description, the programme count as a quiet label on the right, a hairline, then the
+ * programmes ordered by level.
+ */
 function CategoryGroup({ category, courses }) {
   const headingId = `group-${category.id}`
   return (
     <section aria-labelledby={headingId}>
-      <Reveal className="flex flex-col gap-4 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex items-center gap-4">
-          <IconRing icon={getIcon(category.icon)} />
-          <div>
-            <Heading id={headingId} level={2} className="text-h3">
-              {category.title}
-            </Heading>
-            <p className="mt-1 text-[0.9375rem]">{category.line}</p>
-          </div>
+      <Reveal className="flex flex-col gap-1.5 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+        <div className="min-w-0">
+          <Heading id={headingId} level={2} className="flex items-center gap-2.5 text-h3">
+            {createElement(getIcon(category.icon), {
+              'aria-hidden': true,
+              size: 22,
+              strokeWidth: 1.75,
+              className: 'shrink-0 text-navy',
+            })}
+            {category.title}
+          </Heading>
+          <p className="mt-1.5 text-[0.9375rem] text-grey-600">{category.line}</p>
         </div>
-        <p className="shrink-0 text-sm font-semibold text-navy">
-          {copy.results.groupCount(courses.length)}
-        </p>
+        <p className="shrink-0 text-sm text-grey-600">{copy.results.groupCount(courses.length)}</p>
       </Reveal>
-      <RevealStagger as="ul" className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <RevealStagger as="ul" className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         {courses.map((course) => (
           <RevealItem as="li" key={course.slug} className="min-w-0">
             <ProgrammeCard course={course} />
@@ -276,13 +286,13 @@ function CategoryGroup({ category, courses }) {
 
 function NoResults({ onClear }) {
   return (
-    <div className="mt-6 flex flex-col items-center rounded-card border border-dashed border-grey-300 bg-white px-6 py-14 text-center">
-      <SearchX aria-hidden size={32} strokeWidth={1.5} className="text-grey-500" />
-      <Heading level={2} className="mt-4 text-h3">
+    <div className="mt-10 flex flex-col items-center px-6 py-16 text-center">
+      <SearchX aria-hidden size={28} strokeWidth={1.5} className="text-grey-400" />
+      <Heading level={2} className="mt-4 text-h4">
         {copy.results.noResults.heading}
       </Heading>
-      <p className="mt-2 max-w-md">{copy.results.noResults.text}</p>
-      <Button variant="secondary" className="mt-6" onClick={onClear}>
+      <p className="mt-2 max-w-md text-[0.9375rem] text-grey-600">{copy.results.noResults.text}</p>
+      <Button variant="secondary" size="sm" className="mt-6" onClick={onClear}>
         {copy.filters.clear}
       </Button>
     </div>

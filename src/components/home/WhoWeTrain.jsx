@@ -123,19 +123,19 @@ export function SectorStrip({ className }) {
   return (
     <section
       aria-labelledby="sector-strip-heading"
-      className={cx('bg-white py-12 sm:py-16', className)}
+      className={cx('bg-white pt-4 pb-16 sm:pb-20', className)}
     >
       <div className="mx-auto w-full max-w-content px-5 sm:px-8">
         <h2 id="sector-strip-heading" className="sr-only">
           {copy.eyebrow}
         </h2>
-        <ul className="grid gap-4 lg:grid-cols-2">
+        <ul className="grid divide-y divide-line border-y border-line lg:grid-cols-2 lg:divide-x lg:divide-y-0">
           {sectors.map((sector) => {
             const Icon = getIcon(sector.icon, ICONS)
             return (
               <li
                 key={sector.id}
-                className="flex flex-col gap-4 rounded-card border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-4 py-7 sm:flex-row sm:items-center sm:justify-between lg:px-8 lg:first:pl-0 lg:last:pr-0"
               >
                 <div className="flex items-start gap-3">
                   <Icon

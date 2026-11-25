@@ -19,7 +19,7 @@ export default function AcceleratorsBand({ tracks, headingId = 'accelerators-hea
   if (!tracks.length) return null
   return (
     <section aria-labelledby={headingId} className="px-3 py-6 sm:px-4">
-      <div className="rounded-panel border border-navy/15 bg-navy/[0.06] py-14 [--accent-color:var(--color-navy)] sm:py-20">
+      <div className="rounded-panel bg-navy/[0.05] py-16 [--accent-color:var(--color-navy)] sm:py-20 lg:py-24">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
             <Reveal>
@@ -32,16 +32,12 @@ export default function AcceleratorsBand({ tracks, headingId = 'accelerators-hea
                 {copy.solution.lead} <Accent>{copy.solution.accent}</Accent>
               </p>
             </Reveal>
-            <RevealStagger as="ul" className="grid gap-3 self-center">
+            <RevealStagger as="ul" className="grid gap-6 self-center">
               {copy.problems.map((problem) => {
                 const Icon = getIcon(problem.icon, PROBLEM_ICONS)
                 return (
-                  <RevealItem
-                    as="li"
-                    key={problem.id}
-                    className="flex gap-4 rounded-card border border-navy/10 bg-white p-5"
-                  >
-                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-navy/8 text-navy">
+                  <RevealItem as="li" key={problem.id} className="flex gap-4">
+                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-navy">
                       <Icon aria-hidden size={20} strokeWidth={1.75} />
                     </span>
                     <div>
@@ -54,7 +50,7 @@ export default function AcceleratorsBand({ tracks, headingId = 'accelerators-hea
             </RevealStagger>
           </div>
 
-          <RevealStagger as="ul" className="mt-12 grid gap-5 md:grid-cols-3">
+          <RevealStagger as="ul" className="mt-14 grid gap-6 md:grid-cols-3 lg:gap-8">
             {tracks.map((course) => (
               <RevealItem as="li" key={course.slug} className="min-w-0">
                 <AcceleratorCard course={course} />
@@ -62,7 +58,7 @@ export default function AcceleratorsBand({ tracks, headingId = 'accelerators-hea
             ))}
           </RevealStagger>
 
-          <Reveal className="mt-8 flex items-start gap-3 rounded-card border border-navy/10 bg-white px-5 py-4 sm:items-center">
+          <Reveal className="mt-10 flex items-start gap-3 border-t border-navy/10 pt-6 sm:items-center">
             <Combine aria-hidden size={20} className="mt-0.5 shrink-0 text-navy sm:mt-0" />
             <p className="text-[0.9375rem] font-medium text-ink">{copy.combine}</p>
           </Reveal>

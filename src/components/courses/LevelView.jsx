@@ -22,7 +22,7 @@ export default function LevelView({ groups, levels, showAcceleratorsNote }) {
   const label = (course) => course.shortTitle ?? course.title
 
   return (
-    <Reveal className="rounded-panel border border-line bg-white p-5 shadow-card sm:p-7">
+    <Reveal className="rounded-card border border-line bg-white p-6 sm:p-8">
       <p className="max-w-3xl text-[0.9375rem]">{copy.lead}</p>
       {showAcceleratorsNote && (
         <p className="mt-1 text-sm text-grey-600">{copy.acceleratorsNote}</p>
