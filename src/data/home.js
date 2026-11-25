@@ -170,6 +170,20 @@ export const home = {
     regions: { sa: 'South Africa', uk: 'United Kingdom' },
     regionBadges: { sa: 'Live', uk: 'Coming soon' },
     viewAll: (n) => `View all ${n} South African courses`,
+    // Featured courses slider (one row, advances one card per step, loops).
+    slider: {
+      label: 'Featured courses',
+      previous: 'Previous course',
+      next: 'Next course',
+      slide: (i, n) => `${i} of ${n}`,
+      positionsLabel: 'Choose a position',
+      goTo: (i, n) => `Go to position ${i} of ${n}`,
+      // Announced (politely) after a manual move only, never on autoplay.
+      showing: (first, last, n) =>
+        first === last
+          ? `Showing course ${first} of ${n}`
+          : `Showing courses ${first} to ${last} of ${n}`,
+    },
     // Shown while no courses are published (plan wording).
     emptyLine: 'Our full course list is being updated — call or WhatsApp us for current courses.',
     categoryLink: 'See courses',

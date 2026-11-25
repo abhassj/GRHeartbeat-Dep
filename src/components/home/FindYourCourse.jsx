@@ -4,7 +4,7 @@ import { AnimatePresence, m } from 'motion/react'
 import { ArrowRight, Globe2, Phone } from 'lucide-react'
 import PulseLine from '@/components/brand/PulseLine'
 import WhatsAppIcon from '@/components/brand/WhatsAppIcon'
-import CourseCard from '@/components/courses/CourseCard'
+import FeaturedCoursesSlider from '@/components/home/FeaturedCoursesSlider'
 import RevealStagger, { RevealItem } from '@/components/motion/RevealStagger'
 import Reveal from '@/components/motion/Reveal'
 import Accent from '@/components/ui/Accent'
@@ -119,13 +119,9 @@ function SouthAfricaPanel() {
   if (data.mode === 'courses') {
     return (
       <>
-        <RevealStagger as="ul" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {data.courses.map((course) => (
-            <RevealItem as="li" key={course.slug} className="min-w-0">
-              <CourseCard course={course} />
-            </RevealItem>
-          ))}
-        </RevealStagger>
+        <Reveal>
+          <FeaturedCoursesSlider courses={data.courses} />
+        </Reveal>
         <div className="mt-10 flex justify-center">
           {/* The label carries the course count, so it may wrap on the narrowest phones. */}
           <Button

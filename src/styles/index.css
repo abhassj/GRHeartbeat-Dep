@@ -293,6 +293,16 @@
     overflow-x: clip;
   }
 
+  /* Featured courses slider: the active position line fills over the autoplay interval. */
+  @keyframes slider-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
   h1,
   h2,
   h3,

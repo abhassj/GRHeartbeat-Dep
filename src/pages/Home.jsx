@@ -1,6 +1,5 @@
 import { lazy } from 'react'
 import EcgDivider from '@/components/brand/EcgDivider'
-import FindYourCourse from '@/components/home/FindYourCourse'
 import Hero from '@/components/home/Hero'
 import TrustStrip from '@/components/home/TrustStrip'
 import WhatWeDo from '@/components/home/WhatWeDo'
@@ -23,6 +22,9 @@ import { getHomePhotoPlan } from '@/lib/photo-plan'
  * code are the largest pieces below the fold).
  */
 const WhoWeAre = lazy(() => import('@/components/home/WhoWeAre'))
+// Find your course is lazy too: with the featured-courses slider it is the largest piece of
+// home code below the fold.
+const FindYourCourse = lazy(() => import('@/components/home/FindYourCourse'))
 const Accreditations = lazy(() => import('@/components/home/Accreditations'))
 const HowItWorks = lazy(() => import('@/components/home/HowItWorks'))
 const TrainingInAction = lazy(() => import('@/components/home/TrainingInAction'))
@@ -34,6 +36,7 @@ const SKELETON = {
   accreditations: 'h-[840px] sm:h-[800px] md:h-[810px] lg:h-[780px] xl:h-[740px]',
   howItWorks: 'h-[786px] sm:h-[775px] md:h-[556px] lg:h-[621px] xl:h-[640px]',
   trainingInAction: 'h-[1080px] sm:h-[1660px] md:h-[900px] lg:h-[1065px] xl:h-[1120px]',
+  findYourCourse: 'h-[787px] sm:h-[792px] md:h-[789px] lg:h-[827px] xl:h-[880px]',
   clients: 'h-[300px]',
 }
 
@@ -61,7 +64,11 @@ export default function Home() {
       />
       <EcgDivider className="bg-white pb-6" />
       <WhatWeDo />
-      <FindYourCourse />
+      <LazySection
+        component={FindYourCourse}
+        id="find-your-course"
+        skeleton={SKELETON.findYourCourse}
+      />
       <EcgDivider className="bg-white pb-6" />
       <WhyItMatters />
       <LazySection component={HowItWorks} id="how-it-works" skeleton={SKELETON.howItWorks} />
