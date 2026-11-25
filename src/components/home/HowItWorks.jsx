@@ -24,7 +24,10 @@ function Connector({ target, vertical }) {
   const { scrollYProgress } = useScroll({ target, offset: ['start 80%', 'end 60%'] })
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
   const fill = reduced ? 1 : progress
-  // The blip rides a full-size layer translated by the progress (transform only).
+  // The blip rides a line-sized layer translated by the progress (transform only). That
+  // layer travels up to 100% of its own size past the line, so it sits inside a clipping
+  // frame (the line plus 12px of breathing room for the blip at either end): without it,
+  // the layer would widen the document near the bottom of the page.
   const head = useTransform(progress, (v) => `${v * 100}%`)
 
   return (
@@ -43,23 +46,25 @@ function Connector({ target, vertical }) {
         style={vertical ? { scaleY: fill } : { scaleX: fill }}
       />
       {!reduced && (
-        <m.div className="absolute inset-0" style={vertical ? { y: head } : { x: head }}>
-          <m.svg
-            viewBox="0 0 20 12"
-            className={
-              vertical
-                ? 'absolute top-0 -left-[9px] h-3 w-5 -translate-y-1/2 rotate-90 text-pulse-red'
-                : 'absolute -top-[5px] left-0 h-3 w-5 -translate-x-1/2 text-pulse-red'
-            }
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M0 6h6l2-4.5 3 9 2.5-6 1.5 1.5H20" />
-          </m.svg>
-        </m.div>
+        <div className="pointer-events-none absolute -inset-3 overflow-hidden">
+          <m.div className="absolute inset-3" style={vertical ? { y: head } : { x: head }}>
+            <m.svg
+              viewBox="0 0 20 12"
+              className={
+                vertical
+                  ? 'absolute top-0 -left-[9px] h-3 w-5 -translate-y-1/2 rotate-90 text-pulse-red'
+                  : 'absolute -top-[5px] left-0 h-3 w-5 -translate-x-1/2 text-pulse-red'
+              }
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M0 6h6l2-4.5 3 9 2.5-6 1.5 1.5H20" />
+            </m.svg>
+          </m.div>
+        </div>
       )}
     </div>
   )

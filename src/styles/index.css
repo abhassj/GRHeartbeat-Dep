@@ -283,6 +283,16 @@
     text-rendering: optimizeLegibility;
   }
 
+  /*
+   * Safety net: nothing may widen the page sideways. `clip`, never `hidden`: overflow-x:
+   * hidden makes body a scroll container, which breaks position: sticky (navbar, What we do,
+   * the course filter bar). Fix overflow at its source; this only catches what slips through.
+   */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   h1,
   h2,
   h3,
