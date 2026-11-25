@@ -17,6 +17,10 @@ export const FIELDS = [
 ]
 export const REQUIRED = FIELDS.filter((field) => field !== 'message')
 
+/** ?course= may be a course slug or (with no courses) a category id; ignore anything else. */
+export const initialCourse = (param, options) =>
+  param && options.some((option) => option.value === param) ? param : ''
+
 export const emptyValues = (course = '') => ({
   name: '',
   company: '',

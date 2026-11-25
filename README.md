@@ -63,9 +63,10 @@ src/
                   useMediaQuery, useElementSize
   lib/            courses.js (the only way to read course data), motion.js, ecg.js,
                   smooth-scroll.js, scroll-positions.js, focus.js, contact.js, icons.js, ...
-    about/        AboutHero, Story, ValuesAndTeam, EnquirySection, TeamGrid
+    about/        AboutHero, Story, ValuesAndTeam, TeamGrid
+    contact/      ContactPanel, WhatsAppQr, QuickActions
     forms/        EnquiryForm, Field (+ Select), SuccessPulse
-  pages/          Home, CoursesRegion, CourseDetail, About, Privacy, NotFound, Styleguide
+  pages/          Home, CoursesRegion, CourseDetail, About, Contact, Privacy, NotFound, Styleguide
   routes.jsx      route table
   styles/         index.css (tokens + Tailwind)
   main.jsx
@@ -90,8 +91,8 @@ Open **`/styleguide`** (unlinked, `noindex`) to see every token, primitive and a
 | `/`                     | Home                                      |
 | `/courses/:region`      | Course list (`sa` live, `uk` coming soon) |
 | `/courses/:region/:slug`| Course detail                             |
-| `/about`                | About Us + the enquiry form (`#enquire`, no final CTA band) |
-| `/contact`              | Redirects to `/about#enquire`, keeping `?course=<slug>` |
+| `/about`                | About Us (`/about#enquire` redirects to `/contact#enquire`, keeping `?course=`) |
+| `/contact`              | Contact + the enquiry form (`#enquire`, `?course=<slug>` preselects; no final CTA band) |
 | `/privacy`              | Privacy notice (placeholder until POPIA notice) |
 | `/styleguide`           | Internal design system (removed at launch) |
 | anything else           | 404                                       |
@@ -140,7 +141,7 @@ Environment variables are set in the Vercel project settings; a value set there 
 
 ### Enquiry form (Web3Forms)
 
-The form on `/about#enquire` posts to [Web3Forms](https://web3forms.com), which emails each enquiry to the inbox its access key was created for. The key is **public by design** (it is inlined into the browser bundle) and can only send to that one inbox.
+The form on `/contact#enquire` posts to [Web3Forms](https://web3forms.com), which emails each enquiry to the inbox its access key was created for. The key is **public by design** (it is inlined into the browser bundle) and can only send to that one inbox.
 
 - **Production key:** `VITE_WEB3FORMS_KEY` in `.env.production` (committed). It currently sends to the Astraweb inbox for testing. **Before launch** create a key for the client's inbox (`heartbeattraining@live.com`) at web3forms.com and replace the value there (or set it in Vercel), then redeploy: Vite inlines the key at build time.
 - **Local development:** put the key in `.env.local` (git-ignored). Without one, submitting shows the failure state with the email / WhatsApp fallbacks, and a dev-only note says so.

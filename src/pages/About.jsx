@@ -1,25 +1,29 @@
 import { lazy } from 'react'
+import { Navigate, useLocation } from 'react-router'
 import AboutHero from '@/components/about/AboutHero'
-import EnquirySection from '@/components/about/EnquirySection'
 import Story from '@/components/about/Story'
 import ValuesAndTeam from '@/components/about/ValuesAndTeam'
 import EcgDivider from '@/components/brand/EcgDivider'
 import LazySection from '@/components/layout/LazySection'
 import { about } from '@/data/about'
+import { legacyEnquiryRedirect } from '@/data/forms'
 import { hasClients } from '@/lib/clients'
 
 /*
- * About page (Phase 6) — and the home of the enquiry form.
+ * About page (Phase 6). Ends with the global red final CTA band.
  *   Hero (white) → Our story + mission/vision (white, divided) → How we train + team
- *   (surface) → Accreditations (white) → [Clients (surface)] → divider (on the tone above) → Enquiry (surface).
- * The enquiry section is NOT lazy: #enquire links (navbar, course pages, /contact redirect)
- * must find it on first render to scroll to it.
+ *   (surface) → Accreditations (white) → [Clients (surface)].
+ * The enquiry form moved to /contact (Nov 2026): old /about#enquire links are replaced
+ * with the matching /contact URL, keeping ?course= (data/forms.js › legacyEnquiryRedirect).
  */
 const Accreditations = lazy(() => import('@/components/home/Accreditations'))
 const Clients = lazy(() => import('@/components/home/Clients'))
 
 export default function About() {
+  const { search, hash } = useLocation()
   const clients = hasClients()
+  const legacy = legacyEnquiryRedirect(search, hash)
+  if (legacy) return <Navigate to={legacy} replace />
   return (
     <>
       <title>{about.meta.title}</title>
@@ -36,11 +40,6 @@ export default function About() {
       {clients && (
         <LazySection component={Clients} id="clients" skeleton="h-[300px]" tone="bg-surface" />
       )}
-      {/* The divider's fade mask also fades its own background, so the band sits behind it. */}
-      <div className={clients ? 'bg-surface' : 'bg-white'}>
-        <EcgDivider className="pb-6" />
-      </div>
-      <EnquirySection />
     </>
   )
 }

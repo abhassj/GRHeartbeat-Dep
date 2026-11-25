@@ -9,14 +9,22 @@ export const courseSelect = {
 }
 
 /*
- * The enquiry form lives on the About page (Abhas, Nov 2026), in the section with this id.
- * Every "Get in touch" / "Send an enquiry" link goes through enquiryPath(), and /contact
- * redirects here (keeping ?course=), so old links and the course pages keep working.
+ * The enquiry form lives on the Contact page, in the block with this id. Every "Get in
+ * touch" / "Send an enquiry" link goes through enquiryPath(), so the navbar, footer, CTA
+ * band and course pages all change in one place.
  */
 export const ENQUIRY_ID = 'enquire'
 
 export const enquiryPath = (courseSlug) =>
-  `/about${courseSlug ? `?course=${encodeURIComponent(courseSlug)}` : ''}#${ENQUIRY_ID}`
+  `/contact${courseSlug ? `?course=${encodeURIComponent(courseSlug)}` : ''}#${ENQUIRY_ID}`
+
+/**
+ * The form used to live on About. Old links (/about#enquire, /about?course=x#enquire) land
+ * there with a hash, which never reaches a route loader, so the About page calls this on
+ * load and replaces the URL with the result (null: stay on About).
+ */
+export const legacyEnquiryRedirect = (search, hash) =>
+  hash === `#${ENQUIRY_ID}` ? enquiryPath(new URLSearchParams(search).get('course')) : null
 
 /*
  * Enquiry form (client brief, Nov 2026): full name, company name, course or training
@@ -129,13 +137,19 @@ export const enquiryForm = {
     'VITE_WEB3FORMS_KEY is not set (.env.local), so submitting shows the failure state with the email and WhatsApp fallbacks.',
 }
 
-// Contact cards beside the form.
+// The contact card beside the form (Contact page). Rows with no data are hidden.
 export const enquiryContacts = {
   heading: 'Prefer to talk?',
   call: 'Call us',
   whatsapp: 'WhatsApp',
   whatsappText: 'Chat with us',
   email: 'Email',
+  hours: 'Office hours',
   area: 'Where we train',
-  areaText: 'South Africa', // TODO(client): confirm wording (e.g. "Nationwide, on-site or at our venue")
+  // No city is named (client brief, Nov 2026). TODO(client): review the wording.
+  areaText: 'Training across South Africa, at your venue or ours',
+  social: 'Follow us',
+  qr: {
+    caption: 'Scan to chat on WhatsApp',
+  },
 }

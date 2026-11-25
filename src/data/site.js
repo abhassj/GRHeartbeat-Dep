@@ -34,7 +34,19 @@ export const site = {
   ],
 
   // TODO(client): confirm the WhatsApp number (the plan uses the first phone number).
-  whatsapp: { number: '27744613719', display: '+27 74 461 3719' },
+  whatsapp: {
+    number: '27744613719',
+    display: '+27 74 461 3719',
+    // The QR code on the Contact page (src/assets/contact/whatsapp-qr.svg) encodes this
+    // WhatsApp Business short link. It belongs to a shared V&R Group business account (GR Extra
+    // Space, Heartbeat Training, Enspired Media). TODO(client): confirm it reaches the same
+    // chat as `number` above. Set to null to hide the QR card.
+    qrLink: 'https://wa.me/message/MD4FGEOP5EUKO1?src=qr',
+  },
+
+  // TODO(client): office hours, e.g. [{ days: 'Monday to Friday', hours: '08:00 to 16:30' }].
+  // Hidden on the Contact page while empty.
+  officeHours: [],
 
   // From the current site. TODO(client): confirm — the rebrand may change it.
   email: 'heartbeattraining@live.com',

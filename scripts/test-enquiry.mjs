@@ -3,7 +3,8 @@
 //
 // Loads the real modules through Vite's SSR loader (no extra dependencies), as
 // test-courses.mjs does, and checks:
-// 1. Enquiry links: enquiryPath() and the /contact redirect target.
+// 1. Enquiry links: enquiryPath() (the Contact page), the old /about#enquire redirect and
+//    the ?course= preselect.
 // 2. Validation: every field rule, with edge cases (the brief's 7 fields are required).
 // 3. Payload: the readable keys Web3Forms emails, subject line, trimming, reply-to.
 // 4. Sending: success, and every failure shape Web3Forms returns (fetch is stubbed; this
@@ -30,7 +31,12 @@ const server = await createServer({
   server: { middlewareMode: true, hmr: false, ws: false },
   appType: 'custom',
   // A known key, so the payload test does not depend on the local .env files.
-  define: { 'import.meta.env.VITE_WEB3FORMS_KEY': JSON.stringify('test-access-key') },
+  // DEV false: production behaviour (real course options, no samples), and lib/courses.js
+  // skips its development-only validation, whose background imports outlive the server.
+  define: {
+    'import.meta.env.VITE_WEB3FORMS_KEY': JSON.stringify('test-access-key'),
+    'import.meta.env.DEV': 'false',
+  },
 })
 
 try {
@@ -39,18 +45,47 @@ try {
   const videosLib = await server.ssrLoadModule('/src/lib/videos.js')
   const { getPhoto } = await server.ssrLoadModule('/src/data/photos.js')
   const { categories } = await server.ssrLoadModule('/src/data/categories.js')
+  const { getCourseSelectOptions } = await server.ssrLoadModule('/src/lib/courses.js')
 
   console.log('\n1. Enquiry links')
-  check('no course', forms.enquiryPath() === '/about#enquire', forms.enquiryPath())
+  check('no course', forms.enquiryPath() === '/contact#enquire', forms.enquiryPath())
   check(
     'with a course',
-    forms.enquiryPath('evacuation-marshal') === '/about?course=evacuation-marshal#enquire',
+    forms.enquiryPath('evacuation-marshal') === '/contact?course=evacuation-marshal#enquire',
   )
   check(
     'course slug is URL-encoded',
-    forms.enquiryPath('a b&c') === '/about?course=a%20b%26c#enquire',
+    forms.enquiryPath('a b&c') === '/contact?course=a%20b%26c#enquire',
   )
   check('section id is "enquire"', forms.ENQUIRY_ID === 'enquire')
+
+  // Old links to the form on About are replaced with the matching Contact URL.
+  const legacy = forms.legacyEnquiryRedirect
+  check('/about#enquire → /contact#enquire', legacy('', '#enquire') === '/contact#enquire')
+  check(
+    '/about?course=x#enquire keeps the course',
+    legacy('?course=evacuation-marshal', '#enquire') ===
+      '/contact?course=evacuation-marshal#enquire',
+    legacy('?course=evacuation-marshal', '#enquire'),
+  )
+  check(
+    'other About URLs stay put',
+    legacy('', '') === null && legacy('', '#faq') === null && legacy('?course=x', '') === null,
+  )
+
+  // /contact?course=<slug> preselects that course; anything unknown is ignored.
+  const options = getCourseSelectOptions('sa').options
+  const slug = options.find((option) => option.value !== 'not-sure')?.value
+  check(
+    '?course=<slug> preselects the course',
+    Boolean(slug) && enquiry.initialCourse(slug, options) === slug,
+    slug,
+  )
+  check(
+    'an unknown ?course= is ignored',
+    enquiry.initialCourse('no-such-course', options) === '' &&
+      enquiry.initialCourse(null, options) === '',
+  )
 
   console.log('\n2. Validation')
   check(

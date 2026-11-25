@@ -18,6 +18,7 @@ import {
   emptyValues,
   enquiryText,
   FIELDS,
+  initialCourse,
   REQUIRED,
   sendEnquiry,
   validateAll,
@@ -30,11 +31,6 @@ import { transition } from '@/lib/motion'
 
 const TIMEOUT_MS = 15000
 const f = copy.fields
-
-/** ?course= may be a course slug or (with no courses) a category id; ignore anything else. */
-function initialCourse(param, options) {
-  return param && options.some((option) => option.value === param) ? param : ''
-}
 
 /**
  * The enquiry form (client brief, Nov 2026), sent with Web3Forms.

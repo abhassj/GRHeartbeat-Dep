@@ -78,6 +78,7 @@ export const footer = {
   },
   companyLinks: [
     { label: 'About us', to: '/about' },
+    { label: 'Contact us', to: '/contact' },
     { label: 'Enquire', to: enquiryPath() },
     { label: 'Privacy', to: '/privacy' },
   ],
