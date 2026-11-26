@@ -3,13 +3,15 @@ import { AnimatePresence, m, useMotionValueEvent, useScroll } from 'motion/react
 import { useLoopGate } from '@/hooks/useLoops'
 import { useReducedMotionSafe } from '@/hooks/useReducedMotionSafe'
 import { syncToHeartbeat } from '@/lib/heartbeat'
+import { cx } from '@/lib/cx'
 import { transition } from '@/lib/motion'
 
 /**
  * Small "scroll" cue at the foot of the hero: a mouse outline with an ECG blip that flashes
  * once per shared heartbeat. Disappears after the first scroll. Decorative (aria-hidden).
+ * `className` adjusts the colour (e.g. light text over a photo).
  */
-export default function ScrollCue({ label }) {
+export default function ScrollCue({ label, className }) {
   const reduced = useReducedMotionSafe()
   const ref = useRef(null)
   const { scrollY } = useScroll()
@@ -28,7 +30,10 @@ export default function ScrollCue({ label }) {
         <m.div
           ref={ref}
           aria-hidden
-          className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs font-semibold tracking-[0.12em] text-grey-600 uppercase lg:flex"
+          className={cx(
+            'pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase lg:flex',
+            className ?? 'text-grey-600',
+          )}
           exit={{ opacity: 0, y: 6 }}
           transition={transition.fast}
         >

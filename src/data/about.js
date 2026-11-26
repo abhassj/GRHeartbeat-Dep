@@ -25,10 +25,14 @@ export const about = {
       label: 'WhatsApp us',
       message: `Hi ${site.name}, I'd like to enquire about your training.`,
     },
-    // A landscape crop of this photo fills the hero. Swap the id for a real event photo.
+    // Fills the full-bleed hero (object-cover). Swap the id for the strongest landscape event
+    // photo once the gallery has the client's photos: people training, a calm left side.
     // TODO(client): a landscape photo of your own training (see the gallery).
     photo: 'cprClass',
+    // Focal point (CSS object-position) keeping faces and hands in frame from 390 to 1920px.
+    focus: '58% 42%',
     badge: { suffix: '+', label: 'years of training' },
+    scrollCue: 'Scroll',
   },
 
   story: {
