@@ -26,7 +26,7 @@ function FaqItem({ item, open, onToggle, reduced }) {
           aria-expanded={open}
           aria-controls={panelId}
           onClick={onToggle}
-          className="group flex w-full items-start justify-between gap-6 py-6 text-left font-display text-h4 font-bold text-ink transition-colors hover:text-pulse-red"
+          className="group flex w-full items-start justify-between gap-6 rounded-lg py-6 text-left font-display text-h4 font-bold text-ink transition-colors outline-none hover:text-pulse-red focus-visible:text-pulse-red focus-visible:ring-2 focus-visible:ring-pulse-red/35 focus-visible:ring-offset-4"
         >
           {item.question}
           <span

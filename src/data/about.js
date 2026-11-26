@@ -139,28 +139,53 @@ export const about = {
     eyebrow: 'FAQ',
     heading: { lead: 'Questions,', accent: 'answered' },
     lead: 'Something else on your mind? Send us an enquiry and we will help.',
+    // Goes to the Contact page (the enquiry form).
     contactLink: { label: 'Ask us a question', to: enquiryPath() },
-    // Drafted questions. Only those with an answer are shown, and the section is hidden
-    // while none have one. TODO(client): answer each question (or remove it).
+    // Answers drafted only from confirmed facts, shown in production. Only answered items
+    // render (and go into the FAQPage structured data).
+    // TODO(client): review FAQ answers.
     items: [
-      { id: 'workplace', question: 'Can you train a whole team at our workplace?', answer: null },
-      { id: 'group-size', question: 'Is there a minimum or maximum group size?', answer: null },
+      {
+        id: 'individuals',
+        question: 'Do you train individuals as well as companies?',
+        answer:
+          'Yes. We train company teams in the corporate sector, and private individuals can book a place on a course for themselves.',
+      },
+      {
+        id: 'workplace',
+        question: 'Can you train a whole team at our workplace?',
+        answer:
+          "Yes. Tell us how many people need training and which courses you're interested in, and we'll plan the right programme, dates and venue with you, including training on site at your workplace.",
+      },
+      {
+        id: 'where',
+        question: 'Where do you offer training?',
+        answer:
+          "Across South Africa. We're also preparing to offer training in the United Kingdom. Get in touch and we'll let you know when it opens.",
+      },
       {
         id: 'certificates',
         question: 'What do learners receive when they complete a course?',
-        answer: null,
+        answer:
+          'Learners who complete a course receive a certificate. Our skills programmes are QCTO accredited, and each course page shows its programme code, NQF level and credits.',
       },
-      { id: 'validity', question: 'How long is a certificate valid?', answer: null },
       {
         id: 'distance',
-        question: 'Can I study by distance learning, and is there a practical assessment?',
-        answer: null,
+        question: 'Can I study by distance learning?',
+        answer:
+          'Our programmes are offered through blended learning or distance learning, and each course page shows which options are available. Programmes with a practical component, such as Intermediate and Advanced First Aid, include a practical assessment.',
       },
-      { id: 'booking', question: 'How do I book and pay?', answer: null },
       {
-        id: 'cancellation',
-        question: 'What is your cancellation or rescheduling policy?',
-        answer: null,
+        id: 'group-size',
+        question: 'Is there a minimum or maximum group size?',
+        answer:
+          "We run courses for individuals and for groups. For a group booking, tell us your numbers when you enquire and we'll recommend the best format and dates.",
+      },
+      {
+        id: 'booking',
+        question: 'How do I book a course?',
+        answer:
+          "Send us an enquiry with the course and the number of learners, or call or WhatsApp us. We'll confirm dates, the delivery option and a quote.",
       },
     ],
     pending: 'Answers to the drafted FAQ questions (faq.items[].answer).',
