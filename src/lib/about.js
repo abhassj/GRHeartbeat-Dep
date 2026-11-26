@@ -6,14 +6,17 @@ import { site } from '@/data/site'
  * exists (pages/About.jsx plans the order and tones from these).
  */
 
-/** By the numbers: years and programmes always; people and companies once the client gives them. */
+/**
+ * By the numbers: courses offered, years and individuals trained (the same three as Home),
+ * then companies trained once the client gives it. Each with its lucide icon name.
+ */
 export function getFigures() {
   const { stats } = site
   return [
-    { key: 'years', value: stats.years, suffix: '+' },
-    { key: 'courses', value: stats.courses },
-    { key: 'peopleTrained', value: stats.peopleTrained, suffix: '+' },
-    { key: 'companiesTrained', value: stats.companiesTrained, suffix: '+' },
+    { key: 'coursesOffered', value: stats.coursesOffered, suffix: '+', icon: 'BookOpen' },
+    { key: 'years', value: stats.years, suffix: '+', icon: 'CalendarCheck' },
+    { key: 'peopleTrained', value: stats.peopleTrained, suffix: '+', icon: 'GraduationCap' },
+    { key: 'companiesTrained', value: stats.companiesTrained, suffix: '+', icon: 'Building2' },
   ].filter((figure) => figure.value != null && figure.value > 0)
 }
 

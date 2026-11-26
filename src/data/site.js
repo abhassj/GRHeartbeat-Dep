@@ -78,11 +78,16 @@ export const site = {
 
   stats: {
     // Computed from the course data: the number of accredited skills programmes (no "+").
+    // Course-count copy ("View all 14 courses", "11 accredited programmes") uses this.
     courses: saCourses.filter((course) => course.type === 'skills-programme').length,
-    // Client brief, Nov 2026: 13+ years. Shown with a "+".
+    // All courses offered, shown as "20+ Courses" on Home and About.
+    // Source: client's previous website. TODO(client): confirm.
+    coursesOffered: 20,
+    // Client brief, Nov 2026: 13+ years (the previous website says 12; the brief wins).
     years: 13,
-    // TODO(client): number of people trained, if they want it shown (left out until given).
-    peopleTrained: null,
+    // Shown as "7,000+ Individuals trained".
+    // Source: client's previous website. TODO(client): confirm.
+    peopleTrained: 7000,
     // TODO(client): number of companies trained, if they want it shown (left out until given).
     companiesTrained: null,
   },

@@ -4,6 +4,7 @@ import {
   CalendarCheck,
   CircleHelp,
   Flame,
+  GraduationCap,
   HeartPulse,
   ShieldCheck,
   Users,
@@ -15,6 +16,15 @@ import {
  * own icons passes a small local map as the second argument, so those icons load with that
  * component's chunk instead of on every page.
  */
-const icons = { BookOpen, Briefcase, CalendarCheck, Flame, HeartPulse, ShieldCheck, Users }
+const icons = {
+  BookOpen,
+  Briefcase,
+  CalendarCheck,
+  Flame,
+  GraduationCap,
+  HeartPulse,
+  ShieldCheck,
+  Users,
+}
 
 export const getIcon = (name, local) => local?.[name] ?? icons[name] ?? CircleHelp

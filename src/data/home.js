@@ -17,7 +17,7 @@ const stat = (key, value, label, icon, suffix = '+') =>
 export const home = {
   meta: {
     title: `${site.name} | Accredited first aid, health and safety training in ${site.location.country}`,
-    description: `QCTO-accredited first aid, health and safety and emergency response training for the corporate and private sectors in ${site.location.country}. Blended or distance learning.`,
+    description: `${site.stats.coursesOffered}+ courses in first aid, health and safety and emergency response, including QCTO-accredited skills programmes, for the corporate and private sectors in ${site.location.country}. Blended or distance learning.`,
   },
 
   // 4.1 Hero
@@ -147,9 +147,10 @@ export const home = {
     photos: { tall: 'cprClass', wide: null, square: 'cprCompressions' },
     // Only figures the client has given. peopleTrained appears once supplied in site.js.
     stats: [
-      stat('courses', site.stats.courses, 'Accredited programmes', 'BookOpen', ''),
+      // Courses · Years · Individuals trained (the same three as About's "By the numbers").
+      stat('courses', site.stats.coursesOffered, 'Courses', 'BookOpen'),
       stat('years', yearsOfHistory(), 'Years of experience', 'CalendarCheck'),
-      stat('people', site.stats.peopleTrained, 'People trained', 'Users'),
+      stat('people', site.stats.peopleTrained, 'Individuals trained', 'GraduationCap'),
     ].filter(Boolean),
     moreLink: { label: 'More about us', to: '/about' },
   },

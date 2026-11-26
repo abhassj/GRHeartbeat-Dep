@@ -12,7 +12,7 @@ import { site, yearsOfHistory } from '@/data/site'
 export const about = {
   meta: {
     title: `About us | ${site.name}`,
-    description: `${site.name} is a South African health and safety training academy with ${yearsOfHistory()}+ years of experience. Our story, our people and answers to common questions about training with us.`,
+    description: `${site.name} is a South African health and safety training academy: ${yearsOfHistory()}+ years of experience, ${site.stats.coursesOffered}+ courses and more than ${site.stats.peopleTrained.toLocaleString('en-GB')} individuals trained. Our story, our people and answers to common questions.`,
   },
 
   hero: {
@@ -60,11 +60,12 @@ export const about = {
 
   numbers: {
     heading: 'By the numbers',
-    // Figures come from site.stats; people and companies trained show only once given.
+    // Figures come from site.stats: courses, years, individuals trained (and companies
+    // trained once given).
     labels: {
-      years: 'Years of training',
-      courses: 'Accredited skills programmes',
-      peopleTrained: 'People trained',
+      coursesOffered: 'Courses',
+      years: 'Years of experience',
+      peopleTrained: 'Individuals trained',
       companiesTrained: 'Companies trained',
     },
   },

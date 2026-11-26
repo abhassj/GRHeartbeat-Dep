@@ -1,4 +1,6 @@
+import { createElement } from 'react'
 import { m } from 'motion/react'
+import { Building2 } from 'lucide-react'
 import CountUp from '@/components/motion/CountUp'
 import RevealStagger, { RevealItem } from '@/components/motion/RevealStagger'
 import Section from '@/components/ui/Section'
@@ -6,22 +8,25 @@ import { about } from '@/data/about'
 import { useReducedMotionSafe } from '@/hooks/useReducedMotionSafe'
 import { getFigures } from '@/lib/about'
 import { cx } from '@/lib/cx'
+import { getIcon } from '@/lib/icons'
 import { ease, viewport } from '@/lib/motion'
 
 const copy = about.numbers
+const LOCAL_ICONS = { Building2 }
 
-// Grid per count, so two figures sit centred as a pair and four wrap 2 × 2 on phones.
-const GRIDS = {
-  1: 'max-w-sm grid-cols-1',
-  2: 'max-w-3xl grid-cols-2 divide-x divide-line',
-  3: 'max-w-5xl grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0',
-  4: 'max-w-6xl grid-cols-2 gap-y-10 lg:grid-cols-4 lg:divide-x lg:divide-line',
+// Columns per count: one per figure from 768px, a single column with dividers on phones.
+const COLUMNS = {
+  1: 'md:grid-cols-1 md:max-w-sm',
+  2: 'md:grid-cols-2 md:max-w-3xl',
+  3: 'md:grid-cols-3 md:max-w-5xl',
+  4: 'md:grid-cols-4 md:max-w-6xl',
 }
 
 /**
- * By the numbers: big figures divided by hairlines (no boxes), counted up from the data,
- * over one faint ECG line that draws once when the band comes into view (static under
- * reduced motion).
+ * By the numbers: one column per figure, divided by hairlines (no boxes). Each has a thin
+ * Pulse Red icon, a large ink figure with a red "+", counted up from the data, and a muted
+ * label. On phones the figures stack with dividers between them. One faint ECG line draws
+ * once along the foot of the band, under the labels (static under reduced motion).
  */
 export default function Numbers({ tone = 'surface' }) {
   const reduced = useReducedMotionSafe()
@@ -31,15 +36,15 @@ export default function Numbers({ tone = 'surface' }) {
   return (
     <Section
       tone={tone}
-      spacing="compact"
+      spacing="none"
       aria-labelledby="numbers-heading"
-      className="relative overflow-hidden"
+      className="relative overflow-hidden pt-16 pb-24 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32"
     >
       <svg
         aria-hidden
         viewBox="0 0 1200 120"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 top-1/2 h-28 w-full -translate-y-1/2 text-pulse-red/15"
+        className="pointer-events-none absolute inset-x-0 bottom-4 h-20 w-full text-pulse-red/15 sm:bottom-6"
         fill="none"
       >
         <m.path
@@ -64,18 +69,33 @@ export default function Numbers({ tone = 'surface' }) {
       </h2>
       <RevealStagger
         as="dl"
-        className={cx('relative mx-auto mt-10 grid', GRIDS[Math.min(figures.length, 4)])}
+        className={cx(
+          'relative mx-auto mt-10 grid max-w-sm grid-cols-1 divide-y divide-line md:divide-x md:divide-y-0 lg:mt-12',
+          COLUMNS[Math.min(figures.length, 4)],
+        )}
       >
         {figures.map((figure) => (
           <RevealItem
             key={figure.key}
-            className="flex min-w-0 flex-col-reverse items-center px-4 py-2 text-center sm:px-8"
+            className="flex min-w-0 flex-col-reverse items-center px-6 py-8 text-center md:py-4 lg:px-10"
           >
-            <dt className="mt-3 max-w-48 text-sm leading-snug font-medium text-grey-600">
+            <dt className="mt-3 text-sm font-medium tracking-wide text-grey-600 sm:text-[0.9375rem]">
               {copy.labels[figure.key]}
             </dt>
-            <dd className="font-display text-[clamp(3rem,2rem+4vw,5.5rem)] leading-none font-extrabold tracking-[-0.03em] text-ink">
-              <CountUp value={figure.value} suffix={figure.suffix} />
+            <dd className="flex flex-col items-center">
+              {createElement(getIcon(figure.icon, LOCAL_ICONS), {
+                'aria-hidden': true,
+                size: 30,
+                strokeWidth: 1.4,
+                className: 'text-pulse-red',
+              })}
+              <span className="mt-4 font-display text-[clamp(3rem,2.2rem+3vw,4.75rem)] leading-none font-extrabold tracking-[-0.03em] text-ink">
+                <CountUp
+                  value={figure.value}
+                  suffix={figure.suffix}
+                  suffixClassName="text-pulse-red"
+                />
+              </span>
             </dd>
           </RevealItem>
         ))}
