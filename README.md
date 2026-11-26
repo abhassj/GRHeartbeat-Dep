@@ -34,6 +34,7 @@ npm run dev                  # http://localhost:5173
 | `npm run format`       | Format everything with Prettier        |
 | `npm run format:check` | Check formatting (for CI)              |
 | `npm run check:content` | Validate course/video/client data, block other providers' names in `src/`, and count TODO(client) markers (`-- --strict` for the launch gate) |
+| `npm run gallery:process` | Export the client's event photos (`docs/media-src/gallery/`) to WebP and update `gallery-events.js` (needs `sharp`) |
 | `npm run test:courses` | Course data-source rules: real data wins, samples never mix in, empty and production states |
 | `npm run test:enquiry` | Enquiry form (links, validation, Web3Forms payload, every failure response) and learning videos. Never sends a real enquiry |
 | `npm test` | Everything: lint, format check, both test suites, content check and a production build (with `check:dist`) |
@@ -127,6 +128,7 @@ Each fixture has a unique marker string, and `npm run check:dist` (runs after ev
 
 - **Facts:** `src/data/site.js` holds only confirmed facts. Unconfirmed items are `null` / `[]` with `TODO(client)` and are not rendered until supplied (for example accreditations and people trained).
 - **Photos:** `src/assets/photos/` (WebP, 1200 w and 800 w), with alt text in `src/data/photos.js`. All current photos are placeholders from the old site; see `MANIFEST.md` there.
+- **Event gallery:** `src/data/gallery-events.js` and `src/assets/gallery/`, filled by `npm run gallery:process` from `docs/media-src/gallery/` (needs `sharp`; see `src/assets/gallery/MANIFEST.md`). Production shows consent-confirmed events only; demo builds show a sample set while there are none.
 - **Videos:** `src/data/videos.js`. The three learning videos are self-hosted in `public/media/videos/` (from the client's Drive, remuxed without re-encoding) with a poster frame each in `src/assets/photos/` and a transcript shown under the player. They load only when the visitor presses play. A YouTube ID also works (`youtubeId`); with neither, the card shows "Video coming soon". Never invent an ID or a file. To replace a clip, keep the same file name, or update `media` (size and length) and its poster.
 - **Clients:** `src/data/clients.js` (`{ name, logo, alt, url? }`). While it is empty, production renders no clients section; development shows neutral placeholder tiles.
 - **Page copy:** `home.js`, `about.js`, `navigation.js`, `categories.js`. Drafted wording is marked `TODO(client)` for review.

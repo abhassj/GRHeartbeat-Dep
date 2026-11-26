@@ -9,8 +9,8 @@
 // - Prints how many TODO(client) markers remain in each file under src/.
 // - Validates the event gallery (gallery-events.js): fields, alt text, every photo file
 //   present, under 400 KB and free of metadata (no EXIF / XMP / ICC chunks).
-// - --strict also fails while any gallery or category photo is still a placeholder, or a
-//   gallery event still waits on the client's consent confirmation.
+// - --strict also fails while any category photo is still a placeholder, or a gallery event
+//   still waits on the client's consent confirmation.
 // - --strict (launch gate): also fails while TODO(client) markers remain or the South
 //   African course list is empty.
 // Plain Node, no dependencies.
@@ -162,17 +162,19 @@ if (!placeHits) ok('no city names under src/ (South Africa only)')
 console.log('\nPhotos')
 const { placeholderPhotos } = await data('photo-status.js')
 const { eventTypes, galleryEvents } = await data('gallery-events.js')
+const { sampleGalleryEvents, SAMPLE_GALLERY_MARKER } = await data(
+  'fixtures/gallery-events.sample.js',
+)
 const categoryPhotos = [...new Set(categories.map((c) => c.image).filter(Boolean))]
-const placeholders = [
-  ...categoryPhotos.filter((id) => placeholderPhotos.includes(id)),
-  ...galleryEvents.filter((event) => event.placeholder).map((event) => `gallery:${event.slug}`),
-]
-if (!placeholders.length) ok('gallery and category photos are all real')
+const placeholders = categoryPhotos.filter((id) => placeholderPhotos.includes(id))
+if (!placeholders.length) ok('category photos are all real')
 else if (strict) bad(`placeholder photos still in use: ${placeholders.join(', ')} (launch gate)`)
 else
   ok(
-    `${placeholders.length} placeholder photo sets in use (${placeholders.join(', ')}): --strict fails until replaced`,
+    `${placeholders.length} placeholder photos in use (${placeholders.join(', ')}): --strict fails until replaced`,
   )
+if (!galleryEvents.length)
+  ok('event gallery: no real events yet (production hides it; demo builds show the samples)')
 
 // ── Event gallery (data, files, metadata) ──────────────────
 console.log('\nEvent gallery')
@@ -188,78 +190,101 @@ const webpChunks = (buffer) => {
   }
   return ids
 }
-let galleryProblems = 0
-const galleryBad = (msg) => {
-  galleryProblems += 1
-  bad(`gallery-events.js › ${msg}`)
-}
-const slugs = new Set()
-let photoCount = 0
-for (const event of galleryEvents) {
-  const where = event?.slug ?? '(no slug)'
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(event?.slug ?? ''))
-    galleryBad(`${where}: slug must be kebab-case`)
-  if (slugs.has(event.slug)) galleryBad(`${where}: duplicate slug`)
-  slugs.add(event.slug)
-  if (!event.title) galleryBad(`${where}: title is required`)
-  if (
-    event.month != null &&
-    !(Number.isInteger(event.month) && event.month >= 1 && event.month <= 12)
-  )
-    galleryBad(`${where}: month must be 1–12 or null`)
-  if (event.year != null && !Number.isInteger(event.year))
-    galleryBad(`${where}: year must be a number or null`)
-  if (event.type != null && !eventTypes[event.type])
-    galleryBad(`${where}: unknown type "${event.type}"`)
-  if (typeof event.consentConfirmed !== 'boolean')
-    galleryBad(`${where}: consentConfirmed must be true or false`)
-  if (strict && !event.consentConfirmed)
-    galleryBad(`${where}: consent not confirmed (POPIA, launch gate)`)
-  if (!Array.isArray(event.photos) || !event.photos.length) {
-    galleryBad(`${where}: photos[] is empty`)
-    continue
+
+/**
+ * Validates one gallery data set: fields, alt text, every photo file present (under 400 KB,
+ * metadata stripped). `assets` is the folder holding the event folders.
+ */
+function checkGallery(events, { file, assets, sample = false }) {
+  let problems = 0
+  const galleryBad = (msg) => {
+    problems += 1
+    bad(`${file} › ${msg}`)
   }
-  if (!event.photos.some((photo) => photo.file === event.cover))
-    galleryBad(`${where}: cover is not one of its photos`)
-  const dir = join(GALLERY_DIR, event.slug)
-  const files = existsSync(dir) ? readdirSync(dir) : []
-  for (const photo of event.photos) {
-    photoCount += 1
-    const at = `${where}/${photo.file}`
+  const slugs = new Set()
+  let photoCount = 0
+  for (const event of events) {
+    const where = event?.slug ?? '(no slug)'
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(event?.slug ?? ''))
+      galleryBad(`${where}: slug must be kebab-case`)
+    if (slugs.has(event.slug)) galleryBad(`${where}: duplicate slug`)
+    slugs.add(event.slug)
+    if (sample && event.sample !== SAMPLE_GALLERY_MARKER)
+      galleryBad(`${where}: sample events need the sample marker`)
+    if (!sample && event.sample) galleryBad(`${where}: sample event in the real data`)
+    if (!event.title) galleryBad(`${where}: title is required`)
     if (
-      !photo.alt ||
-      photo.alt.trim().length < 15 ||
-      /^(an? )?(event )?(photo|image|picture)\b/i.test(photo.alt)
+      event.month != null &&
+      !(Number.isInteger(event.month) && event.month >= 1 && event.month <= 12)
     )
-      galleryBad(`${at}: alt text must describe the action`)
-    if (!Number.isInteger(photo.width) || !Number.isInteger(photo.height))
-      galleryBad(`${at}: width and height are required`)
-    const orientation =
-      photo.width > photo.height ? 'landscape' : photo.width < photo.height ? 'portrait' : 'square'
-    if (photo.orientation !== orientation)
-      galleryBad(`${at}: orientation should be "${orientation}"`)
-    if (!/^data:image\//.test(photo.blur ?? '')) galleryBad(`${at}: blur placeholder missing`)
-    const prefix = `${photo.file}-`
-    const sizes = files.filter(
-      (name) => name.startsWith(prefix) && /^\d+\.webp$/.test(name.slice(prefix.length)),
-    )
-    if (!sizes.length) galleryBad(`${at}: no files in src/assets/gallery/${event.slug}/`)
-    for (const name of sizes) {
-      const buffer = readFileSync(join(dir, name))
-      if (buffer.length > MAX_PHOTO_BYTES)
-        galleryBad(`${event.slug}/${name}: ${Math.round(buffer.length / 1024)} KB (max 400 KB)`)
-      const meta = webpChunks(buffer).filter((id) => ['EXIF', 'XMP ', 'ICCP'].includes(id))
-      if (meta.length)
-        galleryBad(`${event.slug}/${name}: metadata not stripped (${meta.join(', ').trim()})`)
+      galleryBad(`${where}: month must be 1–12 or null`)
+    if (event.year != null && !Number.isInteger(event.year))
+      galleryBad(`${where}: year must be a number or null`)
+    if (event.type != null && !eventTypes[event.type])
+      galleryBad(`${where}: unknown type "${event.type}"`)
+    if (typeof event.consentConfirmed !== 'boolean')
+      galleryBad(`${where}: consentConfirmed must be true or false`)
+    if (strict && !sample && !event.consentConfirmed)
+      galleryBad(`${where}: consent not confirmed (POPIA, launch gate)`)
+    if (!Array.isArray(event.photos) || !event.photos.length) {
+      galleryBad(`${where}: photos[] is empty`)
+      continue
+    }
+    if (!event.photos.some((photo) => photo.file === event.cover))
+      galleryBad(`${where}: cover is not one of its photos`)
+    const dir = join(assets, event.slug)
+    const files = existsSync(dir) ? readdirSync(dir) : []
+    for (const photo of event.photos) {
+      photoCount += 1
+      const at = `${where}/${photo.file}`
+      if (sample !== photo.file.startsWith('sample-'))
+        galleryBad(`${at}: sample photo files (and only those) start with "sample-"`)
+      if (
+        !photo.alt ||
+        photo.alt.trim().length < 15 ||
+        /^(an? )?(event )?(photo|image|picture)\b/i.test(photo.alt)
+      )
+        galleryBad(`${at}: alt text must describe the action`)
+      if (!Number.isInteger(photo.width) || !Number.isInteger(photo.height))
+        galleryBad(`${at}: width and height are required`)
+      const orientation =
+        photo.width > photo.height
+          ? 'landscape'
+          : photo.width < photo.height
+            ? 'portrait'
+            : 'square'
+      if (photo.orientation !== orientation)
+        galleryBad(`${at}: orientation should be "${orientation}"`)
+      if (!/^data:image\//.test(photo.blur ?? '')) galleryBad(`${at}: blur preview missing`)
+      const prefix = `${photo.file}-`
+      const sizes = files.filter(
+        (name) => name.startsWith(prefix) && /^\d+\.webp$/.test(name.slice(prefix.length)),
+      )
+      if (!sizes.length) galleryBad(`${at}: no files in ${relative(root, dir)}`)
+      for (const name of sizes) {
+        const buffer = readFileSync(join(dir, name))
+        if (buffer.length > MAX_PHOTO_BYTES)
+          galleryBad(`${event.slug}/${name}: ${Math.round(buffer.length / 1024)} KB (max 400 KB)`)
+        const meta = webpChunks(buffer).filter((id) => ['EXIF', 'XMP ', 'ICCP'].includes(id))
+        if (meta.length)
+          galleryBad(`${event.slug}/${name}: metadata not stripped (${meta.join(', ').trim()})`)
+      }
     }
   }
+  if (!problems) {
+    const confirmed = events.filter((event) => event.consentConfirmed).length
+    ok(
+      `${file}: ${events.length} events, ${photoCount} photos, all valid` +
+        (sample ? ' (demo samples)' : `; ${confirmed} with consent confirmed`),
+    )
+  }
 }
-if (!galleryProblems) {
-  const confirmed = galleryEvents.filter((event) => event.consentConfirmed).length
-  ok(
-    `${galleryEvents.length} events, ${photoCount} photos, all valid; ${confirmed} with consent confirmed (shown in production)`,
-  )
-}
+checkGallery(galleryEvents, { file: 'gallery-events.js', assets: GALLERY_DIR })
+checkGallery(sampleGalleryEvents, {
+  file: 'fixtures/gallery-events.sample.js',
+  assets: join(GALLERY_DIR, 'sample'),
+  sample: true,
+})
 
 console.log('\nTODO(client) markers')
 const counts = sources

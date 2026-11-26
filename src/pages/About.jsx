@@ -15,10 +15,11 @@ import { about } from '@/data/about'
 import { brand } from '@/data/brand'
 import { legacyEnquiryRedirect } from '@/data/forms'
 import { site } from '@/data/site'
+import { cx } from '@/lib/cx'
 import { getFigures, hasPeople, hasTestimonials } from '@/lib/about'
 import { getAccreditations } from '@/lib/accreditations'
 import { answeredFaq, faqJsonLd } from '@/lib/faq'
-import { getGalleryPhotos } from '@/lib/gallery'
+import { hasGallery } from '@/lib/gallery-home'
 
 /*
  * About page:
@@ -48,7 +49,7 @@ function planSections() {
     ['milestones', about.story.milestones.length > 0],
     ['people', hasPeople()],
     ['accreditations', getAccreditations().length > 0],
-    ['gallery', getGalleryPhotos().length > 0],
+    ['gallery', hasGallery()],
     ['testimonials', hasTestimonials()],
     ['faq', answeredFaq().length > 0],
   ]
@@ -56,7 +57,9 @@ function planSections() {
   let last = 'white'
   let n = 0
   for (const [id, visible] of shown) {
-    if (visible) {
+    // The event gallery is a dark inset panel: it sits on the tone above and does not take
+    // a slot in the white / surface alternation.
+    if (visible && id !== 'gallery') {
       last = n % 2 ? 'surface' : 'white'
       n += 1
     }
@@ -158,15 +161,15 @@ export default function About() {
         />
       )}
 
-      {/* Event gallery: consent-confirmed events only in production (lib/gallery.js). */}
+      {/* Event gallery: a dark panel on the tone above; consent-confirmed events only in a
+          normal production build (lib/gallery.js). */}
       {s.gallery.visible && (
         <LazySection
           component={EventGallery}
           id="gallery"
-          className={ANCHOR}
-          skeleton="h-[760px] sm:h-[820px] md:h-[700px] lg:h-[760px]"
+          className={cx(ANCHOR, BG[s.gallery.tone], 'py-3 sm:py-4')}
+          skeleton="h-[1180px] sm:h-[1260px] md:h-[1120px] lg:h-[1180px] xl:h-[1260px]"
           tone={BG[s.gallery.tone]}
-          props={{ tone: s.gallery.tone }}
         />
       )}
 

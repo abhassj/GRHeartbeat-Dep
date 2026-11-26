@@ -4,7 +4,8 @@
 // click-to-play learning videos in media/videos/: they stream from the first second and are
 // never preloaded, and re-encoding the already-compressed sources would only lose quality):
 // - Sample content (src/data/fixtures/*.sample.js), each by its marker: "Sample course" and
-//   "lorem ipsum" (courses), "Client logo" (client logos), "gr-sample-testimonial", and the
+//   "lorem ipsum" (courses), "Client logo" (client logos), "gr-sample-testimonial",
+//   "gr-sample-gallery" and image files named "sample-…" (event gallery), and the
 //   "Demo preview:" banner. A demo build (VITE_SAMPLE_CONTENT=true, read with Vite's loadEnv
 //   exactly as the build did) is allowed these markers, and only these.
 // - "Photo placeholder", "(dev only)": development-only labels
@@ -32,6 +33,7 @@ const SAMPLE_MARKERS = [
   { label: 'Lorem ipsum (sample text)', pattern: /lorem ipsum/i },
   { label: 'Client logo', pattern: /Client logo/ },
   { label: 'Sample testimonials', pattern: /gr-sample-testimonial/ },
+  { label: 'Sample event gallery', pattern: /gr-sample-gallery/ },
   { label: 'Demo preview banner', pattern: /Demo preview:/ },
 ]
 const demo = loadEnv('production', root, 'VITE_').VITE_SAMPLE_CONTENT === 'true'
@@ -71,6 +73,8 @@ for (const path of files) {
   const { size } = statSync(path)
   if (size > largest.size) largest = { file, size }
   const limit = limitFor(file)
+  // Sample gallery images (src/assets/gallery/sample/, files named sample-*).
+  if (!demo && /\/sample-[^/]*$/.test(file)) problems.push(`${file}: sample image in the build`)
   if (size > limit) problems.push(`${file}: ${(size / MB).toFixed(2)} MB (limit ${limit / MB} MB)`)
   if (!TEXT.test(path)) continue
   const text = readFileSync(path, 'utf8')

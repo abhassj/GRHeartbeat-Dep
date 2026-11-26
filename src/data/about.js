@@ -92,15 +92,19 @@ export const about = {
   },
 
   // Event gallery (photos and events in data/gallery-events.js). Drafted copy.
+  // Event gallery (events and photos in data/gallery-events.js; samples in demo builds).
   gallery: {
-    eyebrow: 'Training in action',
-    heading: { lead: 'Training', accent: 'in action' },
-    lead: 'Moments from our courses and on-site training days.',
-    filtersLabel: 'Filter photos by event type',
-    all: 'All',
-    initialCount: 8,
-    viewAll: (n) => `View all ${n} photos`,
-    showFewer: 'Show fewer photos',
+    eyebrow: 'Event gallery',
+    heading: { lead: 'Moments from our', accent: 'training days' },
+    lead: 'Hands-on first aid, workplace safety and emergency training, at our venue and on our clients’ sites.',
+    stats: (photos, events) =>
+      `${photos} ${photos === 1 ? 'photo' : 'photos'} · ${events} ${events === 1 ? 'event' : 'events'}`,
+    albumsLabel: 'Choose an event',
+    allEvents: 'All events',
+    photoCount: (n) => `${n} ${n === 1 ? 'photo' : 'photos'}`,
+    pageSize: 12,
+    showMore: 'Show more photos',
+    showing: (n, total) => `Showing ${n} of ${total}`,
     open: (alt) => `Open photo: ${alt}`,
     pendingConsent:
       'Development only: these events are hidden in production until the client confirms consent (gallery-events.js › consentConfirmed, POPIA).',
@@ -111,6 +115,8 @@ export const about = {
       next: 'Next photo',
       counter: (n, total) => `${n} / ${total}`,
       counterLabel: (n, total) => `Photo ${n} of ${total}`,
+      thumbnails: 'All photos',
+      show: (n) => `Show photo ${n}`,
     },
   },
 

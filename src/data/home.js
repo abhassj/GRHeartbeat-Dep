@@ -135,6 +135,7 @@ export const home = {
     heading: { lead: 'Training', accent: 'in action' },
     // TODO(client): real training photos (see docs/content/photo-request.md).
     lead: 'A look at practical first aid and CPR training.',
+    link: { label: 'View the event gallery', to: '/about#gallery' },
   },
 
   // 4.3 Who we are

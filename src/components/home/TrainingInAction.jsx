@@ -1,6 +1,8 @@
+import { ArrowRight } from 'lucide-react'
 import ImageReveal from '@/components/motion/ImageReveal'
 import Reveal from '@/components/motion/Reveal'
 import Accent from '@/components/ui/Accent'
+import Button from '@/components/ui/Button'
 import Eyebrow from '@/components/ui/Eyebrow'
 import Heading from '@/components/ui/Heading'
 import Section from '@/components/ui/Section'
@@ -64,6 +66,9 @@ export default function TrainingInAction() {
           {copy.heading.lead} <Accent>{copy.heading.accent}</Accent>
         </Heading>
         <p className="mt-4 text-lead">{copy.lead}</p>
+        <Button to={copy.link.to} variant="ghost" icon={ArrowRight} className="mt-4">
+          {copy.link.label}
+        </Button>
       </Reveal>
       <div className="mt-10 space-y-4 md:space-y-5">
         {groups.map((group, index) => {

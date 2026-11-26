@@ -27,6 +27,6 @@ export function toGalleryPhoto(event, photo, sources) {
     src: sources.at(-1)[0],
     srcSet: sources.map(([url, width]) => `${url} ${width}w`).join(', '),
     unconfirmed: !event.consentConfirmed,
-    placeholder: Boolean(event.placeholder),
+    sample: Boolean(event.sample),
   }
 }

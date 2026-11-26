@@ -15,6 +15,58 @@ const SWIPE_PX = 50
 const controlClass =
   'inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/20 backdrop-blur transition-colors duration-200 hover:bg-white hover:text-ink focus-visible:bg-white focus-visible:text-ink focus-visible:outline-none'
 
+/**
+ * Desktop (768px up): a strip of thumbnails along the bottom, scrolling sideways inside
+ * itself; the current photo is highlighted and kept in view.
+ */
+function Thumbnails({ photos, index, onChange, reduced }) {
+  const strip = useRef(null)
+  useEffect(() => {
+    const node = strip.current?.querySelector('[aria-current="true"]')
+    node?.scrollIntoView({
+      block: 'nearest',
+      inline: 'center',
+      behavior: reduced ? 'auto' : 'smooth',
+    })
+  }, [index, reduced])
+  return (
+    <nav aria-label={copy.thumbnails} className="hidden px-6 pb-6 md:block">
+      <ul
+        ref={strip}
+        data-lenis-prevent-horizontal
+        className="mx-auto flex w-fit max-w-full [scrollbar-width:none] gap-2 overflow-x-auto px-1 py-1 [&::-webkit-scrollbar]:hidden"
+      >
+        {photos.map((photo, i) => {
+          const active = i === index
+          return (
+            <li key={photo.id} className="shrink-0">
+              <button
+                type="button"
+                aria-label={copy.show(i + 1)}
+                aria-current={active ? 'true' : undefined}
+                onClick={() => onChange(i)}
+                className={cx(
+                  'block size-14 overflow-hidden rounded-lg ring-2 transition-[opacity,box-shadow] duration-200 focus-visible:outline-none',
+                  active
+                    ? 'opacity-100 ring-white'
+                    : 'opacity-50 ring-transparent hover:opacity-90 focus-visible:opacity-100 focus-visible:ring-white/70',
+                )}
+              >
+                <img
+                  src={photo.srcSet.split(' ')[0]}
+                  alt=""
+                  loading="lazy"
+                  className="size-full object-cover"
+                />
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+  )
+}
+
 /** Lock page scroll (and pause Lenis) while open, keeping the scrollbar gutter: no shift. */
 function useScrollLock(active) {
   const { lock, unlock } = useSmoothScroll()
@@ -43,7 +95,8 @@ function fitPhoto(stage, photo) {
  * The gallery's photo viewer: a native modal <dialog>. The first photo zooms in from its
  * thumbnail (a FLIP with motion's animate(): transform and opacity only); under reduced
  * motion it only fades. Previous / next buttons, arrow keys and swipe move
- * through `photos` (wrapping); the counter and caption follow. Esc or Close shut it, and the
+ * through `photos` (wrapping); the counter, event title and date follow, and from 768px a
+ * thumbnail strip along the bottom jumps to any photo. Esc or Close shut it, and the
  * gallery returns focus to the thumbnail. The neighbouring photos are preloaded. Page scroll
  * is locked without a layout shift and Lenis is paused meanwhile.
  */
@@ -248,11 +301,15 @@ export default function Lightbox({ ref: dialog, photos, index, zoomFrom, onChang
                   <ChevronLeft aria-hidden size={22} />
                 </button>
               )}
-              <p
-                aria-live="polite"
-                className="min-w-0 text-center text-sm font-semibold text-white"
-              >
-                {current.caption}
+              <p aria-live="polite" className="min-w-0 text-center">
+                <span className="block text-sm font-semibold text-white sm:text-base">
+                  {current.title}
+                </span>
+                {current.when && (
+                  <span className="mt-0.5 block text-xs text-grey-200 sm:text-sm">
+                    {current.when}
+                  </span>
+                )}
               </p>
               {count > 1 && (
                 <button
@@ -265,6 +322,9 @@ export default function Lightbox({ ref: dialog, photos, index, zoomFrom, onChang
                 </button>
               )}
             </div>
+            {count > 1 && (
+              <Thumbnails photos={photos} index={index} onChange={onChange} reduced={reduced} />
+            )}
           </div>
         </>
       )}

@@ -12,6 +12,7 @@
     "format:check": "prettier --check .",
     "check:content": "node scripts/check-content.mjs",
     "check:dist": "node scripts/check-dist.mjs",
+    "gallery:process": "node scripts/process-gallery.mjs",
     "test:courses": "node scripts/test-courses.mjs",
     "test:enquiry": "node scripts/test-enquiry.mjs",
     "test": "npm run lint && npm run format:check && npm run test:courses && npm run test:enquiry && npm run check:content && npm run build",

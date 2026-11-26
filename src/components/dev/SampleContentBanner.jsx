@@ -3,6 +3,7 @@ import { FlaskConical } from 'lucide-react'
 import { sampleBannerText } from '@/data/dev'
 import { isUsingSampleClients } from '@/lib/clients'
 import { isUsingSampleCourses } from '@/lib/courses'
+import { isUsingSampleGallery } from '@/lib/gallery-home'
 import { SAMPLES_ENABLED } from '@/lib/samples'
 import { isUsingSampleTestimonials } from '@/lib/testimonials'
 
@@ -17,6 +18,7 @@ export default function SampleContentBanner() {
     courses: isUsingSampleCourses(),
     clients: isUsingSampleClients(),
     testimonials: isUsingSampleTestimonials(),
+    gallery: isUsingSampleGallery(),
   }
   const show = Boolean(using && Object.values(using).some(Boolean))
 
