@@ -97,13 +97,13 @@ function UnconfirmedChip() {
  * further items join a 2–4 card grid as the client confirms them. Production shows
  * confirmed items only; development also shows the unconfirmed ones, marked.
  */
-export default function Accreditations() {
+export default function Accreditations({ tone = 'white' }) {
   const items = getAccreditations()
   if (!items.length) return null
   const [featured, ...rest] = items
 
   return (
-    <Section tone="white" aria-labelledby="accreditations-heading">
+    <Section tone={tone} aria-labelledby="accreditations-heading">
       <Reveal className="max-w-2xl">
         <Eyebrow marker>{copy.eyebrow}</Eyebrow>
         <Heading id="accreditations-heading" level={2} className="mt-3">

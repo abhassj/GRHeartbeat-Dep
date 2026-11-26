@@ -13,6 +13,9 @@ const variants = {
     'px-1! text-pulse-red underline-offset-4 hover:text-crimson hover:underline disabled:text-grey-500',
   white:
     'bg-white text-pulse-red [--pulse-glow:var(--color-white)] hover:bg-red-50 active:bg-red-100 disabled:bg-white/60 disabled:text-crimson',
+  // On a photo or dark panel: a frosted outline that fills white on hover.
+  glass:
+    'border-[1.5px] border-white/55 bg-white/10 text-white backdrop-blur-sm hover:border-white hover:bg-white hover:text-navy active:bg-grey-100',
 }
 
 const sizes = {

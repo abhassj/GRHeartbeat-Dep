@@ -83,6 +83,8 @@ export const site = {
     years: 13,
     // TODO(client): number of people trained, if they want it shown (left out until given).
     peopleTrained: null,
+    // TODO(client): number of companies trained, if they want it shown (left out until given).
+    companiesTrained: null,
   },
 
   // TODO(client): social media links (none confirmed yet).

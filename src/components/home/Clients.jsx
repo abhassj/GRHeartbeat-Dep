@@ -11,14 +11,14 @@ import { getClients } from '@/lib/clients'
  * and focus; a static wrapped grid under reduced motion). Not rendered at all while there
  * are no clients — production today; development shows neutral placeholder tiles.
  */
-export default function Clients() {
+export default function Clients({ tone = 'surface' }) {
   const clients = getClients()
   if (!clients.length) return null
   const half = Math.ceil(clients.length / 2)
   const rows = [clients.slice(0, half), clients.slice(half)].filter((row) => row.length)
 
   return (
-    <Section tone="surface" spacing="compact" aria-labelledby="clients-heading">
+    <Section tone={tone} spacing="compact" aria-labelledby="clients-heading">
       <Reveal>
         <Heading id="clients-heading" level={2} className="text-center text-h3">
           {home.clients.heading}

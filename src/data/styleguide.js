@@ -72,7 +72,6 @@ export const styleguide = {
         'Development placeholders (no company names). In production an empty list hides the section.',
       clientsLabel: 'Logo tiles (development)',
       clientsEmpty: 'No clients in this build, so the home page renders no clients section.',
-      team: 'While the team list is empty, About shows this card instead of an empty grid.',
     },
     stats: [
       { value: 1240, suffix: '+', label: 'Sample metric' },

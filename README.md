@@ -63,7 +63,7 @@ src/
                   useMediaQuery, useElementSize
   lib/            courses.js (the only way to read course data), motion.js, ecg.js,
                   smooth-scroll.js, scroll-positions.js, focus.js, contact.js, icons.js, ...
-    about/        AboutHero, Story, ValuesAndTeam, TeamGrid
+    about/        AboutHero, PageNav, Story, Numbers, Milestones, People, Testimonials, Faq
     contact/      ContactPanel, WhatsAppQr, QuickActions
     forms/        EnquiryForm, Field (+ Select), SuccessPulse
   pages/          Home, CoursesRegion, CourseDetail, About, Contact, Privacy, NotFound, Styleguide

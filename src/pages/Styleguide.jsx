@@ -26,11 +26,9 @@ import Parallax from '@/components/motion/Parallax'
 import Reveal from '@/components/motion/Reveal'
 import RevealStagger, { RevealItem } from '@/components/motion/RevealStagger'
 import Marquee from '@/components/motion/Marquee'
-import TeamGrid from '@/components/about/TeamGrid'
 import ClientLogo from '@/components/media/ClientLogo'
 import VideoFacade from '@/components/media/VideoFacade'
 import ContentAudit from '@/components/styleguide/ContentAudit'
-import { about } from '@/data/about'
 import { getClients } from '@/lib/clients'
 import { getVideos } from '@/lib/videos'
 import TiltCard from '@/components/motion/TiltCard'
@@ -575,9 +573,6 @@ export default function Styleguide() {
             ) : (
               <p className="text-sm text-grey-600">{sample.contentNotes.clientsEmpty}</p>
             )}
-          </Demo>
-          <Demo title="Team (empty state)" note={sample.contentNotes.team}>
-            <TeamGrid team={about.team} />
           </Demo>
         </div>
       </SgSection>

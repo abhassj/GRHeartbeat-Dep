@@ -273,6 +273,7 @@
 
   /* Focus moved here after a route change: announced by screen readers, no visible ring */
   [data-route-focus]:focus,
+  [data-jump-target]:focus,
   main:focus {
     outline: none;
   }
