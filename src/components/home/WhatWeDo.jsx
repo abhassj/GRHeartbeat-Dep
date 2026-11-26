@@ -18,6 +18,7 @@ import { useReducedMotionSafe } from '@/hooks/useReducedMotionSafe'
 import { courseUrl, getPillars } from '@/lib/courses'
 import { getIcon } from '@/lib/icons'
 import { getHomePhotoPlan } from '@/lib/photo-plan'
+import { samplePillarPhoto } from '@/lib/sample-photos'
 import { ease } from '@/lib/motion'
 
 const number = (index) => String(index + 1).padStart(2, '0')
@@ -26,7 +27,9 @@ const number = (index) => String(index + 1).padStart(2, '0')
  * A pillar's photo as allocated for the page (lib/photo-plan.js: each photo once per page
  * in production), or null: the pillar then shows its designed fallback tile.
  */
-const pillarImage = (pillar) => getPhoto(getHomePhotoPlan()[`whatWeDo.${pillar.id}`])
+// The pillar's photo from the page plan; in demo builds a sample stands in where it is missing.
+const pillarImage = (pillar) =>
+  getPhoto(getHomePhotoPlan()[`whatWeDo.${pillar.id}`]) ?? samplePillarPhoto(pillar.id)
 
 function PillarText({ pillar, index }) {
   const Icon = getIcon(pillar.icon)

@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { m, useScroll, useTransform } from 'motion/react'
 import { Quote } from 'lucide-react'
+import Portrait from '@/components/about/Portrait'
 import { PendingNote } from '@/components/courses/detail/DevNote'
 import Reveal from '@/components/motion/Reveal'
 import Accent from '@/components/ui/Accent'
@@ -8,9 +9,9 @@ import Eyebrow from '@/components/ui/Eyebrow'
 import Heading from '@/components/ui/Heading'
 import Section from '@/components/ui/Section'
 import { about } from '@/data/about'
-import { getPhoto } from '@/data/photos'
 import { useReducedMotionSafe } from '@/hooks/useReducedMotionSafe'
 import { cx } from '@/lib/cx'
+import { getFounderQuote } from '@/lib/people'
 
 const copy = about.story
 
@@ -62,14 +63,15 @@ function ScrollWords({ text, className }) {
 /**
  * Our story. From 1024px, two columns: the heading and the founder portrait on the left
  * (sticky while the story scrolls), the story and a large founder quote on the right.
- * The opening line is the first story paragraph, or today's intro until the story arrives.
- * Unconfirmed parts are hidden; development builds show a pending note in their place.
+ * The opening line (the first story paragraph) is set large. The founder quote is real
+ * once supplied, else the demo sample; a normal production build hides it until then.
  */
 export default function Story({ tone = 'white', className }) {
   const dev = import.meta.env.DEV
   const [opening, ...rest] = copy.paragraphs.length ? copy.paragraphs : [copy.intro]
-  const founder = copy.founder
-  const portrait = getPhoto(founder.photo)
+  // The founder quote and portrait: real once supplied, else the demo sample (lib/people.js).
+  const founder = getFounderQuote()
+  const portraitAlt = founder?.name ? `${founder.name}, ${founder.role}` : founder?.role
 
   return (
     <Section id="story" tone={tone} aria-labelledby="story-heading" className={className}>
@@ -81,21 +83,15 @@ export default function Story({ tone = 'white', className }) {
               {copy.heading.lead} <Accent>{copy.heading.accent}</Accent>
             </Heading>
           </Reveal>
-          {portrait ? (
+          {founder?.photo && (
             <Reveal className="mt-10 hidden max-w-sm lg:block">
-              <img
-                src={portrait.src}
-                srcSet={portrait.srcSet}
+              <Portrait
+                photo={founder.photo}
+                alt={portraitAlt}
                 sizes="24rem"
-                alt={founder.name ? `${founder.name}, ${founder.role}` : portrait.alt}
-                width={portrait.width}
-                height={portrait.height}
-                loading="lazy"
-                className="aspect-4/5 w-full rounded-panel object-cover shadow-card"
+                className="aspect-4/5 w-full overflow-hidden rounded-panel shadow-card"
               />
             </Reveal>
-          ) : (
-            dev && <PendingNote text={copy.pending.portrait} className="mt-8 max-w-sm" />
           )}
         </div>
 
@@ -111,36 +107,35 @@ export default function Story({ tone = 'white', className }) {
               ))}
             </div>
           )}
-          {dev && !copy.paragraphs.length && (
-            <PendingNote text={copy.pending.paragraphs} className="mt-8 max-w-2xl" />
-          )}
 
-          {copy.quote ? (
+          {founder?.quote ? (
             <Reveal as="figure" className="mt-14 border-t border-line pt-10">
               <Quote aria-hidden size={36} strokeWidth={1.5} className="text-pulse-red" />
               <blockquote className="mt-5 font-display text-h2 font-bold text-balance text-ink">
-                <p>{copy.quote}</p>
+                <p>{founder.quote}</p>
               </blockquote>
-              {founder.name && (
-                <figcaption className="mt-6 flex items-center gap-4">
-                  {portrait && (
-                    <img
-                      src={portrait.src}
-                      alt=""
-                      width={48}
-                      height={48}
-                      loading="lazy"
-                      className="size-12 rounded-full object-cover lg:hidden"
-                    />
+              <figcaption className="mt-6 flex items-center gap-4">
+                {founder.photo && (
+                  <Portrait
+                    photo={founder.photo}
+                    alt=""
+                    sizes="3rem"
+                    className="size-12 shrink-0 overflow-hidden rounded-full lg:hidden"
+                  />
+                )}
+                <span>
+                  {founder.name && <span className="block font-bold text-ink">{founder.name}</span>}
+                  {founder.role && (
+                    <span
+                      className={
+                        founder.name ? 'block text-sm text-grey-600' : 'block font-bold text-ink'
+                      }
+                    >
+                      {founder.role}
+                    </span>
                   )}
-                  <span>
-                    <span className="block font-bold text-ink">{founder.name}</span>
-                    {founder.role && (
-                      <span className="block text-sm text-grey-600">{founder.role}</span>
-                    )}
-                  </span>
-                </figcaption>
-              )}
+                </span>
+              </figcaption>
             </Reveal>
           ) : (
             dev && <PendingNote text={copy.pending.quote} className="mt-8 max-w-2xl" />

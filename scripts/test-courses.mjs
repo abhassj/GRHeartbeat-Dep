@@ -42,10 +42,9 @@ async function load({ empty = false, production = false } = {}) {
     const courses = await server.ssrLoadModule('/src/lib/courses.js')
     const details = await server.ssrLoadModule('/src/lib/course-details.js')
     const photoPlan = await server.ssrLoadModule('/src/lib/photo-plan.js')
-    const galleryHome = await server.ssrLoadModule('/src/lib/gallery-home.js')
     const { categories } = await server.ssrLoadModule('/src/data/categories.js')
     const { site } = await server.ssrLoadModule('/src/data/site.js')
-    return { courses, details, site, photoPlan, galleryHome, categories }
+    return { courses, details, site, photoPlan, categories }
   } finally {
     await server.close()
   }
@@ -118,10 +117,10 @@ console.log('\n3. SA data emptied (production: samples compiled out)')
 
 console.log('\n4. Photo reuse (production: each photo at most once per page)')
 {
-  const { photoPlan, galleryHome, categories } = await load({ production: true })
+  const { photoPlan, categories } = await load({ production: true })
   const plan = photoPlan.getHomePhotoPlan()
   const ids = Object.entries(plan)
-    .filter(([, id]) => id)
+    .filter(([slot, id]) => slot !== 'gallery' && id)
     .map(([, id]) => id)
   const dupes = ids.filter((id, i) => ids.indexOf(id) !== i)
   check(
@@ -135,12 +134,12 @@ console.log('\n4. Photo reuse (production: each photo at most once per page)')
     'video cards never use a category photo',
     videoPosters.every(([, id]) => !categoryPhotos.includes(id)),
   )
-  check('gallery hidden until 4+ real photos', galleryHome.getHomeHighlights().length === 0)
+  check('gallery hidden until 4+ real photos', plan.gallery.length === 0)
   check('/courses/sa uses no photos', Object.keys(photoPlan.getCoursesPhotoPlan()).length === 0)
 }
 {
-  const { galleryHome } = await load()
-  check('development still shows the gallery', galleryHome.getHomeHighlights().length > 0)
+  const { photoPlan } = await load()
+  check('development still shows the gallery', photoPlan.getHomePhotoPlan().gallery.length > 0)
 }
 
 console.log(failures ? `\n✗ ${failures} check(s) failed.` : '\n✓ Course data tests passed.')

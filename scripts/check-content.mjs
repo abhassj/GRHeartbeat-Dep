@@ -9,7 +9,8 @@
 // - Prints how many TODO(client) markers remain in each file under src/.
 // - Validates the event gallery (gallery-events.js): fields, alt text, every photo file
 //   present, under 400 KB and free of metadata (no EXIF / XMP / ICC chunks).
-// - --strict also fails while any category photo is still a placeholder, or a gallery event
+// - --strict also fails while any Training in action or category photo is still a
+//   placeholder, or an event gallery event
 //   still waits on the client's consent confirmation.
 // - --strict (launch gate): also fails while TODO(client) markers remain or the South
 //   African course list is empty.
@@ -165,9 +166,10 @@ const { eventTypes, galleryEvents } = await data('gallery-events.js')
 const { sampleGalleryEvents, SAMPLE_GALLERY_MARKER } = await data(
   'fixtures/gallery-events.sample.js',
 )
-const categoryPhotos = [...new Set(categories.map((c) => c.image).filter(Boolean))]
-const placeholders = categoryPhotos.filter((id) => placeholderPhotos.includes(id))
-if (!placeholders.length) ok('category photos are all real')
+const { galleryPhotoIds } = await data('gallery.js')
+const shown = [...new Set([...galleryPhotoIds, ...categories.map((c) => c.image).filter(Boolean)])]
+const placeholders = shown.filter((id) => placeholderPhotos.includes(id))
+if (!placeholders.length) ok('Training in action and category photos are all real')
 else if (strict) bad(`placeholder photos still in use: ${placeholders.join(', ')} (launch gate)`)
 else
   ok(

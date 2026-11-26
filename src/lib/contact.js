@@ -1,4 +1,6 @@
+import { sampleOfficeHours } from '@/data/fixtures/contact.sample'
 import { site } from '@/data/site'
+import { SAMPLES_ENABLED } from '@/lib/samples'
 
 export const telHref = (phone = site.phones[0]) => `tel:${phone.tel}`
 
@@ -23,3 +25,12 @@ export const mailtoHref = ({ subject, body } = {}) => {
   const query = params.toString().replace(/\+/g, '%20')
   return `mailto:${site.email}${query ? `?${query}` : ''}`
 }
+
+/**
+ * Office hours for the Contact page: the real ones (site.officeHours) once supplied,
+ * otherwise sample hours in development and demo builds, otherwise none.
+ */
+export const getOfficeHours = () =>
+  site.officeHours.length || !SAMPLES_ENABLED ? site.officeHours : sampleOfficeHours
+
+export const isUsingSampleOfficeHours = () => SAMPLES_ENABLED && !site.officeHours.length

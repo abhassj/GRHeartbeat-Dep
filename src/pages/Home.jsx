@@ -8,7 +8,7 @@ import WhyItMatters from '@/components/home/why/WhyItMatters'
 import LazySection from '@/components/layout/LazySection'
 import { home } from '@/data/home'
 import { hasClients } from '@/lib/clients'
-import { getHomeHighlights } from '@/lib/gallery-home'
+import { getHomePhotoPlan } from '@/lib/photo-plan'
 
 /*
  * Home page. Order and background rhythm (never two dark blocks touching; at most three
@@ -42,8 +42,8 @@ const SKELETON = {
 
 export default function Home() {
   const clients = hasClients()
-  // The gallery shows only with highlights (4+ real, consent-confirmed ones in production).
-  const gallery = getHomeHighlights().length > 0
+  // The gallery shows only when the photo plan gives it photos (4+ real ones in production).
+  const gallery = getHomePhotoPlan().gallery.length > 0
   return (
     <>
       <title>{home.meta.title}</title>

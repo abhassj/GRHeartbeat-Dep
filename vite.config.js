@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, statSync } from 'node:fs'
+import { statSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL, URL } from 'node:url'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -30,56 +30,28 @@ function courseIndex() {
   }
 }
 
-const GALLERY_HIGHLIGHTS = '?gallery-highlights'
-const HIGHLIGHTS = 6
+const GALLERY_SUMMARY = '?gallery-summary'
 
 /**
- * `import candidates from '@/data/gallery-events?gallery-highlights'` gives only the photos
- * the home page might show (lib/gallery-home.js): the first highlights of consent-confirmed
- * events, plus the first highlights of any event (for development and demo builds),
- * each with its image imports. The full gallery data (possibly 150 photos) stays in the About
- * page's lazy chunk. Plain Node: the data file has no imports.
+ * `import { eventCount, confirmedCount } from '@/data/gallery-events?gallery-summary'` gives
+ * just the event counts, so About and the sample banner can tell whether the event gallery
+ * shows without loading its data (possibly 150 photos). Plain Node: the data file has no
+ * imports.
  */
-function galleryHighlights() {
+function gallerySummary() {
   return {
-    name: 'gr-gallery-highlights',
+    name: 'gr-gallery-summary',
     async load(id) {
-      if (!id.endsWith(GALLERY_HIGHLIGHTS)) return null
-      const file = id.slice(0, -GALLERY_HIGHLIGHTS.length)
+      if (!id.endsWith(GALLERY_SUMMARY)) return null
+      const file = id.slice(0, -GALLERY_SUMMARY.length)
       this.addWatchFile(file)
       const { galleryEvents } = await import(
         `${pathToFileURL(file).href}?v=${statSync(file).mtimeMs}`
       )
-      const highlights = galleryEvents.flatMap((event) =>
-        event.photos.filter((photo) => photo.highlight).map((photo) => ({ event, photo })),
-      )
-      const publishable = highlights.filter(({ event }) => event.consentConfirmed)
-      const picked = [
-        ...new Set([...publishable.slice(0, HIGHLIGHTS), ...highlights.slice(0, HIGHLIGHTS)]),
-      ]
-      const assets = fileURLToPath(new URL('./src/assets/gallery/', import.meta.url))
-      const imports = []
-      const entries = picked.map(({ event, photo }, i) => {
-        const dir = `${assets}${event.slug}`
-        const widths = (existsSync(dir) ? readdirSync(dir) : [])
-          .filter((name) => name.startsWith(`${photo.file}-`) && name.endsWith('.webp'))
-          .map((name) => Number(name.slice(photo.file.length + 1, -'.webp'.length)))
-          .filter((width) => Number.isInteger(width) && width > 0)
-          .sort((a, b) => a - b)
-        const sources = widths.map((width, j) => {
-          imports.push(
-            `import p${i}_${j} from '/src/assets/gallery/${event.slug}/${photo.file}-${width}.webp'`,
-          )
-          return `[p${i}_${j}, ${width}]`
-        })
-        const meta = { ...event, photos: undefined }
-        return `{ event: ${JSON.stringify(meta)}, photo: ${JSON.stringify(photo)}, sources: [${sources.join(', ')}] }`
-      })
+      const withPhotos = galleryEvents.filter((event) => event.photos?.length)
       return [
-        ...imports,
-        `export const eventCount = ${galleryEvents.length}`,
-        `export const confirmedCount = ${galleryEvents.filter((e) => e.consentConfirmed && e.photos.length).length}`,
-        `export default [${entries.join(',\n')}]`,
+        `export const eventCount = ${withPhotos.length}`,
+        `export const confirmedCount = ${withPhotos.filter((e) => e.consentConfirmed).length}`,
         '',
       ].join('\n')
     },
@@ -95,7 +67,7 @@ export default defineConfig(({ command }) => {
   const env = loadEnv('production', fileURLToPath(new URL('.', import.meta.url)), 'VITE_')
   const samples = command === 'serve' || env.VITE_SAMPLE_CONTENT === 'true'
   return {
-    plugins: [react(), tailwindcss(), courseIndex(), galleryHighlights()],
+    plugins: [react(), tailwindcss(), courseIndex(), gallerySummary()],
     resolve: {
       alias: [
         {

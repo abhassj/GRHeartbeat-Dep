@@ -5,7 +5,8 @@
 // never preloaded, and re-encoding the already-compressed sources would only lose quality):
 // - Sample content (src/data/fixtures/*.sample.js), each by its marker: "Sample course" and
 //   "lorem ipsum" (courses), "Client logo" (client logos), "gr-sample-testimonial",
-//   "gr-sample-gallery" and image files named "sample-…" (event gallery), and the
+//   "gr-sample-gallery" and image files named "sample-…" (event gallery),
+//   "gr-sample-people" (founder quote, team), "gr-sample-contact" (office hours), and the
 //   "Demo preview:" banner. A demo build (VITE_SAMPLE_CONTENT=true, read with Vite's loadEnv
 //   exactly as the build did) is allowed these markers, and only these.
 // - "Photo placeholder", "(dev only)": development-only labels
@@ -34,6 +35,8 @@ const SAMPLE_MARKERS = [
   { label: 'Client logo', pattern: /Client logo/ },
   { label: 'Sample testimonials', pattern: /gr-sample-testimonial/ },
   { label: 'Sample event gallery', pattern: /gr-sample-gallery/ },
+  { label: 'Sample people', pattern: /gr-sample-people/ },
+  { label: 'Sample office hours', pattern: /gr-sample-contact/ },
   { label: 'Demo preview banner', pattern: /Demo preview:/ },
 ]
 const demo = loadEnv('production', root, 'VITE_').VITE_SAMPLE_CONTENT === 'true'

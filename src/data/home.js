@@ -129,13 +129,12 @@ export const home = {
     providerNumber: (n) => `Provider accreditation no. ${n}`,
   },
 
-  // Training in action: highlights from the event gallery (data/gallery-events.js).
+  // Training in action: photo gallery from photos.js (gallery ids in data/gallery.js).
   gallery: {
     eyebrow: 'Training in action',
     heading: { lead: 'Training', accent: 'in action' },
     // TODO(client): real training photos (see docs/content/photo-request.md).
     lead: 'A look at practical first aid and CPR training.',
-    link: { label: 'View the event gallery', to: '/about#gallery' },
   },
 
   // 4.3 Who we are

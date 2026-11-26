@@ -7,7 +7,7 @@ import { contactPage } from '@/data/contact'
 import { enquiryContacts as copy } from '@/data/forms'
 import { whatsappMessage } from '@/data/navigation'
 import { site } from '@/data/site'
-import { mailtoHref, telHref, whatsappLink } from '@/lib/contact'
+import { getOfficeHours, mailtoHref, telHref, whatsappLink } from '@/lib/contact'
 import { cx } from '@/lib/cx'
 
 const linkClass =
@@ -45,7 +45,8 @@ function EmailText() {
  * note in their place. A faint ECG trace runs along the foot of the panel.
  */
 export default function ContactPanel({ className }) {
-  const hours = site.officeHours ?? []
+  // Real office hours once supplied, else the demo sample (lib/contact.js).
+  const hours = getOfficeHours()
   const social = site.social ?? []
   // Development builds only: the branch, its text and PendingNote drop out of production.
   const pending = import.meta.env.DEV

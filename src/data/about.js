@@ -38,18 +38,18 @@ export const about = {
   story: {
     eyebrow: 'Our story',
     heading: { lead: `${yearsOfHistory()}+ years of`, accent: 'training people' },
-    // Shown (as the large opening line) until `paragraphs` arrive.
+    // Shown only if `paragraphs` is emptied.
     intro: `For more than ${yearsOfHistory()} years we have been training people across ${site.location.country}, from company teams who need accredited, compliant training to individuals who want to know what to do in an emergency.`,
-    // TODO(client): the company story, one string per paragraph. The first is set large.
-    paragraphs: [],
-    // TODO(client): a short quote from the founder (shown large, with founder.name and role).
-    quote: null,
-    // TODO(client): the founder's name, role and portrait (a photo id from data/photos.js).
-    founder: { name: null, role: null, photo: null },
+    // Drafted only from confirmed facts; the first paragraph is set large.
+    // TODO(client): replace with your story brief.
+    paragraphs: [
+      `For more than ${yearsOfHistory()} years, ${site.name} has been training people across ${site.location.country} to act with confidence when it matters most.`,
+      `We train company teams in the corporate sector who need accredited, compliant training, and private individuals who want to be ready for an emergency at work or at home. Our QCTO-accredited skills programmes cover first aid, occupational health and safety, and emergency response and fire, alongside our Workplace Accelerators.`,
+      `Every course is practical, instructor-led and hands-on, so learners leave with skills they can use, not just a certificate. We offer blended or distance learning, and we plan each programme with you: the right courses, dates and venue for your people, at our venue or on site at your workplace. And we are growing, with training in the United Kingdom coming soon.`,
+    ],
+    // The founder quote and portrait are in data/people.js (lib/people.js).
     pending: {
-      paragraphs: 'The company story (story.paragraphs, one string per paragraph).',
-      quote: 'A founder quote with name and role (story.quote, story.founder).',
-      portrait: 'A founder portrait (story.founder.photo).',
+      quote: 'A founder quote with name, role and portrait (data/people.js › founderQuote).',
     },
     // TODO(client): milestones for the timeline, oldest first: { year, title, text }.
     // The Milestones section is hidden while this is empty.
@@ -83,13 +83,7 @@ export const about = {
       'Founders and team: name, role, a background line or qualifications, and a portrait. The plan mentions emergency care practitioners with 25+ years at the KZN Department of Health; confirm before it is shown.',
   },
 
-  // TODO(client): one or two founders: { name, role, background, photo, alt }.
-  founders: { members: [] },
-
-  team: {
-    // TODO(client): team members: { name, role, qualifications: [], photo, alt }.
-    members: [],
-  },
+  // Founders and team: data/people.js (lib/people.js).
 
   // Event gallery (photos and events in data/gallery-events.js). Drafted copy.
   // Event gallery (events and photos in data/gallery-events.js; samples in demo builds).

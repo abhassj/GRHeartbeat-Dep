@@ -1,14 +1,13 @@
-import { ArrowRight } from 'lucide-react'
 import ImageReveal from '@/components/motion/ImageReveal'
 import Reveal from '@/components/motion/Reveal'
 import Accent from '@/components/ui/Accent'
-import Button from '@/components/ui/Button'
 import Eyebrow from '@/components/ui/Eyebrow'
 import Heading from '@/components/ui/Heading'
 import Section from '@/components/ui/Section'
 import { home } from '@/data/home'
+import { getPhoto } from '@/data/photos'
 import { cx } from '@/lib/cx'
-import { getHomeHighlights } from '@/lib/gallery-home'
+import { getHomePhotoPlan } from '@/lib/photo-plan'
 
 const copy = home.gallery
 
@@ -45,16 +44,15 @@ function Tile({ photo, className, sizes }) {
 }
 
 /**
- * Training in action: a bento of the event gallery's highlights (data/gallery-events.js, the
- * same source as the About gallery; captions are the event title and date). Each group of three is one large photo beside two stacked
+ * Training in action: a data-driven bento gallery (ids in data/gallery.js, photos, alt text
+ * and captions in photos.js). Each group of three is one large photo beside two stacked
  * ones, alternating sides; a remainder of one or two photos fills a last row. Every tile is
  * a fixed box (aspect ratio on phones, fixed row heights from md), so images never shift the
  * layout, and images load lazily.
  */
 export default function TrainingInAction() {
-  // 4–6 event gallery highlights: empty in production until 4+ real, consent-confirmed
-  // photos exist (lib/gallery-home.js).
-  const photos = getHomeHighlights()
+  // Allocated for the page: empty in production until 4+ real photos exist (lib/photo-plan).
+  const photos = getHomePhotoPlan().gallery.map(getPhoto).filter(Boolean)
   if (!photos.length) return null
   const groups = groupsOf3(photos)
 
@@ -66,9 +64,6 @@ export default function TrainingInAction() {
           {copy.heading.lead} <Accent>{copy.heading.accent}</Accent>
         </Heading>
         <p className="mt-4 text-lead">{copy.lead}</p>
-        <Button to={copy.link.to} variant="ghost" icon={ArrowRight} className="mt-4">
-          {copy.link.label}
-        </Button>
       </Reveal>
       <div className="mt-10 space-y-4 md:space-y-5">
         {groups.map((group, index) => {

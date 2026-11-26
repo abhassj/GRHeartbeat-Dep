@@ -19,7 +19,7 @@ import { cx } from '@/lib/cx'
 import { getFigures, hasPeople, hasTestimonials } from '@/lib/about'
 import { getAccreditations } from '@/lib/accreditations'
 import { answeredFaq, faqJsonLd } from '@/lib/faq'
-import { hasGallery } from '@/lib/gallery-home'
+import { hasGallery } from '@/lib/gallery-summary'
 
 /*
  * About page:

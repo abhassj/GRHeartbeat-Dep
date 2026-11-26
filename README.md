@@ -120,6 +120,17 @@ Add one object to `src/data/courses.sa.js`. The fields are documented in `src/da
 
 Anything that is not real, confirmed content (sample courses for an empty region, client-logo tiles, testimonials, and so on) lives only in `src/data/fixtures/*.sample.js` and is used only while `SAMPLES_ENABLED` is true (`src/lib/samples.js`): in development, or in a build made with `VITE_SAMPLE_CONTENT=true`. The amber banner at the top names everything that is sampled ("Demo preview: sample …"). Real but unconfirmed copy drafted from the client's facts goes in the real data files with `TODO(client): review`, never in a fixture.
 
+Sample files (each used only while the real content is missing):
+
+| Fixture | Stands in for | Marker |
+| --- | --- | --- |
+| `courses.sample.js` | courses for a region with none | "Sample course" |
+| `clients.sample.js` | client logos (development only: hidden in demo builds) | "Client logo" |
+| `testimonials.sample.js` | About testimonials (fewer than 3 real) | `gr-sample-testimonial` |
+| `people.sample.js` | founder quote, founder and team (silhouette portraits) | `gr-sample-people` |
+| `contact.sample.js` | Contact office hours | `gr-sample-contact` |
+| `gallery-events.sample.js` + `src/assets/gallery/sample/` | the About event gallery, and two home "Areas of training" photos | `gr-sample-gallery`, `sample-*` files |
+
 Each fixture has a unique marker string, and `npm run check:dist` (runs after every build) fails a normal production build that contains any of them, or the banner. A build with `VITE_SAMPLE_CONTENT=true` is allowed the sample markers, and only those.
 
 **Demo deploy (Vercel):** to show the client a complete-looking site, set `VITE_SAMPLE_CONTENT=true` in the Vercel project's environment variables (Production, or a Preview branch used for the demo) and redeploy. **At launch, remove the variable and redeploy**: the build then contains no sample content and `check:dist` proves it. Locally: `VITE_SAMPLE_CONTENT=true npm run build && npm run preview`.

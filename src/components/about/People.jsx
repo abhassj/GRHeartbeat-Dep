@@ -1,3 +1,4 @@
+import Portrait from '@/components/about/Portrait'
 import Reveal from '@/components/motion/Reveal'
 import RevealStagger, { RevealItem } from '@/components/motion/RevealStagger'
 import Accent from '@/components/ui/Accent'
@@ -5,27 +6,10 @@ import Eyebrow from '@/components/ui/Eyebrow'
 import Heading from '@/components/ui/Heading'
 import Section from '@/components/ui/Section'
 import { about } from '@/data/about'
-import { getPhoto } from '@/data/photos'
 import { cx } from '@/lib/cx'
+import { getFounders, getTeam } from '@/lib/people'
 
 const copy = about.people
-
-function Portrait({ person, sizes, className }) {
-  const photo = getPhoto(person.photo)
-  if (!photo) return <div aria-hidden className={cx('bg-grey-100', className)} />
-  return (
-    <img
-      src={photo.src}
-      srcSet={photo.srcSet}
-      sizes={sizes}
-      alt={person.alt ?? `${person.name}, ${person.role}`}
-      width={photo.width}
-      height={photo.height}
-      loading="lazy"
-      className={cx('object-cover', className)}
-    />
-  )
-}
 
 /** One or two founders: a large portrait, then name, role and a background line. */
 function Founders({ founders }) {
@@ -35,16 +19,20 @@ function Founders({ founders }) {
       {founders.map((founder) => (
         <RevealItem
           as="li"
-          key={founder.name}
+          key={founder.id ?? founder.name}
           className={cx(
             'grid gap-6',
             single && 'md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-end md:gap-12',
           )}
         >
           <Portrait
-            person={founder}
+            photo={founder.photo}
+            alt={founder.alt ?? `${founder.name}, ${founder.role}`}
             sizes={single ? '(min-width: 768px) 40vw, 100vw' : '(min-width: 768px) 50vw, 100vw'}
-            className="aspect-4/5 w-full rounded-panel shadow-card"
+            className={cx(
+              'aspect-4/5 w-full overflow-hidden rounded-panel shadow-card',
+              single && 'md:max-w-sm',
+            )}
           />
           <div className={single ? 'md:pb-6' : undefined}>
             <Heading level={3} className="text-h2">
@@ -77,7 +65,8 @@ function TeamCard({ member }) {
     >
       <div className="relative aspect-4/5 overflow-hidden rounded-card bg-grey-100">
         <Portrait
-          person={member}
+          photo={member.photo}
+          alt={member.alt ?? `${member.name}, ${member.role}`}
           sizes="(min-width: 1024px) 25vw, 50vw"
           className="size-full transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
@@ -115,8 +104,8 @@ function TeamCard({ member }) {
 
 /** Our people: founders, then the team. Not rendered while both lists are empty. */
 export default function People({ tone = 'white', className }) {
-  const founders = about.founders.members
-  const team = about.team.members
+  const founders = getFounders()
+  const team = getTeam()
   if (!founders.length && !team.length) return null
 
   return (
@@ -134,7 +123,7 @@ export default function People({ tone = 'white', className }) {
           className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4"
         >
           {team.map((member) => (
-            <RevealItem as="li" key={member.name} className="min-w-0">
+            <RevealItem as="li" key={member.id ?? member.name} className="min-w-0">
               <TeamCard member={member} />
             </RevealItem>
           ))}

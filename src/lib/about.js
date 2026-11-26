@@ -1,4 +1,3 @@
-import { about } from '@/data/about'
 import { site } from '@/data/site'
 
 /*
@@ -20,7 +19,5 @@ export function getFigures() {
   ].filter((figure) => figure.value != null && figure.value > 0)
 }
 
-/** Our people: founders or team members supplied. */
-export const hasPeople = () => about.founders.members.length > 0 || about.team.members.length > 0
-
+export { hasPeople } from '@/lib/people'
 export { getTestimonials, hasTestimonials } from '@/lib/testimonials'

@@ -2,8 +2,10 @@ import { useLayoutEffect, useRef } from 'react'
 import { FlaskConical } from 'lucide-react'
 import { sampleBannerText } from '@/data/dev'
 import { isUsingSampleClients } from '@/lib/clients'
+import { isUsingSampleOfficeHours } from '@/lib/contact'
 import { isUsingSampleCourses } from '@/lib/courses'
-import { isUsingSampleGallery } from '@/lib/gallery-home'
+import { isUsingSampleGallery } from '@/lib/gallery-summary'
+import { isUsingSamplePeople } from '@/lib/people'
 import { SAMPLES_ENABLED } from '@/lib/samples'
 import { isUsingSampleTestimonials } from '@/lib/testimonials'
 
@@ -19,6 +21,9 @@ export default function SampleContentBanner() {
     clients: isUsingSampleClients(),
     testimonials: isUsingSampleTestimonials(),
     gallery: isUsingSampleGallery(),
+    team: isUsingSamplePeople(),
+    story: isUsingSamplePeople(),
+    contact: isUsingSampleOfficeHours(),
   }
   const show = Boolean(using && Object.values(using).some(Boolean))
 
