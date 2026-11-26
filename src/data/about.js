@@ -1,4 +1,5 @@
 import { enquiryPath } from '@/data/forms'
+import { mission, vision } from '@/data/mission'
 import { site, yearsOfHistory } from '@/data/site'
 
 /*
@@ -85,6 +86,29 @@ export const about = {
     members: [],
   },
 
+  // Event gallery (photos and events in data/gallery-events.js). Drafted copy.
+  gallery: {
+    eyebrow: 'Training in action',
+    heading: { lead: 'Training', accent: 'in action' },
+    lead: 'Moments from our courses and on-site training days.',
+    filtersLabel: 'Filter photos by event type',
+    all: 'All',
+    initialCount: 8,
+    viewAll: (n) => `View all ${n} photos`,
+    showFewer: 'Show fewer photos',
+    open: (alt) => `Open photo: ${alt}`,
+    pendingConsent:
+      'Development only: these events are hidden in production until the client confirms consent (gallery-events.js › consentConfirmed, POPIA).',
+    lightbox: {
+      label: 'Photo viewer',
+      close: 'Close',
+      previous: 'Previous photo',
+      next: 'Next photo',
+      counter: (n, total) => `${n} / ${total}`,
+      counterLabel: (n, total) => `Photo ${n} of ${total}`,
+    },
+  },
+
   testimonials: {
     eyebrow: 'What clients say',
     heading: { lead: 'Trusted by teams', accent: 'and individuals' },
@@ -144,15 +168,7 @@ export const about = {
     links: { story: 'Story', people: 'People', gallery: 'Gallery', faq: 'FAQ' },
   },
 
-  // TODO(client): your mission statement (this is a generic placeholder). Shown on Home.
-  mission: {
-    title: 'Our mission',
-    text: 'To give people the practical skills and confidence to keep themselves and others safe.',
-  },
-
-  // TODO(client): your vision statement (this is a generic placeholder). Shown on Home.
-  vision: {
-    title: 'Our vision',
-    text: 'Safer workplaces and communities, where more people know what to do in an emergency.',
-  },
+  // Shown on Home; defined in data/mission.js (Home loads that, not this file).
+  mission,
+  vision,
 }

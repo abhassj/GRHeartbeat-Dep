@@ -58,13 +58,15 @@ src/
     courses/      CourseCard (home), ProgrammeCard, AcceleratorCard, CourseFilters, LevelsAtAGlance,
                   AcceleratorsBand, NqfMarker; detail/ (FactsPanel, BookingBar, SectionNav…)
   data/           all copy and content: site, navigation, categories, courses.sa/uk,
-                  fixtures/ (sample courses, dev only), privacy, brand, regions, styleguide
+                  fixtures/ (sample courses, dev only), privacy, brand, regions, styleguide,
+                  gallery-events (event photos + consent; files in assets/gallery/)
   hooks/          useReducedMotionSafe, useSmoothScroll, useFocusTrap, useFabVisibility,
                   useMediaQuery, useElementSize
   lib/            courses.js (the only way to read course data), motion.js, ecg.js,
                   smooth-scroll.js, scroll-positions.js, focus.js, contact.js, icons.js, ...
     about/        AboutHero, PageNav, Story, Numbers, Milestones, People, Testimonials, Faq
     contact/      ContactPanel, WhatsAppQr, QuickActions
+    gallery/      EventGallery ("Training in action"), Lightbox
     forms/        EnquiryForm, Field (+ Select), SuccessPulse
   pages/          Home, CoursesRegion, CourseDetail, About, Contact, Privacy, NotFound, Styleguide
   routes.jsx      route table

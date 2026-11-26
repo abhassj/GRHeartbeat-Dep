@@ -19,6 +19,7 @@ import { getFigures, hasPeople, hasTestimonials } from '@/lib/about'
 import { getAccreditations } from '@/lib/accreditations'
 import { hasClients } from '@/lib/clients'
 import { answeredFaq, faqJsonLd } from '@/lib/faq'
+import { getGalleryPhotos } from '@/lib/gallery'
 
 /*
  * About page:
@@ -34,6 +35,7 @@ import { answeredFaq, faqJsonLd } from '@/lib/faq'
  */
 const Accreditations = lazy(() => import('@/components/home/Accreditations'))
 const Clients = lazy(() => import('@/components/home/Clients'))
+const EventGallery = lazy(() => import('@/components/gallery/EventGallery'))
 
 // From 768px the in-page nav sits under the navbar, so anchor jumps leave room for both.
 const ANCHOR = 'md:scroll-mt-[calc(var(--nav-offset)+3.75rem)]'
@@ -47,6 +49,7 @@ function planSections() {
     ['milestones', about.story.milestones.length > 0],
     ['people', hasPeople()],
     ['accreditations', getAccreditations().length > 0],
+    ['gallery', getGalleryPhotos().length > 0],
     ['clientsSay', hasTestimonials() || hasClients()],
     ['faq', answeredFaq().length > 0],
   ]
@@ -117,6 +120,7 @@ export default function About() {
   const navLinks = [
     { id: 'story', label: about.pageNav.links.story },
     s.people.visible && { id: 'people', label: about.pageNav.links.people },
+    s.gallery.visible && { id: 'gallery', label: about.pageNav.links.gallery },
     s.faq.visible && { id: 'faq', label: about.pageNav.links.faq },
   ].filter(Boolean)
 
@@ -152,6 +156,18 @@ export default function About() {
           skeleton="h-[840px] sm:h-[800px] md:h-[810px] lg:h-[780px] xl:h-[740px]"
           tone={BG[s.accreditations.tone]}
           props={{ tone: s.accreditations.tone }}
+        />
+      )}
+
+      {/* Event gallery: consent-confirmed events only in production (lib/gallery.js). */}
+      {s.gallery.visible && (
+        <LazySection
+          component={EventGallery}
+          id="gallery"
+          className={ANCHOR}
+          skeleton="h-[760px] sm:h-[820px] md:h-[700px] lg:h-[760px]"
+          tone={BG[s.gallery.tone]}
+          props={{ tone: s.gallery.tone }}
         />
       )}
 

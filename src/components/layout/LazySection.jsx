@@ -12,7 +12,8 @@ import { cx } from '@/lib/cx'
  * `id` is a stable anchor that exists before the code loads. If the page was opened with a
  * #hash, every lazy section loads at once, and the hash target is scrolled to again once
  * this section has rendered (its real height may differ from the placeholder).
- * `props` are passed to the component (e.g. its section tone).
+ * `props` are passed to the component (e.g. its section tone); `className` styles the wrapper
+ * (e.g. a scroll margin for the anchor).
  */
 export default function LazySection({
   component: Component,
@@ -20,6 +21,7 @@ export default function LazySection({
   skeleton,
   tone = 'bg-white',
   props,
+  className,
 }) {
   const ref = useRef(null)
   const { hash } = useLocation()
@@ -27,7 +29,7 @@ export default function LazySection({
   const load = near || Boolean(hash)
 
   return (
-    <div ref={ref} id={id} className={load ? undefined : cx(tone, skeleton)}>
+    <div ref={ref} id={id} className={cx(className, !load && cx(tone, skeleton))}>
       {load && (
         <Suspense fallback={<div aria-hidden className={cx(tone, skeleton)} />}>
           <Component {...props} />

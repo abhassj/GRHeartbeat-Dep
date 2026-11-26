@@ -5,7 +5,6 @@ import Eyebrow from '@/components/ui/Eyebrow'
 import Heading from '@/components/ui/Heading'
 import Section from '@/components/ui/Section'
 import { home } from '@/data/home'
-import { getPhoto } from '@/data/photos'
 import { cx } from '@/lib/cx'
 import { getHomePhotoPlan } from '@/lib/photo-plan'
 
@@ -44,15 +43,16 @@ function Tile({ photo, className, sizes }) {
 }
 
 /**
- * Training in action: a data-driven bento gallery (ids in data/gallery.js, photos, alt text
- * and captions in photos.js). Each group of three is one large photo beside two stacked
+ * Training in action: a bento of the event gallery's highlights (data/gallery-events.js, the
+ * same source as the About gallery; captions are the event title and date). Each group of three is one large photo beside two stacked
  * ones, alternating sides; a remainder of one or two photos fills a last row. Every tile is
  * a fixed box (aspect ratio on phones, fixed row heights from md), so images never shift the
  * layout, and images load lazily.
  */
 export default function TrainingInAction() {
-  // Allocated for the page: empty in production until 4+ real photos exist (lib/photo-plan).
-  const photos = getHomePhotoPlan().gallery.map(getPhoto).filter(Boolean)
+  // 4–6 event gallery highlights: empty in production until 4+ real, consent-confirmed
+  // photos exist (lib/photo-plan, lib/gallery).
+  const photos = getHomePhotoPlan().gallery
   if (!photos.length) return null
   const groups = groupsOf3(photos)
 

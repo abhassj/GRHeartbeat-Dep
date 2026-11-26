@@ -1,4 +1,4 @@
-import { about } from '@/data/about'
+import { mission, vision } from '@/data/mission'
 import { enquiryPath } from '@/data/forms'
 import { motionControl } from '@/data/navigation'
 import { site, yearsOfHistory } from '@/data/site'
@@ -129,7 +129,7 @@ export const home = {
     providerNumber: (n) => `Provider accreditation no. ${n}`,
   },
 
-  // Training in action: photo gallery from photos.js (gallery ids in data/gallery.js).
+  // Training in action: highlights from the event gallery (data/gallery-events.js).
   gallery: {
     eyebrow: 'Training in action',
     heading: { lead: 'Training', accent: 'in action' },
@@ -141,8 +141,8 @@ export const home = {
   whoWeAre: {
     eyebrow: 'Who we are',
     heading: { lead: 'Health and safety training,', accent: 'made practical' },
-    mission: about.mission,
-    vision: about.vision,
+    mission,
+    vision,
     // Bento photos (ids). TODO(client): a hi-vis / workplace photo for the second slot.
     photos: { tall: 'cprClass', wide: null, square: 'cprCompressions' },
     // Only figures the client has given. peopleTrained appears once supplied in site.js.
