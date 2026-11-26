@@ -28,7 +28,7 @@ function TestimonialCard({ item }) {
 }
 
 /**
- * What clients say: a slow auto-slider (one card per step every 7s; 2 visible from 768px,
+ * Testimonials: a slow auto-slider (one card per step every 7s; 2 visible from 768px,
  * 3 from 1024px), on the shared slider mechanics (hooks/useSnapSlider.js). Shown only once
  * there are at least three testimonials.
  */

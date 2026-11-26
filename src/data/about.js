@@ -115,7 +115,7 @@ export const about = {
   },
 
   testimonials: {
-    eyebrow: 'What clients say',
+    eyebrow: 'Testimonials',
     heading: { lead: 'Trusted by teams', accent: 'and individuals' },
     // TODO(client): client testimonials { quote, name, role, company }, with permission to
     // publish. The slider shows once there are at least 3.

@@ -17,14 +17,14 @@ import { legacyEnquiryRedirect } from '@/data/forms'
 import { site } from '@/data/site'
 import { getFigures, hasPeople, hasTestimonials } from '@/lib/about'
 import { getAccreditations } from '@/lib/accreditations'
-import { hasClients } from '@/lib/clients'
 import { answeredFaq, faqJsonLd } from '@/lib/faq'
 import { getGalleryPhotos } from '@/lib/gallery'
 
 /*
  * About page:
  *   Hero → Our story → By the numbers → [Milestones] → [Our people] → Accreditations →
- *   [Event gallery] → [What clients say + client logos] → [FAQ] → final red CTA band.
+ *   [Event gallery] → [Testimonials] → [FAQ] → final red CTA band.
+ * Client logos stay on Home only.
  * [Bracketed] sections render only once their content exists. Backgrounds alternate white /
  * surface over the sections actually shown, so hiding one never puts two of the same tone
  * side by side. In development, a hidden section shows its pending note in its place, on
@@ -34,7 +34,6 @@ import { getGalleryPhotos } from '@/lib/gallery'
  * the matching /contact URL, keeping ?course= (data/forms.js › legacyEnquiryRedirect).
  */
 const Accreditations = lazy(() => import('@/components/home/Accreditations'))
-const Clients = lazy(() => import('@/components/home/Clients'))
 const EventGallery = lazy(() => import('@/components/gallery/EventGallery'))
 
 // From 768px the in-page nav sits under the navbar, so anchor jumps leave room for both.
@@ -50,7 +49,7 @@ function planSections() {
     ['people', hasPeople()],
     ['accreditations', getAccreditations().length > 0],
     ['gallery', getGalleryPhotos().length > 0],
-    ['clientsSay', hasTestimonials() || hasClients()],
+    ['testimonials', hasTestimonials()],
     ['faq', answeredFaq().length > 0],
   ]
   const tones = {}
@@ -171,20 +170,10 @@ export default function About() {
         />
       )}
 
-      {/* What clients say: testimonials (3+), with the client logos underneath. */}
-      {hasTestimonials() ? (
-        <Testimonials tone={s.clientsSay.tone} />
+      {s.testimonials.visible ? (
+        <Testimonials tone={s.testimonials.tone} />
       ) : (
-        <DevPending tone={s.clientsSay.tone} notes={[about.testimonials.pending]} />
-      )}
-      {hasClients() && (
-        <LazySection
-          component={Clients}
-          id="clients"
-          skeleton="h-[300px]"
-          tone={BG[s.clientsSay.tone]}
-          props={{ tone: s.clientsSay.tone }}
-        />
+        <DevPending tone={s.testimonials.tone} notes={[about.testimonials.pending]} />
       )}
 
       {s.faq.visible ? (
