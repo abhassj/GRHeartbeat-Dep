@@ -4,10 +4,11 @@ import { sampleBannerText } from '@/data/dev'
 import { isUsingSampleClients } from '@/lib/clients'
 import { isUsingSampleCourses } from '@/lib/courses'
 import { SAMPLES_ENABLED } from '@/lib/samples'
+import { isUsingSampleTestimonials } from '@/lib/testimonials'
 
 /**
- * Thin amber bar shown whenever sample fixtures stand in for real content. It names only
- * what is actually sampled, wraps on narrow screens, and publishes its real height as
+ * Thin amber bar shown whenever sample fixtures stand in for real content (development, and
+ * demo builds made with VITE_SAMPLE_CONTENT=true). It names only what is actually sampled, wraps on narrow screens, and publishes its real height as
  * --banner-h so the navbar sits below it. Never renders in production builds.
  */
 export default function SampleContentBanner() {
@@ -15,8 +16,9 @@ export default function SampleContentBanner() {
   const using = SAMPLES_ENABLED && {
     courses: isUsingSampleCourses(),
     clients: isUsingSampleClients(),
+    testimonials: isUsingSampleTestimonials(),
   }
-  const show = Boolean(using && (using.courses || using.clients))
+  const show = Boolean(using && Object.values(using).some(Boolean))
 
   useLayoutEffect(() => {
     const node = ref.current

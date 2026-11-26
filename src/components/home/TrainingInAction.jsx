@@ -6,7 +6,7 @@ import Heading from '@/components/ui/Heading'
 import Section from '@/components/ui/Section'
 import { home } from '@/data/home'
 import { cx } from '@/lib/cx'
-import { getHomePhotoPlan } from '@/lib/photo-plan'
+import { getHomeHighlights } from '@/lib/gallery-home'
 
 const copy = home.gallery
 
@@ -51,8 +51,8 @@ function Tile({ photo, className, sizes }) {
  */
 export default function TrainingInAction() {
   // 4–6 event gallery highlights: empty in production until 4+ real, consent-confirmed
-  // photos exist (lib/photo-plan, lib/gallery).
-  const photos = getHomePhotoPlan().gallery
+  // photos exist (lib/gallery-home.js).
+  const photos = getHomeHighlights()
   if (!photos.length) return null
   const groups = groupsOf3(photos)
 

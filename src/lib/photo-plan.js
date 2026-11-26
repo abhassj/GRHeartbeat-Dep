@@ -2,7 +2,6 @@ import { categories } from '@/data/categories'
 import { home } from '@/data/home'
 import { photos } from '@/data/photos'
 import { videos } from '@/data/videos'
-import { getGalleryHighlights } from '@/lib/gallery'
 
 /*
  * Page-level photo allocation: the one place that decides which photo each slot on a page
@@ -10,12 +9,9 @@ import { getGalleryHighlights } from '@/lib/gallery'
  * order, and a slot whose photo is already used gets null (the section then shows its
  * designed fallback tile). Development allows repeats, so every slot can be reviewed.
  *
- * "Training in action" shows 4–6 highlights from the event gallery (data/gallery-events.js,
- * lib/gallery.js), which are event photos, never the photos above. Production needs at least
- * GALLERY_MIN real (consent-confirmed, non-placeholder) highlights; development always shows it.
+ * "Training in action" shows event gallery highlights (lib/gallery-home.js), never these.
  */
 const ONCE_PER_PAGE = !import.meta.env.DEV
-export const GALLERY_MIN = 4
 
 const exists = (id) => Boolean(id && photos[id])
 
@@ -35,9 +31,6 @@ function allocate(slots) {
 /** Slot → photo id (or null) for the home page, in page order. */
 export function getHomePhotoPlan() {
   const { tall, wide, square } = home.whoWeAre.photos
-  const highlights = getGalleryHighlights(6)
-  const real = highlights.filter((photo) => !photo.placeholder && !photo.unconfirmed)
-  const showGallery = !ONCE_PER_PAGE || real.length >= GALLERY_MIN
   const plan = allocate([
     // The hero shows its own poster frame; the fallback photo is used only without one.
     ['hero.fallback', home.heroVideo.poster ? null : home.heroVideo.fallbackPhoto],
@@ -48,8 +41,6 @@ export function getHomePhotoPlan() {
     // Video cards use their own poster photo only (never a category photo), else a tile.
     ...videos.map((video) => [`video.${video.id}`, video.poster]),
   ])
-  // Photo objects (not photos.js ids): the event gallery's own highlights.
-  plan.gallery = showGallery ? highlights : []
   return plan
 }
 

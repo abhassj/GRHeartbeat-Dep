@@ -3,19 +3,22 @@
 // Fails if dist/ contains development-only content or any file over 3 MB (8 MB for the
 // click-to-play learning videos in media/videos/: they stream from the first second and are
 // never preloaded, and re-encoding the already-compressed sources would only lose quality):
-// - "Sample course" (case-insensitive), "lorem ipsum": sample course fixtures
-// - "Photo placeholder", "(dev only)", "Dev preview:": development-only labels
-// - "Client logo": client-logo placeholders
+// - Sample content (src/data/fixtures/*.sample.js), each by its marker: "Sample course" and
+//   "lorem ipsum" (courses), "Client logo" (client logos), "gr-sample-testimonial", and the
+//   "Demo preview:" banner. A demo build (VITE_SAMPLE_CONTENT=true, read with Vite's loadEnv
+//   exactly as the build did) is allowed these markers, and only these.
+// - "Photo placeholder", "(dev only)": development-only labels
 // - "Accreditation placeholder": trust-strip placeholders
 // - "__router", "__scrollPositions": development test hooks
 // - another training provider's name or domain, "Durban" (client brief: no city), and the
 //   unconfirmed accreditations (MerSETA, SAIOSH, 286/3/12/1) (scripts/forbidden.mjs)
 // Also fails if the build has no Web3Forms access key (the enquiry form would not send).
-// Plain Node, no dependencies.
+// Plain Node; Vite (already a dev dependency) reads the build's env.
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { loadEnv } from 'vite'
 import { FORBIDDEN_PLACES, FORBIDDEN_PROVIDERS, UNCONFIRMED_ACCREDITATIONS } from './forbidden.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -23,14 +26,21 @@ const dist = join(root, 'dist')
 const MB = 1024 * 1024
 const limitFor = (file) => (file.startsWith('dist/media/videos/') ? 8 * MB : 3 * MB)
 const TEXT = /\.(html|js|mjs|css|json|svg|txt|xml|webmanifest|map)$/
-const FORBIDDEN = [
+// Sample content: one unique marker per fixture file. Allowed only in a demo build.
+const SAMPLE_MARKERS = [
   { label: 'Sample course', pattern: /sample course/i },
   { label: 'Lorem ipsum (sample text)', pattern: /lorem ipsum/i },
+  { label: 'Client logo', pattern: /Client logo/ },
+  { label: 'Sample testimonials', pattern: /gr-sample-testimonial/ },
+  { label: 'Demo preview banner', pattern: /Demo preview:/ },
+]
+const demo = loadEnv('production', root, 'VITE_').VITE_SAMPLE_CONTENT === 'true'
+
+const FORBIDDEN = [
+  ...(demo ? [] : SAMPLE_MARKERS),
   // Development-only labels: a missing photo must render the designed tile in production.
   { label: 'Photo placeholder', pattern: /photo placeholder/i },
   { label: '(dev only) label', pattern: /\(dev only\)/i },
-  { label: 'Dev preview banner', pattern: /Dev preview:/ },
-  { label: 'Client logo', pattern: /Client logo/ },
   { label: 'Accreditation placeholder', pattern: /Accreditation placeholder/ },
   { label: '__router', pattern: /__router/ },
   { label: '__scrollPositions', pattern: /__scrollPositions/ },
@@ -75,6 +85,7 @@ for (const path of files) {
 // production build without one is a broken launch. Set it in .env.production or Vercel.
 if (!formKeyFound) problems.push('no Web3Forms access key in the build: set VITE_WEB3FORMS_KEY')
 
+if (demo) console.log('check:dist — DEMO build (VITE_SAMPLE_CONTENT=true): sample content allowed')
 console.log(
   `check:dist — ${files.length} files, largest ${largest.file} (${(largest.size / 1024).toFixed(0)} KB)`,
 )

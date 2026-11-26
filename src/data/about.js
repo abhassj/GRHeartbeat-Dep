@@ -116,23 +116,16 @@ export const about = {
 
   testimonials: {
     eyebrow: 'Testimonials',
-    heading: { lead: 'Trusted by teams', accent: 'and individuals' },
-    // TODO(client): client testimonials { quote, name, role, company }, with permission to
-    // publish. The slider shows once there are at least 3.
-    items: [],
-    min: 3,
-    pending: 'At least three client testimonials (quote, name, role, company), with permission.',
+    heading: { lead: 'What our', accent: 'clients say' },
+    // The testimonials themselves are in data/testimonials.js (lib/testimonials.js).
+    pending: 'At least three client testimonials (quote, role, sector), with permission.',
     slider: {
       label: 'Client testimonials',
-      slide: (n, total) => `${n} of ${total}`,
       previous: 'Previous testimonial',
       next: 'Next testimonial',
       positionsLabel: 'Choose a testimonial',
       goTo: (n, total) => `Show testimonial ${n} of ${total}`,
-      showing: (first, last, total) =>
-        first === last
-          ? `Showing testimonial ${first} of ${total}`
-          : `Showing testimonials ${first} to ${last} of ${total}`,
+      showing: (n, total) => `Showing testimonial ${n} of ${total}`,
     },
   },
 

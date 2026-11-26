@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { useLoopGate } from '@/hooks/useLoops'
+import { useAutoAdvance } from '@/hooks/useAutoAdvance'
 import { useMotionPaused, useReducedMotionSafe } from '@/hooks/useReducedMotionSafe'
 
 /*
@@ -8,10 +8,8 @@ import { useMotionPaused, useReducedMotionSafe } from '@/hooks/useReducedMotionS
  * position lines and autoplay move it with scrollTo (one slide per step, looping back to the
  * first after the last).
  *
- * Autoplay runs only while the loop arbiter gives it the turn (useLoopGate: on screen, no
- * bigger loop visible), motion is not paused site-wide and not reduced, the tab is visible,
- * and nobody is hovering, focusing inside or touching it. A manual move holds it for
- * `resumeMs`. After a manual move ends, `announce(first, last, count)` is set as the live
+ * Autoplay comes from hooks/useAutoAdvance.js (loop gate, site-wide pause, reduced motion,
+ * hover / focus / touch / hidden-tab holds); a manual move holds it for `resumeMs`. After a manual move ends, `announce(first, last, count)` is set as the live
  * announcement (it must be a stable function, e.g. from a data file).
  *
  * Returns refs for the root and the track, the track id (for aria-controls), the active
@@ -27,21 +25,27 @@ export function useSnapSlider({ count, group, autoplayMs = 5000, resumeMs = 8000
   const trackId = useId()
   const [layout, setLayout] = useState({ step: 0, visible: 1 })
   const [index, setIndex] = useState(0)
-  const [hold, setHold] = useState({ hover: false, focus: false, pointer: false, hidden: false })
-  // How long until the next autoplay step: autoplayMs, or resumeMs after a manual move.
-  // `pass` restarts the countdown (and the position line's fill) on every manual move.
-  const [nextWait, setNextWait] = useState(autoplayMs)
-  const [pass, setPass] = useState(0)
   const [announcement, setAnnouncement] = useState('')
+  const positions = Math.max(1, count - layout.visible + 1)
+  const instant = reduced || paused
+
+  // Autoplay (hooks/useAutoAdvance.js): one step every autoplayMs, held by hover, focus,
+  // touch, a hidden tab, reduced motion and the site-wide pause; resumeMs after a manual move.
+  const goToRef = useRef(null)
+  const auto = useAutoAdvance({
+    root,
+    group,
+    index,
+    positions,
+    advance: () => goToRef.current?.(index + 1),
+    autoplayMs,
+    resumeMs,
+  })
+  const { holdAfterManual: holdAutoplay } = auto
   const holdAfterManual = useCallback(() => {
     manual.current = true
-    setNextWait(resumeMs)
-    setPass((n) => n + 1)
-  }, [resumeMs])
-
-  const positions = Math.max(1, count - layout.visible + 1)
-  const turn = useLoopGate(root, { group, active: !reduced })
-  const instant = reduced || paused
+    holdAutoplay()
+  }, [holdAutoplay])
 
   // Measure one step (slide width + gap) and how many slides fit, on mount and resize.
   useEffect(() => {
@@ -110,54 +114,19 @@ export function useSnapSlider({ count, group, autoplayMs = 5000, resumeMs = 8000
     },
     [layout.step, positions, instant, holdAfterManual],
   )
-
-  // Hold autoplay while the tab is hidden.
   useEffect(() => {
-    const onVisibility = () => setHold((h) => ({ ...h, hidden: document.hidden }))
-    document.addEventListener('visibilitychange', onVisibility)
-    return () => document.removeEventListener('visibilitychange', onVisibility)
-  }, [])
+    goToRef.current = goTo
+  }, [goTo])
 
-  const held = hold.hover || hold.focus || hold.pointer || hold.hidden
-  const running = turn && !reduced && !paused && !held && positions > 1
-
-  // Autoplay: one step after `nextWait`, then every autoplayMs. The position line fills over
-  // exactly that time, and only while autoplay is actually running.
-  const cycle = running ? { key: `${index}-${pass}`, ms: nextWait } : null
-  useEffect(() => {
-    if (!running) return
-    const timer = setTimeout(() => {
-      setNextWait(autoplayMs)
-      goTo(index + 1)
-    }, nextWait)
-    return () => clearTimeout(timer)
-  }, [running, index, pass, nextWait, goTo, autoplayMs])
-
-  // Hold autoplay on mouse hover, while a pointer is down, and while keyboard focus is
-  // inside (a mouse click on an arrow also focuses it, but hovering already holds autoplay).
+  // A touch or click inside counts as a manual move, so the position is announced when the
+  // swipe settles (useAutoAdvance holds autoplay for the same pointerdown).
   useEffect(() => {
     const node = root.current
     if (!node) return
-    const set = (key, value) => setHold((h) => (h[key] === value ? h : { ...h, [key]: value }))
-    const handlers = {
-      pointerenter: (e) => e.pointerType === 'mouse' && set('hover', true),
-      pointerleave: (e) => e.pointerType === 'mouse' && set('hover', false),
-      pointerdown: () => {
-        holdAfterManual()
-        set('pointer', true)
-      },
-      pointerup: () => set('pointer', false),
-      pointercancel: () => set('pointer', false),
-      focusin: (e) => e.target.matches(':focus-visible') && set('focus', true),
-      focusout: (e) => !node.contains(e.relatedTarget) && set('focus', false),
-    }
-    for (const [type, handler] of Object.entries(handlers)) node.addEventListener(type, handler)
-    return () => {
-      for (const [type, handler] of Object.entries(handlers)) {
-        node.removeEventListener(type, handler)
-      }
-    }
-  }, [holdAfterManual])
+    const onPointerDown = () => (manual.current = true)
+    node.addEventListener('pointerdown', onPointerDown)
+    return () => node.removeEventListener('pointerdown', onPointerDown)
+  }, [])
 
   /** For the track's onWheel: a horizontal-dominant gesture counts as a manual move. */
   const onWheel = useCallback(
@@ -167,5 +136,5 @@ export function useSnapSlider({ count, group, autoplayMs = 5000, resumeMs = 8000
     [holdAfterManual],
   )
 
-  return { root, track, trackId, index, positions, goTo, onWheel, cycle, announcement }
+  return { root, track, trackId, index, positions, goTo, onWheel, cycle: auto.cycle, announcement }
 }

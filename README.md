@@ -108,12 +108,20 @@ All copy and course data lives in `src/data`; components never hard-code content
 Course data is **not** taken from the old website. `courses.sa.js` holds the client's list (`docs/client/qcto_course_overview.md`): 11 QCTO skills programmes (`type: 'skills-programme'`) and 3 Workplace Accelerator tracks (`type: 'accelerator'`). Every edit to the client's wording is logged in `docs/content/course-import-notes.md`. `courses.uk.js` is empty.
 
 - Components read courses only through `src/lib/courses.js` (`getCoursesByRegion`, `getFeaturedCourses`, `hasCourses`, ...), never by slug.
-- When a region's real list is empty, development uses the sample fixtures in `src/data/fixtures/courses.sample.js` and shows an amber "Showing sample courses" banner. Production builds never include them (check with `grep -r "Sample course" dist/`). Set `VITE_SAMPLE_CONTENT=true` to preview samples in a production build.
+- When a region's real list is empty, development uses the sample fixtures in `src/data/fixtures/courses.sample.js`. Production builds never include them (see **Sample content and the demo build** below).
 - Every course-dependent component has an empty state for when there are no courses.
 
 ### Adding a course
 
 Add one object to `src/data/courses.sa.js`. The fields are documented in `src/data/courses.schema.js` (skills programmes need a programme code, NQF level, credits, duration range, delivery options and assessment; accelerators need `bestFor` and `modules`); the `slug` becomes the URL (`/courses/sa/<slug>`). Run `npm run check:content`: it validates every course (`validateCourse()`) and exits non-zero on errors. The dev server also warns in the console, with the slug and field.
+
+### Sample content and the demo build
+
+Anything that is not real, confirmed content (sample courses for an empty region, client-logo tiles, testimonials, and so on) lives only in `src/data/fixtures/*.sample.js` and is used only while `SAMPLES_ENABLED` is true (`src/lib/samples.js`): in development, or in a build made with `VITE_SAMPLE_CONTENT=true`. The amber banner at the top names everything that is sampled ("Demo preview: sample …"). Real but unconfirmed copy drafted from the client's facts goes in the real data files with `TODO(client): review`, never in a fixture.
+
+Each fixture has a unique marker string, and `npm run check:dist` (runs after every build) fails a normal production build that contains any of them, or the banner. A build with `VITE_SAMPLE_CONTENT=true` is allowed the sample markers, and only those.
+
+**Demo deploy (Vercel):** to show the client a complete-looking site, set `VITE_SAMPLE_CONTENT=true` in the Vercel project's environment variables (Production, or a Preview branch used for the demo) and redeploy. **At launch, remove the variable and redeploy**: the build then contains no sample content and `check:dist` proves it. Locally: `VITE_SAMPLE_CONTENT=true npm run build && npm run preview`.
 
 ### Other content
 

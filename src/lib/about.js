@@ -23,5 +23,4 @@ export function getFigures() {
 /** Our people: founders or team members supplied. */
 export const hasPeople = () => about.founders.members.length > 0 || about.team.members.length > 0
 
-/** What clients say: at least `min` testimonials (3). */
-export const hasTestimonials = () => about.testimonials.items.length >= about.testimonials.min
+export { getTestimonials, hasTestimonials } from '@/lib/testimonials'

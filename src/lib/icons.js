@@ -7,7 +7,6 @@ import {
   GraduationCap,
   HeartPulse,
   ShieldCheck,
-  Users,
 } from 'lucide-react'
 
 /*
@@ -24,7 +23,6 @@ const icons = {
   GraduationCap,
   HeartPulse,
   ShieldCheck,
-  Users,
 }
 
 export const getIcon = (name, local) => local?.[name] ?? icons[name] ?? CircleHelp
